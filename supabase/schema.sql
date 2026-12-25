@@ -153,7 +153,9 @@ create table if not exists public.contact_messages (
   website text,
   country text,
   service text,
-  budget text,
+  package text check (package in ('cx-starter','support-growth','dedicated-team')),
+  budget text check (budget in ('Under $500/mo','$500-$1,000/mo','$1,000-$2,500/mo','$2,500-$5,000/mo','$5,000+/mo','Not sure yet')),
+  budget_note text,
   message text not null,
   source_page text,
   status text not null default 'new' check (status in ('new','in_progress','replied','won','lost','spam')),
@@ -256,6 +258,28 @@ alter table public.site_settings add column if not exists hero_text text;
 alter table public.site_settings add column if not exists proof jsonb not null default '[]'::jsonb;
 alter table public.site_settings add column if not exists seo_title text;
 alter table public.site_settings add column if not exists seo_description text;
+
+-- Contact package auto-select + budget section (additive; safe to re-run).
+-- Parent DB run required after deploy so admin can filter package/budget.
+alter table public.contact_messages add column if not exists package text;
+alter table public.contact_messages add column if not exists budget text;
+alter table public.contact_messages add column if not exists budget_note text;
+do $$
+begin
+  if not exists (select 1 from pg_constraint where conname = 'contact_messages_package_check') then
+    alter table public.contact_messages
+      add constraint contact_messages_package_check
+      check (package is null or package in ('cx-starter','support-growth','dedicated-team'));
+  end if;
+  if not exists (select 1 from pg_constraint where conname = 'contact_messages_budget_check') then
+    alter table public.contact_messages
+      add constraint contact_messages_budget_check
+      check (budget is null or budget in ('Under $500/mo','$500-$1,000/mo','$1,000-$2,500/mo','$2,500-$5,000/mo','$5,000+/mo','Not sure yet'));
+  end if;
+end $$;
+create index if not exists contact_messages_package_idx on public.contact_messages(package);
+create index if not exists contact_messages_budget_idx on public.contact_messages(budget);
+create index if not exists contact_messages_status_created_idx on public.contact_messages(status, created_at desc);
 
 create table if not exists public.faqs (
   id uuid primary key default gen_random_uuid(),

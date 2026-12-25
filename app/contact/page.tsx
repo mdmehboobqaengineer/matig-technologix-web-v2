@@ -4,11 +4,12 @@ import ContactForm from "./form";
 import { getSettings } from "@/lib/content";
 import { BusinessEmailCards } from "@/components/business-emails";
 import { mailto } from "@/lib/site";
+import { normalizeBudget, normalizePackage, packageLabel } from "@/lib/contact-options";
 
 export const metadata = pageMeta("Contact", "Contact MATIG for Zendesk support, returns, refunds, tracking, lead generation or automation.", "/contact");
 export const revalidate = 60;
 
-export default async function Page({ searchParams }: { searchParams: Promise<{ service?: string; type?: string }> }) {
+export default async function Page({ searchParams }: { searchParams: Promise<{ service?: string; type?: string; package?: string; budget?: string }> }) {
   const q = await searchParams;
   const settings = await getSettings();
   const wa = String(settings.whatsapp || "").replace(/[^0-9]/g, "");
@@ -17,7 +18,15 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ s
     book_call: ["Book a call with MATIG.", "Tell us what you need and we will reply within one business day to schedule a time that suits your timezone."],
     package: ["Request package pricing.", "Tell us your ticket volume and goals and we will recommend the right monthly scope and team size."],
   };
-  const [title, sub] = titles[q.type || ""] || ["Tell us what you need.", "Your message goes straight to the MATIG admin inbox. We reply within one business day."];
+  const selectedPackage = normalizePackage(q.package) || normalizePackage(q.service);
+  const selectedBudget = normalizeBudget(q.budget);
+  const validServices = new Set(["zendesk-customer-support","returns-refunds-management","order-tracking-17track","shopify-support","b2b-lead-generation","development-automation"]);
+  const selectedService = q.service && validServices.has(q.service) ? q.service : "";
+  const [baseTitle, baseSub] = titles[q.type || ""] || ["Tell us what you need.", "Your message goes straight to the MATIG admin inbox. We reply within one business day."];
+  const title = selectedPackage ? `Request ${packageLabel(selectedPackage)} pricing.` : baseTitle;
+  const sub = selectedPackage
+    ? `You selected ${packageLabel(selectedPackage)}. Add your monthly budget and goals below — we will recommend the right scope and team size within one business day.`
+    : baseSub;
   return (
     <section className="contact-section">
       <div className="wrap">
@@ -43,7 +52,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ s
               <h2>Tell us about your goals</h2>
               <p>Two minutes is enough. We will reply with next steps, not a sales script.</p>
             </div>
-            <ContactForm service={q.service || ""} type={q.type || "contact"} />
+            <ContactForm service={selectedService} type={q.type || (selectedPackage ? "package" : "contact")} selectedPackage={selectedPackage} selectedBudget={selectedBudget} />
           </div>
         </div>
         <div className="contact-emails">

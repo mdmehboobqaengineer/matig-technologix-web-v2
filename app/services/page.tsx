@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { getServices, getPackages, getTestimonials, getUseCases, getFaqs, getSettings } from "@/lib/content";
+import { packageContactHref } from "@/lib/contact-options";
 import { pageMeta } from "@/lib/seo";
 import { CTA, JsonLd, Proof } from "@/components/ui";
 import { ServicesGrid, ServicePillars } from "@/components/services";
@@ -105,7 +106,7 @@ export default async function Page() {
               <span className="tag">{p.price}</span><h3>{p.title}</h3>
               {p.description && <p>{p.description}</p>}
               <ul className="check-list">{p.features.map((f: string) => <li key={f}>{f}</li>)}</ul>
-              <Link className={`btn ${i === 1 ? "primary" : ""}`} href={`/contact?type=package&service=${encodeURIComponent(p.title)}`}>Request pricing</Link>
+              <Link className={`btn ${i === 1 ? "primary" : ""}`} href={packageContactHref(p.slug || p.title)}>Request pricing</Link>
             </article>
           ))}
         </div>
