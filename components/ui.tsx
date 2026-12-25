@@ -1,11 +1,12 @@
 import Link from "next/link";
 import Image from "next/image";
-import { site, proof, services } from "@/lib/site";
+import { site, proof } from "@/lib/site";
+import { ServicesDropdown } from "@/components/services-dropdown";
 export function Header() {
   return <header className="header"><div className="wrap nav">
     <Link href="/" className="logo" aria-label="MATIG Technologix home"><Image src="/images/matig-logo.svg" alt="MATIG Technologix logo" width={86} height={61} priority className="logo-img" /><span className="logo-text">MATIG <span>Technologix</span></span></Link>
     <nav aria-label="Primary">
-      <details className="dropdown"><summary aria-haspopup="true">Services <span aria-hidden="true">▾</span></summary><div className="dropdown-menu" role="menu"><Link href="/services" role="menuitem"><strong>All Services</strong><small>Support · Grow · Build</small></Link>{services.map(s=><Link key={s.slug} href={`/services/${s.slug}`} role="menuitem"><strong>{s.title}</strong><small>{s.pillar}</small></Link>)}</div></details><Link href="/packages">Packages</Link><Link href="/use-cases">Use Cases</Link>
+      <ServicesDropdown /><Link href="/packages">Packages</Link><Link href="/use-cases">Use Cases</Link>
       <Link href="/testimonials">Testimonials</Link><Link href="/blog">Blog</Link><Link href="/team">Team</Link>
     </nav>
     <Link className="btn primary" href="/contact">Book a Call</Link>
