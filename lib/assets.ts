@@ -1,5 +1,5 @@
 // Designed MATIG pics hosted on Cloudinary (cloud: llal1jyw).
-// Dynamic folders in Cloudinary: Matig/logo, Matig/team and Matig/testimonials; public IDs are bare
+// Dynamic folders in Cloudinary: Matig/logo, Matig/team, Matig/testimonials and Matig/use-cases; public IDs are bare
 // (the folder is not part of the delivery public ID).
 export const cloudinaryAssets = {
   logo: "https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_400/v1798199450/matig-logo.png",
@@ -14,12 +14,12 @@ export const cloudinaryAssets = {
   // Created placeholder until a real testimonial client image is supplied.
   // Cloudinary folder Matig/testimonials, public ID testimonial-client-placeholder.
   testimonialClientPlaceholder: "https://res.cloudinary.com/llal1jyw/image/upload/v1798204625/testimonial-client-placeholder.svg",
-  // Use-case graphic design assets. Local paths until parent uploads to Cloudinary
-  // folder Matig/use-cases, then swap these four URLs to the verified Cloudinary URLs.
-  useCaseSupportDashboard: "/images/use-case-support-dashboard.svg",
-  useCaseReturnsFlow: "/images/use-case-returns-flow.svg",
-  useCaseLeadGrowth: "/images/use-case-lead-growth.svg",
-  useCaseAutomation: "/images/use-case-automation.svg",
+  // Use-case graphic design assets in Cloudinary folder Matig/use-cases.
+  // PNG delivery is used because SVG delivery is restricted (404) on this cloud.
+  useCaseSupportDashboard: "https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_1200/Matig/use-cases/use-case-support-dashboard.png",
+  useCaseReturnsFlow: "https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_1200/Matig/use-cases/use-case-returns-flow.png",
+  useCaseLeadGrowth: "https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_1200/Matig/use-cases/use-case-lead-growth.png",
+  useCaseAutomation: "https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_1200/Matig/use-cases/use-case-automation.png",
 } as const;
 
 export const useCaseGraphicFor = (category = "", service = "", slug = ""): string => {
@@ -52,6 +52,15 @@ const legacyAssetMap: Record<string, string> = {
   "/images/muhammad-mehboob.svg": cloudinaryAssets.muhammadMehboob,
   "/images/muhammad-mehboob.webp": cloudinaryAssets.muhammadMehboob,
   "/images/testimonial-client-placeholder.svg": cloudinaryAssets.testimonialClientPlaceholder,
+  "/images/use-case-support-dashboard.svg": cloudinaryAssets.useCaseSupportDashboard,
+  "/images/use-case-returns-flow.svg": cloudinaryAssets.useCaseReturnsFlow,
+  "/images/use-case-lead-growth.svg": cloudinaryAssets.useCaseLeadGrowth,
+  "/images/use-case-automation.svg": cloudinaryAssets.useCaseAutomation,
+  // Restricted Cloudinary SVG delivery URLs for these graphics map to PNG delivery.
+  "https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_1200/Matig/use-cases/use-case-support-dashboard.svg": cloudinaryAssets.useCaseSupportDashboard,
+  "https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_1200/Matig/use-cases/use-case-returns-flow.svg": cloudinaryAssets.useCaseReturnsFlow,
+  "https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_1200/Matig/use-cases/use-case-lead-growth.svg": cloudinaryAssets.useCaseLeadGrowth,
+  "https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_1200/Matig/use-cases/use-case-automation.svg": cloudinaryAssets.useCaseAutomation,
 };
 
 export function resolveAssetUrl(url?: string | null, fallback = ""): string {
