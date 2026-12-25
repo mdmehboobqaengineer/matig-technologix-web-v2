@@ -14,7 +14,21 @@ export const cloudinaryAssets = {
   // Created placeholder until a real testimonial client image is supplied.
   // Cloudinary folder Matig/testimonials, public ID testimonial-client-placeholder.
   testimonialClientPlaceholder: "https://res.cloudinary.com/llal1jyw/image/upload/v1798204625/testimonial-client-placeholder.svg",
+  // Use-case graphic design assets. Local paths until parent uploads to Cloudinary
+  // folder Matig/use-cases, then swap these four URLs to the verified Cloudinary URLs.
+  useCaseSupportDashboard: "/images/use-case-support-dashboard.svg",
+  useCaseReturnsFlow: "/images/use-case-returns-flow.svg",
+  useCaseLeadGrowth: "/images/use-case-lead-growth.svg",
+  useCaseAutomation: "/images/use-case-automation.svg",
 } as const;
+
+export const useCaseGraphicFor = (category = "", service = "", slug = ""): string => {
+  const key = `${category} ${service} ${slug}`.toLowerCase();
+  if (key.includes("return") || key.includes("refund")) return cloudinaryAssets.useCaseReturnsFlow;
+  if (key.includes("grow") || key.includes("lead") || key.includes("prospect")) return cloudinaryAssets.useCaseLeadGrowth;
+  if (key.includes("build") || key.includes("automation") || key.includes("development")) return cloudinaryAssets.useCaseAutomation;
+  return cloudinaryAssets.useCaseSupportDashboard;
+};
 
 // Legacy local designed-pic paths (still present in older Supabase rows) map to
 // their Cloudinary equivalents so the live site serves Cloudinary even before

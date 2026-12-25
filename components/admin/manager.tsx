@@ -16,12 +16,23 @@ export const CONFIGS:Record<string,{title:string;fields:Field[];titleField:strin
     {name:"features",label:"Features (one per line)",type:"lines"},
     {name:"status",label:"Status",type:"select",options:["draft","published"]},{name:"sort_order",label:"Sort order",type:"number"}]},
   use_cases:{title:"Use Cases",titleField:"title",fields:[
-    {name:"title",label:"Title",required:true},{name:"slug",label:"Slug",required:true},
-    {name:"meta",label:"Meta (e.g. eCommerce · UK)"},{name:"result",label:"Result headline"},
-    {name:"summary",label:"Summary",type:"textarea"},{name:"client_type",label:"Client type"},{name:"country",label:"Country"},
-    {name:"service",label:"Service"},{name:"challenge",label:"Challenge",type:"textarea"},{name:"solution",label:"Solution",type:"textarea"},
-    {name:"image_url",label:"Image URL",type:"url"},
-    {name:"status",label:"Status",type:"select",options:["draft","published"]},{name:"sort_order",label:"Sort order",type:"number"}]},
+    {name:"title",label:"Use case title",required:true,help:"Example: Shopify Zendesk Support for a DTC brand."},
+    {name:"slug",label:"Slug",required:true,help:"Auto-filled from the title if left blank. Keep it short and keyword-rich."},
+    {name:"category",label:"Category",type:"select",options:["support","grow","build"],help:"Controls the public Support / Grow / Build filter."},
+    {name:"client_type",label:"Client industry / type",help:"Example: Shopify / DTC brand, B2B SaaS, agency."},
+    {name:"country",label:"Client country / region",help:"Example: USA, UK, Australia, International. Only add verified locations."},
+    {name:"service",label:"Service",help:"Example: Zendesk Customer Support, B2B Lead Generation, Development & Automation."},
+    {name:"meta",label:"Card meta (optional)",help:"Optional short label. If blank, client industry + country are shown."},
+    {name:"result",label:"Result headline",help:"Use verified proof only, e.g. 500+ tickets handled in 3 months."},
+    {name:"summary",label:"Summary",type:"textarea",help:"One or two sentences shown on the card."},
+    {name:"challenge",label:"Challenge",type:"textarea",help:"What problem was the client facing?"},
+    {name:"solution",label:"What MATIG did",type:"textarea",help:"Workflow, tools and delivery approach."},
+    {name:"results",label:"Results / metrics (one per line)",type:"lines",help:"One outcome per line. Use verified metrics or qualitative outcomes; do not invent numbers."},
+    {name:"image_url",label:"Use case image URL",type:"url",help:"Upload a client-safe image/graphic to Cloudinary or paste its URL. Leave blank to use the designed MATIG category graphic."},
+    {name:"cloudinary_public_id",label:"Cloudinary public ID",help:"Filled automatically after upload; keep it with the image for media management."},
+    {name:"status",label:"Status",type:"select",options:["draft","published"],help:"Published use cases appear on /use-cases and homepage within about a minute."},
+    {name:"sort_order",label:"Sort order",type:"number",help:"Lower numbers appear first; the first published item is featured."},
+    {name:"seo_title",label:"SEO title"},{name:"seo_description",label:"SEO description",type:"textarea"}]},
   testimonials:{title:"Testimonials",titleField:"client_name",fields:[
     {name:"client_name",label:"Client name",required:true},{name:"client_role",label:"Role"},{name:"company",label:"Company"},
     {name:"country",label:"Country"},{name:"service",label:"Service"},{name:"quote",label:"Quote",type:"textarea",required:true},
@@ -87,12 +98,13 @@ export default function Manager({table}:{table:string}){
   return <><div className="admin-head"><h1>{cfg.title}</h1><button className="btn primary" onClick={()=>setEditing(blank())}>+ Add new</button></div>
   {msg&&<p role="status" className="notice">{msg}</p>}
   <div className="table-wrap"><table className="table"><thead><tr><th>Title</th><th>Status</th><th>Order</th><th>Actions</th></tr></thead>
-  <tbody>{rows.map(r=><tr key={r.id}><td>{table==="testimonials"&&<img className="admin-thumb" src={r.image_url||cloudinaryAssets.testimonialClientPlaceholder} alt=""/>}<strong>{r[cfg.titleField]}</strong>{r.slug&&<><br/><small>/{r.slug}</small></>}</td>
+  <tbody>{rows.map(r=><tr key={r.id}><td>{(table==="testimonials"||table==="use_cases")&&<img className="admin-thumb" src={r.image_url||(table==="testimonials"?cloudinaryAssets.testimonialClientPlaceholder:cloudinaryAssets.useCaseSupportDashboard)} alt=""/>}<strong>{r[cfg.titleField]}</strong>{r.slug&&<><br/><small>/{r.slug}</small></>}{table==="use_cases"&&<><br/><small>{[r.category,r.client_type,r.country,r.service].filter(Boolean).join(" · ")||"Add category, industry, country and service"}</small></>}</td>
     <td><span className="pill">{r.status||"—"}</span></td><td>{r.sort_order??"—"}</td>
     <td className="row-actions"><button className="btn small-btn" onClick={()=>setEditing(r)}>Edit</button>
     <button className="btn small-btn danger" onClick={()=>del(r)}>Delete</button></td></tr>)}
     {!rows.length&&<tr><td colSpan={4}>No records yet. Add the first one.</td></tr>}</tbody></table></div>
   {editing&&<div className="card editor"><h2>{editing.id?"Edit":"Add"} {cfg.title.replace(/s$/,"")}</h2>
+    {(table==="use_cases"||table==="testimonials")&&<div className="admin-editor-preview"><img src={editing.image_url||(table==="testimonials"?cloudinaryAssets.testimonialClientPlaceholder:cloudinaryAssets.useCaseSupportDashboard)} alt=""/><div><strong>{table==="use_cases"?"Use case image preview":"Client image preview"}</strong><span>{editing.image_url?"Using the saved image URL. Upload a new image below to replace it.":"No image saved yet — the designed MATIG placeholder/graphic will show publicly."}</span></div></div>}
     <form className="form" onSubmit={save} key={editing.id||"new"}>
     {cfg.fields.map(f=><label key={f.name} className={f.type==="textarea"||f.type==="lines"?"full":""}>{f.label}
       {f.type==="textarea"||f.type==="lines"

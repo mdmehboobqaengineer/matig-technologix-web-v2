@@ -1,7 +1,7 @@
 export const ADMIN_TABLES:Record<string,{label:string;fields:string[];order:string}> = {
   services:{label:"Services",order:"sort_order.asc",fields:["slug","title","pillar","short_description","body","bullets","image_url","cloudinary_public_id","status","sort_order","seo_title","seo_description"]},
   packages:{label:"Packages",order:"sort_order.asc",fields:["slug","title","price_label","description","features","status","sort_order"]},
-  use_cases:{label:"Use Cases",order:"sort_order.asc",fields:["slug","title","meta","result","summary","client_type","country","service","challenge","solution","results","image_url","cloudinary_public_id","status","sort_order"]},
+  use_cases:{label:"Use Cases",order:"sort_order.asc",fields:["slug","title","category","meta","result","summary","client_type","country","service","challenge","solution","results","image_url","cloudinary_public_id","status","sort_order","seo_title","seo_description"]},
   testimonials:{label:"Testimonials",order:"sort_order.asc",fields:["client_name","client_role","company","country","service","quote","rating","image_url","cloudinary_public_id","status","sort_order"]},
   blog_posts:{label:"Blog Posts",order:"created_at.desc",fields:["slug","title","excerpt","body","category","cover_image_url","cloudinary_public_id","status","published_at","seo_title","seo_description"]},
   team_members:{label:"Team Members",order:"sort_order.asc",fields:["name","role","bio","email","linkedin_url","image_url","cloudinary_public_id","status","sort_order"]},
