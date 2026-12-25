@@ -297,15 +297,21 @@ insert into public.blog_posts (slug,title,category,excerpt,body,status,published
 ('verified-b2b-prospect-list','How to Build a Verified B2B Prospect List','Lead Generation','Start with a tight ICP, verify every email and deliver outreach-ready data.','Define industry, company size, geography and decision-maker titles first. Verify emails, deduplicate against your CRM, and include LinkedIn URLs and company context so outreach can be personal.','published',now(),'How to Build a Verified B2B Prospect List','Build verified, outreach-ready B2B prospect lists.')
 on conflict (slug) do nothing;
 
-insert into public.team_members (name,role,image_url,status,sort_order)
-select v.name,v.role,v.image_url,'published',v.sort_order from (values
-('Komal Bilal','CEO & Founder','/images/komal-bilal.svg',1),
-('Hafiz Tajwer Kamran','Co-Founder','/images/hafiz-tajwer-kamran.svg',2),
-('Muhammad Saqib Sajjad','Managing Partner','/images/muhammad-saqib-sajjad.svg',3),
-('Rao Shahzaib','Assistant Manager','/images/rao-shahzaib.svg',4),
-('Muhammad Mehboob','Project Manager · Business Automation Expert','/images/muhammad-mehboob.svg',5)
-) as v(name,role,image_url,sort_order)
+insert into public.team_members (name,role,image_url,linkedin_url,status,sort_order)
+select v.name,v.role,v.image_url,v.linkedin_url,'published',v.sort_order from (values
+('Komal Bilal','CEO & Founder','/images/komal-bilal.svg','https://www.linkedin.com/in/komal-bilal-2368211bb/',1),
+('Hafiz Tajwer Kamran','Co-Founder','/images/hafiz-tajwer-kamran.svg','https://www.linkedin.com/in/hafiz-tajwer-kamran-3ba1a1411/',2),
+('Muhammad Saqib Sajjad','Managing Partner','/images/muhammad-saqib-sajjad.svg','https://www.linkedin.com/in/chmsaqibsajjad/',3),
+('Rao Shahzaib','Assistant Manager','/images/rao-shahzaib.svg',null,4),
+('Muhammad Mehboob','Project Manager · Business Automation Expert','/images/muhammad-mehboob.svg','https://www.linkedin.com/in/muhammadmehboob-matig-technologix-projectmanager/',5)
+) as v(name,role,image_url,linkedin_url,sort_order)
 where not exists (select 1 from public.team_members t where t.name=v.name);
+
+-- Backfill verified LinkedIn profiles on existing rows (Rao Shahzaib intentionally left null: unavailable on old site).
+update public.team_members set linkedin_url='https://www.linkedin.com/in/komal-bilal-2368211bb/' where name='Komal Bilal' and coalesce(linkedin_url,'')='';
+update public.team_members set linkedin_url='https://www.linkedin.com/in/hafiz-tajwer-kamran-3ba1a1411/' where name='Hafiz Tajwer Kamran' and coalesce(linkedin_url,'')='';
+update public.team_members set linkedin_url='https://www.linkedin.com/in/chmsaqibsajjad/' where name='Muhammad Saqib Sajjad' and coalesce(linkedin_url,'')='';
+update public.team_members set linkedin_url='https://www.linkedin.com/in/muhammadmehboob-matig-technologix-projectmanager/' where name='Muhammad Mehboob' and coalesce(linkedin_url,'')='';
 
 insert into public.faqs (question,answer,status,sort_order)
 select v.question,v.answer,'published',v.sort_order from (values

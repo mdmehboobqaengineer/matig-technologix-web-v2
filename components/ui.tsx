@@ -4,10 +4,11 @@ import Image from "next/image";
 import { proof } from "@/lib/site";
 import { getServices, getSettings } from "@/lib/content";
 import { ServicesDropdown } from "@/components/services-dropdown";
+import { SocialBar } from "@/components/social-bar";
 export async function Header() {
   const [settings, services] = await Promise.all([getSettings(), getServices()]);
   return <header className="header">
-    <div className="topbar"><div className="wrap topbar-row"><span>202+ jobs · 100% Job Success on Upwork</span><Link href="/contact?type=cx_audit">Get a free CX audit →</Link></div></div>
+    <div className="topbar"><div className="wrap topbar-row"><span className="topbar-proof">202+ jobs · 100% Job Success on Upwork</span><SocialBar settings={settings} variant="topbar" /><Link className="topbar-cta" href="/contact?type=cx_audit">Get a free CX audit →</Link></div></div>
     <div className="wrap nav">
     <Link href="/" className="logo" aria-label="MATIG Technologix home"><Image src={settings.logo} alt="MATIG Technologix logo" width={86} height={61} priority className="logo-img" /><span className="logo-text">MATIG <span>Technologix</span></span></Link>
     <nav aria-label="Primary">
@@ -26,7 +27,7 @@ export async function Footer() {
     <div><Image src={settings.logo} alt="MATIG Technologix company logo" width={120} height={85} className="footer-logo" /><strong>{settings.name}</strong><p>{settings.tagline}. Support. Grow. Build.</p><p>Project Manager: Muhammad Mehboob</p><p><a href={`mailto:${settings.email}`}>{settings.email}</a></p>{wa&&<p><a href={`https://wa.me/${wa}`}>Chat on WhatsApp</a></p>}</div>
     <div><strong>Services</strong>{services.map(s=><Link key={s.slug} href={`/services/${s.slug}`}>{s.title}</Link>)}</div>
     <div><strong>Company</strong><Link href="/packages">Packages</Link><Link href="/use-cases">Use Cases</Link><Link href="/testimonials">Testimonials</Link><Link href="/team">Team</Link><Link href="/blog">Blog</Link><Link href="/contact">Contact</Link><Link href="/admin">Admin</Link></div>
-    <div><strong>Profiles</strong><a href={settings.linkedin}>LinkedIn</a><a href={settings.upwork}>Upwork — 100% Job Success</a><a href={settings.facebook}>Facebook</a></div>
+    <div><strong>Connect with MATIG</strong><p className="footer-social-note">Follow our work, proof and client results.</p><SocialBar settings={settings} variant="footer" /></div>
   </div><div className="wrap small">© {new Date().getFullYear()} MATIG Technologix. All rights reserved.</div></footer>;
 }
 export async function StickyCTA() {
