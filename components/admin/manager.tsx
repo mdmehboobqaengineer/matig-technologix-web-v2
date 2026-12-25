@@ -4,12 +4,18 @@ import { cloudinaryAssets } from "@/lib/assets";
 type Field={name:string;label:string;type?:"text"|"textarea"|"select"|"number"|"lines"|"url";options?:string[];required?:boolean;help?:string};
 export const CONFIGS:Record<string,{title:string;fields:Field[];titleField:string}> = {
   services:{title:"Services",titleField:"title",fields:[
-    {name:"title",label:"Title",required:true},{name:"slug",label:"Slug",required:true},
-    {name:"pillar",label:"Pillar",type:"select",options:["support","grow","build"]},
-    {name:"short_description",label:"Short description",type:"textarea"},{name:"body",label:"Body",type:"textarea"},
-    {name:"bullets",label:"Bullets (one per line)",type:"lines"},{name:"image_url",label:"Image URL",type:"url"},
-    {name:"status",label:"Status",type:"select",options:["draft","published"]},{name:"sort_order",label:"Sort order",type:"number"},
-    {name:"seo_title",label:"SEO title"},{name:"seo_description",label:"SEO description",type:"textarea"}]},
+    {name:"title",label:"Service title",required:true,help:"Example: Zendesk Customer Support."},
+    {name:"slug",label:"Slug",required:true,help:"Auto-filled from the title if blank. Public URL: /services/your-slug."},
+    {name:"pillar",label:"Pillar",type:"select",options:["support","grow","build"],help:"Support = CX operations, Grow = lead generation, Build = development/automation."},
+    {name:"short_description",label:"Card summary",type:"textarea",help:"One clear sentence shown in search results and service summaries."},
+    {name:"body",label:"Detail page introduction",type:"textarea",help:"Explain the outcome, who it helps and how MATIG delivers it."},
+    {name:"bullets",label:"Deliverables / bullets (one per line)",type:"lines",help:"One deliverable per line. These appear as service inclusions."},
+    {name:"image_url",label:"Service graphic / image URL",type:"url",help:"Upload a designed service graphic to Cloudinary Matig/services or paste its URL. Leave blank to use the designed MATIG service graphic."},
+    {name:"cloudinary_public_id",label:"Cloudinary public ID",help:"Filled automatically after upload; intended folder: Matig/services."},
+    {name:"status",label:"Status",type:"select",options:["draft","published"],help:"Published services appear on homepage, /services, dropdown and detail pages within about a minute."},
+    {name:"sort_order",label:"Sort order",type:"number",help:"Lower numbers appear first."},
+    {name:"seo_title",label:"SEO title",help:"Keyword-rich title for Google and social sharing."},
+    {name:"seo_description",label:"SEO description",type:"textarea",help:"One or two sentences with the service, audience and outcome."}]},
   packages:{title:"Packages",titleField:"title",fields:[
     {name:"title",label:"Title",required:true},{name:"slug",label:"Slug",required:true},
     {name:"price_label",label:"Price label"},{name:"description",label:"Description",type:"textarea"},
@@ -83,7 +89,7 @@ export default function Manager({table}:{table:string}){
     if(r.ok){setMsg("Deleted.");load();} else setMsg("Delete failed."); }
   async function upload(file:File,field:string){
     setMsg("Uploading to Cloudinary…");
-    const s=await fetch("/api/cloudinary/sign",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({folder:`matig/${table}`})});
+    const s=await fetch("/api/cloudinary/sign",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({folder:table==="services"?"Matig/services":`matig/${table}`})});
     const sig=await s.json().catch(()=>({}));
     if(!s.ok){setMsg(sig.error||"Upload signing failed.");return;}
     const fd=new FormData(); fd.append("file",file); fd.append("api_key",sig.apiKey); fd.append("timestamp",String(sig.timestamp));
@@ -98,13 +104,13 @@ export default function Manager({table}:{table:string}){
   return <><div className="admin-head"><h1>{cfg.title}</h1><button className="btn primary" onClick={()=>setEditing(blank())}>+ Add new</button></div>
   {msg&&<p role="status" className="notice">{msg}</p>}
   <div className="table-wrap"><table className="table"><thead><tr><th>Title</th><th>Status</th><th>Order</th><th>Actions</th></tr></thead>
-  <tbody>{rows.map(r=><tr key={r.id}><td>{(table==="testimonials"||table==="use_cases")&&<img className="admin-thumb" src={r.image_url||(table==="testimonials"?cloudinaryAssets.testimonialClientPlaceholder:cloudinaryAssets.useCaseSupportDashboard)} alt=""/>}<strong>{r[cfg.titleField]}</strong>{r.slug&&<><br/><small>/{r.slug}</small></>}{table==="use_cases"&&<><br/><small>{[r.category,r.client_type,r.country,r.service].filter(Boolean).join(" · ")||"Add category, industry, country and service"}</small></>}</td>
+  <tbody>{rows.map(r=><tr key={r.id}><td>{(table==="testimonials"||table==="use_cases"||table==="services")&&<img className="admin-thumb" src={r.image_url||(table==="testimonials"?cloudinaryAssets.testimonialClientPlaceholder:table==="services"?cloudinaryAssets.serviceZendeskSupport:cloudinaryAssets.useCaseSupportDashboard)} alt=""/>}<strong>{r[cfg.titleField]}</strong>{r.slug&&<><br/><small>/{r.slug}</small></>}{table==="use_cases"&&<><br/><small>{[r.category,r.client_type,r.country,r.service].filter(Boolean).join(" · ")||"Add category, industry, country and service"}</small></>}</td>
     <td><span className="pill">{r.status||"—"}</span></td><td>{r.sort_order??"—"}</td>
     <td className="row-actions"><button className="btn small-btn" onClick={()=>setEditing(r)}>Edit</button>
     <button className="btn small-btn danger" onClick={()=>del(r)}>Delete</button></td></tr>)}
     {!rows.length&&<tr><td colSpan={4}>No records yet. Add the first one.</td></tr>}</tbody></table></div>
   {editing&&<div className="card editor"><h2>{editing.id?"Edit":"Add"} {cfg.title.replace(/s$/,"")}</h2>
-    {(table==="use_cases"||table==="testimonials")&&<div className="admin-editor-preview"><img src={editing.image_url||(table==="testimonials"?cloudinaryAssets.testimonialClientPlaceholder:cloudinaryAssets.useCaseSupportDashboard)} alt=""/><div><strong>{table==="use_cases"?"Use case image preview":"Client image preview"}</strong><span>{editing.image_url?"Using the saved image URL. Upload a new image below to replace it.":"No image saved yet — the designed MATIG placeholder/graphic will show publicly."}</span></div></div>}
+    {(table==="use_cases"||table==="testimonials"||table==="services")&&<div className="admin-editor-preview"><img src={editing.image_url||(table==="testimonials"?cloudinaryAssets.testimonialClientPlaceholder:table==="services"?cloudinaryAssets.serviceZendeskSupport:cloudinaryAssets.useCaseSupportDashboard)} alt=""/><div><strong>{table==="use_cases"?"Use case image preview":table==="services"?"Service graphic preview":"Client image preview"}</strong><span>{editing.image_url?"Using the saved image URL. Upload a new image below to replace it.":"No image saved yet — the designed MATIG placeholder/graphic will show publicly."}</span></div></div>}
     <form className="form" onSubmit={save} key={editing.id||"new"}>
     {cfg.fields.map(f=><label key={f.name} className={f.type==="textarea"||f.type==="lines"?"full":""}>{f.label}
       {f.type==="textarea"||f.type==="lines"

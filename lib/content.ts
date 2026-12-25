@@ -1,11 +1,30 @@
 import { supabaseSelect } from "@/lib/supabase";
-import { cloudinaryAssets, resolveAssetUrl, useCaseGraphicFor } from "@/lib/assets";
+import { cloudinaryAssets, resolveAssetUrl, serviceGraphicFor, useCaseGraphicFor } from "@/lib/assets";
 import { services as seedServices, packages as seedPackages, useCases as seedUseCases, testimonials as seedTestimonials, posts as seedPosts, team as seedTeam, faqs as seedFaqs, proof as seedProof, site as seedSite } from "@/lib/site";
 const cap=(s:string)=>s?s[0].toUpperCase()+s.slice(1):s;
 export async function getServices():Promise<any[]>{
   const rows=await supabaseSelect<any>("services","select=*&status=eq.published&order=sort_order.asc");
-  if(!rows) return seedServices;
-  return rows.map(r=>({slug:r.slug,title:r.title,pillar:cap(r.pillar||"support"),short:r.short_description||"",body:r.body||r.short_description||"",bullets:Array.isArray(r.bullets)?r.bullets:[],image:r.image_url||"",seoTitle:r.seo_title||"",seoDescription:r.seo_description||""}));
+  const seedBySlug=new Map(seedServices.map(s=>[s.slug,s]));
+  const withGraphic=(s:any)=>({...s,image:resolveAssetUrl(s.image,serviceGraphicFor(s.slug,s.title))});
+  if(!rows||!rows.length) return seedServices.map(withGraphic);
+  const db=rows.map(r=>{
+    const seed=seedBySlug.get(r.slug);
+    return withGraphic({
+      ...(seed||{}),
+      slug:r.slug,
+      title:r.title||seed?.title||"",
+      pillar:cap(r.pillar||seed?.pillar||"support"),
+      short:r.short_description||seed?.short||"",
+      body:r.body||seed?.body||r.short_description||"",
+      bullets:Array.isArray(r.bullets)&&r.bullets.length?r.bullets:(seed?.bullets||[]),
+      image:r.image_url||seed?.image||"",
+      seoTitle:r.seo_title||"",
+      seoDescription:r.seo_description||"",
+    });
+  });
+  // Keep the six core MATIG services complete even if an older DB row is missing.
+  const dbSlugs=new Set(db.map(s=>s.slug));
+  return [...db,...seedServices.filter(s=>!dbSlugs.has(s.slug)).map(withGraphic)];
 }
 export async function getPackages():Promise<{slug?:string;title:string;price:string;description?:string;features:string[]}[]>{
   const rows=await supabaseSelect<any>("packages","select=*&status=eq.published&order=sort_order.asc");

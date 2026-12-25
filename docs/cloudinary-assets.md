@@ -52,3 +52,21 @@ take priority over these designed graphics.
 | Returns flow | `Matig/use-cases` | `Matig/use-cases/use-case-returns-flow` | https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_1200/Matig/use-cases/use-case-returns-flow.png | Returns/refunds use cases |
 | Lead growth | `Matig/use-cases` | `Matig/use-cases/use-case-lead-growth` | https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_1200/Matig/use-cases/use-case-lead-growth.png | Grow / lead-generation use cases |
 | Automation | `Matig/use-cases` | `Matig/use-cases/use-case-automation` | https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_1200/Matig/use-cases/use-case-automation.png | Build / automation use cases |
+
+
+## Service graphic design assets
+
+Uploaded to Cloudinary folder `Matig/services`. Dynamic folders mean the
+delivery public IDs are bare (the folder is not part of the public ID).
+PNG delivery is used because SVG delivery is restricted (404) on this cloud.
+The site serves these through the central asset map in `lib/assets.ts`;
+admin-uploaded service images always take priority.
+
+| Asset | Local source | Folder | Public ID | Delivery URL | Used for |
+|---|---|---|---|---|---|
+| Zendesk Customer Support | `public/images/service-zendesk-support.svg` | `Matig/services` | `service-zendesk-support` | `https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_1200/service-zendesk-support.png` | Zendesk Customer Support card/detail |
+| Returns & Refunds Management | `public/images/service-returns-refunds.svg` | `Matig/services` | `service-returns-refunds` | `https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_1200/service-returns-refunds.png` | Returns & Refunds Management card/detail |
+| Order Tracking with 17TRACK | `public/images/service-order-tracking.svg` | `Matig/services` | `service-order-tracking` | `https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_1200/service-order-tracking.png` | Order Tracking with 17TRACK card/detail |
+| Shopify Support | `public/images/service-shopify-support.svg` | `Matig/services` | `service-shopify-support` | `https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_1200/service-shopify-support.png` | Shopify Support card/detail |
+| B2B Lead Generation | `public/images/service-lead-generation.svg` | `Matig/services` | `service-lead-generation` | `https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_1200/service-lead-generation.png` | B2B Lead Generation card/detail |
+| Development & Automation | `public/images/service-development-automation.svg` | `Matig/services` | `service-development-automation` | `https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_1200/service-development-automation.png` | Development & Automation card/detail |
