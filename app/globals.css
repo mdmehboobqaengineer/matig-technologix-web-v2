@@ -603,3 +603,13 @@ nav a,.dropdown-button{min-height:40px;display:inline-flex;align-items:center}
  .footer-main-email{white-space:normal;overflow-wrap:anywhere}
 }
 @media(prefers-reduced-motion:reduce){.business-email-avatar,.business-email-btn,.footer-col a{transition:none}.business-email-card:hover .business-email-avatar,.business-email-btn:hover,.footer-col a:hover{transform:none}}
+
+/* Social pills: proper brand icons, balanced icon+label (footer link reset) */
+.footer .social-footer{display:flex;flex-wrap:wrap;gap:10px}
+.footer .social-footer .social-btn{display:inline-flex;flex-direction:row;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:9px 16px 9px 12px;margin:0;border-radius:999px;line-height:1}
+.footer .social-footer .social-icon{width:22px;height:22px}
+.footer .social-footer .social-icon svg{width:20px;height:20px}
+.footer .social-footer .social-label{margin:0;font-size:13.5px;line-height:1}
+.social-btn .social-icon svg{width:19px;height:19px}
+.social-topbar .social-btn{padding:7px}
+@media(max-width:640px){.footer .social-footer .social-btn{flex:1 1 calc(50% - 10px);padding-inline:12px}}
