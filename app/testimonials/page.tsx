@@ -5,6 +5,7 @@ import { pageMeta } from "@/lib/seo";
 import { CTA, Proof } from "@/components/ui";
 import { Stars, TestimonialGrid } from "@/components/testimonials";
 import { BusinessEmailCards } from "@/components/business-emails";
+import { PremiumIcon, type PremiumIconName } from "@/components/premium-icons";
 
 export const metadata = pageMeta(
   "Testimonials & Client Proof",
@@ -13,26 +14,40 @@ export const metadata = pageMeta(
 );
 export const revalidate = 60;
 
-const platforms = ["Zendesk", "Shopify", "17TRACK", "Upwork", "LinkedIn"];
-const stayReasons = [
+const platforms: { label: string; icon: PremiumIconName; tone: "navy" | "green" | "amber" | "teal" | "violet" }[] = [
+  { label: "Zendesk", icon: "zendesk", tone: "teal" },
+  { label: "Shopify", icon: "shopify", tone: "green" },
+  { label: "17TRACK", icon: "tracking", tone: "amber" },
+  { label: "Upwork", icon: "upwork", tone: "green" },
+  { label: "LinkedIn", icon: "linkedin", tone: "navy" },
+];
+const stayReasons: { title: string; text: string; icon: PremiumIconName; tone: "navy" | "green" | "amber" | "violet"; points: string[] }[] = [
   {
     title: "Communication you can plan around",
     text: "Clear updates, honest timelines and one accountable project manager — no chasing freelancers for status.",
+    icon: "communication",
+    tone: "navy",
     points: ["Weekly reporting", "Clear scope before work starts"],
   },
   {
     title: "Support connected to revenue",
     text: "Tickets, returns, refunds and tracking are handled as one customer journey, not isolated tasks.",
+    icon: "revenue",
+    tone: "green",
     points: ["Zendesk + Shopify context", "Returns, refunds & 17TRACK"],
   },
   {
     title: "Start small, then scale",
     text: "Begin with a free audit or small paid pilot, judge real work, then move into a monthly dedicated team.",
+    icon: "pilot",
+    tone: "amber",
     points: ["Small paid pilot first", "Monthly retainer when ready"],
   },
   {
     title: "One team for support, growth & build",
     text: "Customer operations, lead generation and automation stay aligned instead of living in separate silos.",
+    icon: "team",
+    tone: "violet",
     points: ["Support · Grow · Build", "Automation removes repeat work"],
   },
 ];
@@ -95,7 +110,7 @@ export default async function Page() {
       <section className="platform-strip testimonials-platforms" aria-label="Platforms clients trust MATIG inside">
         <div className="wrap platform-row">
           <span className="platform-label">Trusted inside your stack</span>
-          {platforms.map((platform) => <span className="platform-badge" key={platform}>{platform}</span>)}
+          {platforms.map((platform) => <span className="platform-badge" key={platform.label}><PremiumIcon name={platform.icon} tone={platform.tone} className="platform-badge-icon" />{platform.label}</span>)}
           <a className="platform-proof-link" href={settings.upwork} target="_blank" rel="noopener noreferrer">Verify on Upwork →</a>
         </div>
       </section>
@@ -112,7 +127,7 @@ export default async function Page() {
           </div>
           <TestimonialGrid items={testimonials} variant="page" upworkUrl={settings.upwork} />
           <div className="testimonials-proof-note">
-            <span aria-hidden="true">✓</span>
+            <PremiumIcon name="verified" tone="green" className="proof-note-icon" />
             <p><strong>Want to verify the proof?</strong> Review our public Upwork agency profile, then start with a free audit or small paid pilot before any long-term commitment.</p>
             <a className="btn" href={settings.upwork} target="_blank" rel="noopener noreferrer">Verify on Upwork</a>
           </div>
@@ -127,9 +142,9 @@ export default async function Page() {
             <p className="section-sub">The pattern behind the feedback: clear ownership, connected operations and reporting clients can trust.</p>
           </div>
           <div className="grid grid-4 why-stay-grid">
-            {stayReasons.map((reason, index) => (
+            {stayReasons.map((reason) => (
               <article className="card why-stay-card" key={reason.title}>
-                <span className="why-stay-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+                <PremiumIcon name={reason.icon} tone={reason.tone} className="why-stay-icon" />
                 <h3>{reason.title}</h3>
                 <p>{reason.text}</p>
                 <ul className="check-list">{reason.points.map((point) => <li key={point}>{point}</li>)}</ul>
