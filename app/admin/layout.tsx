@@ -3,6 +3,7 @@ import Image from "next/image";
 import type { Metadata } from "next";
 import Logout from "@/components/admin/logout";
 import AdminNav from "@/components/admin/admin-nav";
+import { cloudinaryAssets } from "@/lib/assets";
 
 export const metadata: Metadata = { title: "Admin", robots: { index: false, follow: false } };
 
@@ -12,7 +13,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       <aside className="side">
         <Link href="/admin" className="admin-brand" aria-label="MATIG Technologix admin home">
           <span className="admin-logo">
-            <Image src="/images/matig-logo.svg" alt="MATIG Technologix logo" width={168} height={119} priority />
+            <Image src={cloudinaryAssets.logo} alt="MATIG Technologix logo" width={168} height={119} priority />
           </span>
           <span className="admin-brand-text">
             <strong>MATIG Technologix</strong>
