@@ -997,3 +997,40 @@ nav a,.dropdown-button{min-height:40px;display:inline-flex;align-items:center}
 .testimonial-service-meta{color:var(--green)!important;font-size:12.5px!important;letter-spacing:.01em}
 .is-featured .testimonial-service-meta{color:#8ee6a8!important}
 @media(max-width:860px){.testimonials-grid.is-page.has-four{grid-template-columns:1fr}}
+
+/* ===== Creative verified Upwork review cards ===== */
+.review-grid{align-items:stretch}
+.review-card{background:#fff;border:1px solid #dbe7f5;border-radius:22px;padding:clamp(22px,2.2vw,30px);box-shadow:0 14px 36px rgba(6,43,138,.08)}
+.review-card:before{height:4px;transform:scaleX(1);opacity:.9}
+.review-card:nth-child(2):before{background:linear-gradient(90deg,var(--green),#14b8a6)}
+.review-card:nth-child(3):before{background:linear-gradient(90deg,#0ea5a4,var(--navy))}
+.review-card:nth-child(4):before{background:linear-gradient(90deg,#7c3aed,var(--green))}
+.review-card:hover{transform:translateY(-6px) rotate(-.25deg);box-shadow:0 26px 54px rgba(6,43,138,.15)}
+.review-card.is-featured-review{border:1.5px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,var(--navy),var(--green)) border-box;box-shadow:0 22px 50px rgba(18,168,59,.16)}
+.review-head{display:flex;align-items:center;gap:13px}
+.review-avatar{flex:0 0 auto;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:17px;font-weight:950;letter-spacing:.02em;box-shadow:0 10px 22px rgba(6,43,138,.22);border:3px solid #fff;outline:1px solid #dbe7f5}
+.review-avatar.is-navy{background:linear-gradient(140deg,#0a3aa8,var(--navy))}
+.review-avatar.is-green{background:linear-gradient(140deg,#1cc455,#0b7a2e)}
+.review-avatar.is-teal{background:linear-gradient(140deg,#14b8a6,#0f766e)}
+.review-avatar.is-violet{background:linear-gradient(140deg,#8b5cf6,#6d28d9)}
+.review-avatar.is-photo{object-fit:cover;object-position:top}
+.review-identity{display:grid;gap:1px;min-width:0}
+.review-identity strong{color:#0f2040;font-size:17px;line-height:1.25}
+.review-identity span{color:var(--muted);font-size:13px;font-weight:750;line-height:1.35}
+.review-seal{margin-left:auto;display:inline-flex;align-items:center;gap:5px;color:#075e25;background:#e9f9ef;border:1px solid #bfe8cb;border-radius:999px;padding:5px 10px 5px 6px;font-size:11.5px;font-weight:950;white-space:nowrap}
+.review-seal-icon{width:22px;height:22px;border-radius:50%}
+.review-seal-icon svg{width:14px;height:14px}
+.review-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:18px 0 14px}
+.review-chip{display:inline-flex;align-items:center;min-height:28px;padding:4px 10px;border-radius:999px;background:#eef4ff;color:var(--navy);border:1px solid #d7e5fb;font-size:11.5px;font-weight:900}
+.review-chip.is-date{background:#fff7e8;color:#8a5a00;border-color:#f3dfae}
+.review-quote{position:relative;margin:0;color:#24344d;font-size:clamp(16.5px,1.25vw,18.5px);font-weight:650;line-height:1.65;letter-spacing:-.005em}
+.review-quote:before{content:"“";position:absolute;left:-4px;top:-34px;font-size:64px;line-height:1;color:rgba(18,168,59,.16);font-weight:950;pointer-events:none}
+.is-featured-review .review-quote{font-size:clamp(18px,1.5vw,21px);color:#16283f}
+.review-metric{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;margin:20px 0 0;padding:14px 16px;border-radius:16px;background:linear-gradient(120deg,#e9f9ef,#eef4ff);border:1px solid #bfe8cb}
+.review-metric strong{color:var(--navy);font-size:21px;letter-spacing:-.02em}
+.review-metric span{color:var(--muted);font-size:13px;font-weight:800}
+.review-source{display:flex;align-items:center;gap:9px;margin-top:auto;padding-top:20px;color:#5b6b82;font-size:12.5px;font-weight:900;letter-spacing:.02em}
+.review-upwork-mark{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#14a800;color:#fff;font-size:13px;font-weight:950;box-shadow:0 8px 18px rgba(20,168,0,.3)}
+@media(min-width:1025px){.review-grid.is-page.has-four .review-card:nth-child(even){transform:translateY(14px)}.review-grid.is-page.has-four .review-card:nth-child(even):hover{transform:translateY(8px) rotate(-.25deg)}}
+@media(max-width:560px){.review-seal{padding-right:8px}.review-avatar{width:50px;height:50px}}
+@media(prefers-reduced-motion:reduce){.review-card,.review-card:hover,.review-grid.is-page.has-four .review-card:nth-child(even){transform:none;transition:none}}
