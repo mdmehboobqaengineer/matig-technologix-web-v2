@@ -1,0 +1,3 @@
+import {pageMeta} from "@/lib/seo";import ContactForm from "./form";
+export const metadata=pageMeta("Contact","Contact MATIG for Zendesk support, returns, refunds, tracking, lead generation or automation.","/contact");
+export default async function Page({searchParams}:{searchParams:Promise<{service?:string;type?:string}>}){const q=await searchParams;return <section className="section"><div className="wrap"><p className="eyebrow">Contact</p><h1>Tell us what you need.</h1><p className="lead">Messages go to the MATIG admin panel inbox. We reply within one business day.</p><div className="card" style={{marginTop:28}}><ContactForm service={q.service||""} type={q.type||"contact"}/></div></div></section>}

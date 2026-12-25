@@ -17,3 +17,5 @@ Supabase tables: profiles/admin_users, site_settings, services, packages, use_ca
 Cloudinary folders: matig/logo, matig/services, matig/use-cases, matig/blogs, matig/testimonials, matig/team, matig/packages.
 Supabase stores cloudinary_public_id, secure_url, alt_text, width, height.
 Admin uploads use signed uploads after Supabase admin auth check.
+
+Project Manager: Muhammad Mehboob — Project Manager at MATIG Technologix.
