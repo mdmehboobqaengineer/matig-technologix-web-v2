@@ -330,6 +330,13 @@ insert into public.blog_posts (slug,title,category,excerpt,body,status,published
 ('verified-b2b-prospect-list','How to Build a Verified B2B Prospect List','Lead Generation','Start with a tight ICP, verify every email and deliver outreach-ready data.','Define industry, company size, geography and decision-maker titles first. Verify emails, deduplicate against your CRM, and include LinkedIn URLs and company context so outreach can be personal.','published',now(),'How to Build a Verified B2B Prospect List','Build verified, outreach-ready B2B prospect lists.')
 on conflict (slug) do nothing;
 
+-- Remove legacy duplicate team card ("Mehboob" / support@ founder, no photo).
+-- Public team is exactly: Komal Bilal, Hafiz Tajwer Kamran, Muhammad Saqib
+-- Sajjad, Rao Shahzaib, Muhammad Mehboob.
+delete from public.team_members
+where lower(trim(name)) = 'mehboob'
+   or lower(coalesce(email,'')) like 'support@matigtechnologix.%';
+
 insert into public.team_members (name,role,email,image_url,cloudinary_public_id,linkedin_url,status,sort_order)
 select v.name,v.role,v.email,v.image_url,v.cloudinary_public_id,v.linkedin_url,'published',v.sort_order from (values
 ('Komal Bilal','CEO & Founder','komal@matigtechnologix.online','https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_800/v1798199495/komal-bilal.webp','komal-bilal','https://www.linkedin.com/in/komal-bilal-2368211bb/',1),

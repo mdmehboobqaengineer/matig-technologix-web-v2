@@ -71,7 +71,16 @@ export async function getPosts():Promise<any[]>{
 export async function getTeam():Promise<any[]>{
   const rows=await supabaseSelect<any>("team_members","select=*&status=eq.published&order=sort_order.asc");
   if(!rows) return seedTeam;
-  return rows.map(r=>({name:r.name,role:r.role||"",image:resolveAssetUrl(r.image_url, seedTeam.find(m=>m.name===r.name)?.image||""),bio:r.bio||"",email:r.email||seedTeam.find(m=>m.name===r.name)?.email||"",linkedin:r.linkedin_url||seedTeam.find(m=>m.name===r.name)?.linkedin||""}));
+  // Public team is exactly the five core members, in seed order. Legacy rows
+  // (e.g. the duplicate "Mehboob" / support@ founder card) never render;
+  // a matching DB row still wins so admin photo/LinkedIn/email edits apply.
+  const norm=(s:any)=>String(s||"").trim().toLowerCase();
+  const core=rows.filter(r=>seedTeam.some(m=>norm(m.name)===norm(r.name))&&!norm(r.email).startsWith("support@matigtechnologix."));
+  return seedTeam.map(seed=>{
+    const r=core.find(x=>norm(x.name)===norm(seed.name));
+    if(!r) return seed;
+    return {name:seed.name,role:r.role||seed.role,image:resolveAssetUrl(r.image_url,seed.image),bio:r.bio||"",email:r.email||seed.email,linkedin:r.linkedin_url||seed.linkedin};
+  });
 }
 export async function getFaqs(){
   const rows=await supabaseSelect<any>("faqs","select=*&status=eq.published&order=sort_order.asc");
