@@ -7,6 +7,7 @@ import { LinkedInButton, EmailButton } from "@/components/social-bar";
 import { BusinessEmailCards } from "@/components/business-emails";
 import { ServiceIcon } from "@/components/service-icon";
 import { TestimonialGrid } from "@/components/testimonials";
+import { SkillsStrip } from "@/components/skills-strip";
 import { pageMeta } from "@/lib/seo";
 export const metadata = pageMeta("Zendesk Customer Support, Lead Generation & Automation", "MATIG helps Shopify brands support customers, grow sales and automate operations. 202+ jobs, 100% Job Success.", "/");
 export const revalidate=60;
@@ -51,6 +52,8 @@ export default async function Home() {
     <section className="platform-strip" aria-label="Platforms and tools MATIG works with"><div className="wrap platform-row"><span className="platform-label">We work inside your stack</span>{platforms.map(p=><span className="platform-badge" key={p}>{p}</span>)}</div></section>
 
     <Proof items={settings.proof} />
+
+    <SkillsStrip />
 
     <section className="section"><div className="wrap">
       <div className="section-head"><p className="eyebrow">Sound familiar?</p><h2>Support should protect revenue — not drain your week.</h2><p className="section-sub">Most brands come to MATIG when customer operations start costing sales, reviews and founder time.</p></div>

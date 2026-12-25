@@ -113,7 +113,7 @@ export function PremiumIcon({
 }) {
   return (
     <span className={`premium-icon premium-icon--${tone} ${className}`.trim()} aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" focusable="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" focusable="false">
         {paths[name]}
       </svg>
     </span>
