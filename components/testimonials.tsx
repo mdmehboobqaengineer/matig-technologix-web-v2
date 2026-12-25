@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { cloudinaryAssets } from "@/lib/assets";
 import { PremiumIcon, type PremiumIconName } from "@/components/premium-icons";
+import { UpworkButton } from "@/components/social-bar";
 
 export type Testimonial = {
   quote: string;
@@ -103,8 +104,8 @@ export function TestimonialGrid({ items, variant = "page", upworkUrl }: { items:
       })}
       {variant === "home" && upworkUrl && (
         <div className="testimonials-home-action">
-          <Link className="btn" href="/testimonials">Read client proof</Link>
-          <a className="inline-link" href={upworkUrl} target="_blank" rel="noopener noreferrer">View Upwork agency profile →</a>
+          <Link className="btn btn-proof" href="/testimonials"><span>Read client proof</span><span className="btn-proof-arrow" aria-hidden="true">→</span></Link>
+          <UpworkButton href={upworkUrl} />
         </div>
       )}
     </div>

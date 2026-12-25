@@ -3,7 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { getServices,getPackages,getUseCases,getTestimonials,getPosts,getFaqs,getSettings,getTeam } from "@/lib/content";
 import { Proof, CTA, JsonLd } from "@/components/ui";
-import { LinkedInButton, EmailButton } from "@/components/social-bar";
+import { LinkedInButton, EmailButton, UpworkButton } from "@/components/social-bar";
 import { BusinessEmailCards } from "@/components/business-emails";
 import { ServiceIcon } from "@/components/service-icon";
 import { TestimonialGrid } from "@/components/testimonials";
@@ -100,7 +100,7 @@ export default async function Home() {
     </div></section>
 
     <section className="section alt testimonials-section"><div className="wrap">
-      <div className="section-head testimonials-head"><p className="eyebrow">Testimonials</p><h2>Clients stay because communication is clear.</h2><p className="section-sub">202+ jobs, 7,172 hours, $60K+ earned and 100% Job Success on Upwork — plus 500+ support tickets handled in 3 months. <a className="inline-link" href={settings.upwork} target="_blank" rel="noopener noreferrer">Verify our Upwork agency profile →</a></p></div>
+      <div className="section-head testimonials-head"><p className="eyebrow">Testimonials</p><h2>Clients stay because communication is clear.</h2><p className="section-sub">202+ jobs, 7,172 hours, $60K+ earned and 100% Job Success on Upwork — plus 500+ support tickets handled in 3 months. <UpworkButton href={settings.upwork} label="Verify on Upwork" className="btn-upwork-compact" /></p></div>
       <TestimonialGrid items={testimonials} variant="home" upworkUrl={settings.upwork} />
     </div></section>
 

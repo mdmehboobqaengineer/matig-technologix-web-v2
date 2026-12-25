@@ -36,3 +36,7 @@ export function EmailButton({ email, name, compact = false }: { email?: string; 
   const href = `mailto:${email}?subject=${encodeURIComponent(`Inquiry for ${name} — MATIG Technologix`)}`;
   return <a className="member-email" href={href} aria-label={`Email ${name} at ${email}`} title={`Email ${name}: ${email}`}><span className="social-icon"><Icon name="mail" /></span>{!compact && <span>{email}</span>}</a>;
 }
+
+export function UpworkButton({ href, label = "View Upwork agency profile", className = "" }: { href: string; label?: string; className?: string }) {
+  return <a className={`btn btn-upwork ${className}`.trim()} href={href} target="_blank" rel="noopener noreferrer" aria-label={`${label} (opens in a new tab)`}><span className="btn-upwork-icon"><Icon name="upwork" /></span><span>{label}</span><span className="btn-upwork-arrow" aria-hidden="true">→</span></a>;
+}
