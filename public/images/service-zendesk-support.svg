@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+<title>Zendesk Support graphic by MATIG Technologix</title><desc>500+ tickets handled. Fast, consistent replies.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#062B8A"/><stop offset="1" stop-color="#12A83B"/></linearGradient><linearGradient id="panel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.98"/><stop offset="1" stop-color="#EEF6FF" stop-opacity="0.94"/></linearGradient></defs>
+<rect width="1200" height="760" rx="42" fill="url(#bg)"/>
+<circle cx="1050" cy="80" r="230" fill="#FFFFFF" opacity="0.13"/><circle cx="90" cy="700" r="190" fill="#FFFFFF" opacity="0.11"/>
+<g stroke="#FFFFFF" stroke-opacity="0.16"><path d="M0 150H1200M0 300H1200M0 450H1200M0 600H1200M200 0V760M400 0V760M600 0V760M800 0V760M1000 0V760"/></g>
+<rect x="56" y="52" width="690" height="656" rx="34" fill="url(#panel)"/>
+<rect x="86" y="84" width="250" height="42" rx="21" fill="#062B8A"/><text x="112" y="112" font-family="Arial, sans-serif" font-size="20" font-weight="800" letter-spacing="2" fill="#FFFFFF">MATIG SERVICE</text>
+<text x="86" y="184" font-family="Arial, sans-serif" font-size="54" font-weight="900" fill="#062B8A">Zendesk Support</text>
+<text x="86" y="238" font-family="Arial, sans-serif" font-size="34" font-weight="800" fill="#12A83B">500+ tickets handled</text>
+<rect x="86" y="292" width="560" height="54" rx="16" fill="#FFFFFF" opacity="0.94"/><circle cx="124" cy="319" r="17" fill="#12A83B"/><path d="M116 319 l6 6 l11 -13" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><text x="160" y="327" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#183153">New ticket</text><rect x="520" y="310" width="92" height="18" rx="9" fill="#062B8A" opacity="0.16"/><rect x="86" y="364" width="560" height="54" rx="16" fill="#FFFFFF" opacity="0.94"/><circle cx="124" cy="391" r="17" fill="#12A83B"/><path d="M116 391 l6 6 l11 -13" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><text x="160" y="399" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#183153">Returns question</text><rect x="520" y="382" width="92" height="18" rx="9" fill="#062B8A" opacity="0.16"/><rect x="86" y="436" width="560" height="54" rx="16" fill="#FFFFFF" opacity="0.94"/><circle cx="124" cy="463" r="17" fill="#12A83B"/><path d="M116 463 l6 6 l11 -13" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><text x="160" y="471" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#183153">Tracking update</text><rect x="520" y="454" width="92" height="18" rx="9" fill="#062B8A" opacity="0.16"/>
+<rect x="790" y="112" width="330" height="330" rx="34" fill="#FFFFFF" opacity="0.16" stroke="#FFFFFF" stroke-opacity="0.45"/>
+<circle cx="955" cy="242" r="82" fill="#FFFFFF"/><path d="M910 244 l32 32 l62 -72" fill="none" stroke="#12A83B" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="955" y="382" text-anchor="middle" font-family="Arial, sans-serif" font-size="31" font-weight="900" fill="#FFFFFF">Queue clear</text>
+<rect x="790" y="486" width="330" height="128" rx="28" fill="#07111F" opacity="0.72"/>
+<text x="826" y="538" font-family="Arial, sans-serif" font-size="27" font-weight="800" fill="#FFFFFF">Support. Grow. Build.</text>
+<text x="826" y="580" font-family="Arial, sans-serif" font-size="23" fill="#DCEBFF">Fast, consistent replies</text>
+<text x="86" y="682" font-family="Arial, sans-serif" font-size="22" font-weight="800" fill="#64748B">MATIG Technologix</text>
+</svg>

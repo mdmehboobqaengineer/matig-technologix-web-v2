@@ -8,6 +8,7 @@ import { BusinessEmailCards } from "@/components/business-emails";
 import { ServiceIcon } from "@/components/service-icon";
 import { TestimonialGrid } from "@/components/testimonials";
 import { SkillsStrip } from "@/components/skills-strip";
+import { ServicesSection } from "@/components/services";
 import { UseCaseGrid } from "@/components/use-cases";
 import { pageMeta } from "@/lib/seo";
 export const metadata = pageMeta("Zendesk Customer Support, Lead Generation & Automation", "MATIG helps Shopify brands support customers, grow sales and automate operations. 202+ jobs, 100% Job Success.", "/");
@@ -19,11 +20,6 @@ const pains=[
  ["tracking","“Where is my order?” eats the day","Tracking questions crowd out the conversations that actually save sales."],
  ["chargebacks","Returns and refunds create chargebacks","Slow eligibility checks and silent refund timelines turn small issues into disputes."],
  ["stalled","Growth work stalls behind support","Lead research, outreach and manual reporting never reach the top of the list."],
-];
-const pillars=[
- {key:"Support",icon:"support",title:"Support customers",text:"A dedicated CX team inside your Zendesk — tickets, returns, refunds and tracking handled with macros, escalation rules and weekly reporting.",points:["Zendesk Tier 1 & 2","Returns & refunds","17TRACK proactive updates"]},
- {key:"Grow",icon:"grow",title:"Win new customers",text:"Verified B2B prospect lists and LinkedIn outreach that give your sales team conversations, not spreadsheets to clean.",points:["ICP prospect research","Verified emails","CRM-ready data"]},
- {key:"Build",icon:"build",title:"Build & automate",text:"Shopify fixes, integrations and automations that remove the manual work causing repeat tickets in the first place.",points:["Node.js & JavaScript","Python & databases","Google Apps Script"]},
 ];
 const steps=[
  ["1","Free CX & growth audit","We review your ticket types, returns flow, tracking messages and growth funnel, then show exactly where time and sales leak."],
@@ -61,11 +57,7 @@ export default async function Home() {
       <div className="grid grid-4">{pains.map(([icon,t,d])=><article className="card pain-card" key={t}><ServiceIcon name={icon} variant="pain" /><h3>{t}</h3><p>{d}</p></article>)}</div>
     </div></section>
 
-    <section className="section alt"><div className="wrap">
-      <div className="section-head"><p className="eyebrow">Support · Grow · Build</p><h2>One team for support, growth and build.</h2><p className="section-sub">Hire one accountable partner instead of juggling freelancers for tickets, leads and tech fixes.</p></div>
-      <div className="grid">{pillars.map(p=><article className="card pillar-card" key={p.key}><ServiceIcon name={p.icon} variant="pillar" /><span className="tag">{p.key}</span><h3>{p.title}</h3><p>{p.text}</p><ul className="check-list">{p.points.map(x=><li key={x}>{x}</li>)}</ul></article>)}</div>
-      <div className="grid services-grid">{services.map(s => <article className="card service-card" key={s.slug}><ServiceIcon name={s.slug} /><span className="tag">{s.pillar}</span><h3>{s.title}</h3><p>{s.short}</p>{Array.isArray(s.bullets)&&s.bullets.length>0&&<ul className="mini-list">{s.bullets.slice(0,2).map((b:string)=><li key={b}>{b}</li>)}</ul>}<Link className="card-link" href={`/services/${s.slug}`}>Learn more <span aria-hidden="true">→</span></Link></article>)}</div>
-    </div></section>
+    <ServicesSection services={services} />
 
     <section className="section"><div className="wrap audit-box">
       <div><div className="audit-logo"><Image src={settings.logo} alt="MATIG Technologix logo" width={190} height={135} /></div><p className="eyebrow">Free lead magnet</p><h2>Get a free CX & growth audit.</h2><p className="lead">Send your store or website and we will map the fastest wins across support, returns, tracking and lead generation — before you spend anything on a retainer.</p>

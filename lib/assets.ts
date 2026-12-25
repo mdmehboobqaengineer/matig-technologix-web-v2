@@ -1,5 +1,5 @@
 // Designed MATIG pics hosted on Cloudinary (cloud: llal1jyw).
-// Dynamic folders in Cloudinary: Matig/logo, Matig/team, Matig/testimonials and Matig/use-cases; public IDs are bare
+// Dynamic folders in Cloudinary: Matig/logo, Matig/team, Matig/testimonials, Matig/use-cases and Matig/services; public IDs are bare
 // (the folder is not part of the delivery public ID).
 export const cloudinaryAssets = {
   logo: "https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_400/v1798199450/matig-logo.png",
@@ -20,7 +20,26 @@ export const cloudinaryAssets = {
   useCaseReturnsFlow: "https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_1200/Matig/use-cases/use-case-returns-flow.png",
   useCaseLeadGrowth: "https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_1200/Matig/use-cases/use-case-lead-growth.png",
   useCaseAutomation: "https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_1200/Matig/use-cases/use-case-automation.png",
+  // Service graphic design assets in Cloudinary folder Matig/services.
+  // Dynamic folder: public IDs are bare. PNG delivery is used because SVG
+  // delivery is restricted (404) on this cloud.
+  serviceZendeskSupport: "https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_1200/service-zendesk-support.png",
+  serviceReturnsRefunds: "https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_1200/service-returns-refunds.png",
+  serviceOrderTracking: "https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_1200/service-order-tracking.png",
+  serviceShopifySupport: "https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_1200/service-shopify-support.png",
+  serviceLeadGeneration: "https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_1200/service-lead-generation.png",
+  serviceDevelopmentAutomation: "https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_1200/service-development-automation.png",
 } as const;
+
+export const serviceGraphicFor = (slug = "", title = ""): string => {
+  const key = `${slug} ${title}`.toLowerCase();
+  if (key.includes("return") || key.includes("refund")) return cloudinaryAssets.serviceReturnsRefunds;
+  if (key.includes("tracking") || key.includes("17track")) return cloudinaryAssets.serviceOrderTracking;
+  if (key.includes("shopify")) return cloudinaryAssets.serviceShopifySupport;
+  if (key.includes("lead") || key.includes("prospect")) return cloudinaryAssets.serviceLeadGeneration;
+  if (key.includes("development") || key.includes("automation") || key.includes("build")) return cloudinaryAssets.serviceDevelopmentAutomation;
+  return cloudinaryAssets.serviceZendeskSupport;
+};
 
 export const useCaseGraphicFor = (category = "", service = "", slug = ""): string => {
   const key = `${category} ${service} ${slug}`.toLowerCase();
@@ -56,6 +75,12 @@ const legacyAssetMap: Record<string, string> = {
   "/images/use-case-returns-flow.svg": cloudinaryAssets.useCaseReturnsFlow,
   "/images/use-case-lead-growth.svg": cloudinaryAssets.useCaseLeadGrowth,
   "/images/use-case-automation.svg": cloudinaryAssets.useCaseAutomation,
+  "/images/service-zendesk-support.svg": cloudinaryAssets.serviceZendeskSupport,
+  "/images/service-returns-refunds.svg": cloudinaryAssets.serviceReturnsRefunds,
+  "/images/service-order-tracking.svg": cloudinaryAssets.serviceOrderTracking,
+  "/images/service-shopify-support.svg": cloudinaryAssets.serviceShopifySupport,
+  "/images/service-lead-generation.svg": cloudinaryAssets.serviceLeadGeneration,
+  "/images/service-development-automation.svg": cloudinaryAssets.serviceDevelopmentAutomation,
   // Restricted Cloudinary SVG delivery URLs for these graphics map to PNG delivery.
   "https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_1200/Matig/use-cases/use-case-support-dashboard.svg": cloudinaryAssets.useCaseSupportDashboard,
   "https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_1200/Matig/use-cases/use-case-returns-flow.svg": cloudinaryAssets.useCaseReturnsFlow,

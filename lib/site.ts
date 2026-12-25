@@ -20,14 +20,108 @@ export const proof = [
   { value: "100%", label: "Job Success" },
   { value: "500+", label: "Support tickets in 3 months" },
 ];
-export type Service = { slug: string; title: string; pillar: string; short: string; body: string; bullets: string[] };
+export type Service = {
+  slug: string; title: string; pillar: string; short: string; body: string; bullets: string[];
+  outcome: string; result: string; audience: string; deliverables: string[]; process: string[];
+  tools: string[]; faqs: { q: string; a: string }[]; image?: string;
+};
 export const services: Service[] = [
-  { slug: "zendesk-customer-support", title: "Zendesk Customer Support", pillar: "Support", short: "Dedicated Zendesk agents for Shopify and DTC brands.", body: "We handle customer tickets with clear macros, SLAs, escalation rules and weekly reporting so your customers get fast, consistent answers.", bullets: ["Tier 1 & Tier 2 ticket handling","Macros and help-center workflows","CSAT and first-response reporting"] },
-  { slug: "returns-refunds-management", title: "Returns & Refunds Management", pillar: "Support", short: "Returns helper, exchanges and refund processing support.", body: "A simple returns process customers trust, with policy checks, carrier updates and refund status communication.", bullets: ["Return eligibility checks","Exchange and refund updates","Chargeback-prevention communication"] },
-  { slug: "order-tracking-17track", title: "Order Tracking with 17TRACK", pillar: "Support", short: "Reduce “Where is my order?” tickets proactively.", body: "We monitor tracking, message customers before they ask, and resolve delayed, lost or exception shipments.", bullets: ["17TRACK monitoring","Proactive delay messages","WISMO ticket reduction"] },
-  { slug: "shopify-support", title: "Shopify Support", pillar: "Support", short: "Store operations, product updates and customer journey fixes.", body: "Shopify support connected to your customer service, so repeat ticket causes get fixed at the source.", bullets: ["Product and order updates","Checkout and policy checks","App and workflow support"] },
-  { slug: "b2b-lead-generation", title: "B2B Lead Generation", pillar: "Grow", short: "Verified prospect lists and LinkedIn outreach.", body: "Targeted B2B prospect research with verified emails, LinkedIn URLs, company details and outreach support.", bullets: ["ICP prospect lists","Email verification","LinkedIn outreach support"] },
-  { slug: "development-automation", title: "Development & Automation", pillar: "Build", short: "Node.js, JavaScript, Python and Google Apps Script automation.", body: "Websites, integrations, dashboards and automations that remove manual work from support and sales operations.", bullets: ["Node.js / JavaScript / HTML / CSS","Python and databases","Google Apps Script workflows"] },
+  {
+    slug: "zendesk-customer-support", title: "Zendesk Customer Support", pillar: "Support",
+    short: "Dedicated Zendesk agents for Shopify and DTC brands.",
+    body: "We handle customer tickets with clear macros, SLAs, escalation rules and weekly reporting so your customers get fast, consistent answers.",
+    bullets: ["Tier 1 & Tier 2 ticket handling", "Macros and help-center workflows", "CSAT and first-response reporting"],
+    outcome: "Faster, consistent customer replies without hiring a full in-house team.",
+    result: "500+ tickets handled in 3 months",
+    audience: "Shopify and DTC brands with growing ticket volume",
+    deliverables: ["Daily Zendesk queue coverage", "Macros for orders, returns, refunds and tracking", "Escalation rules for urgent or sensitive cases", "Weekly ticket-driver and response-time report"],
+    process: ["Audit ticket types and current macros", "Agree tone, SLAs and escalation rules", "Start with a small paid pilot queue", "Scale into a monthly dedicated team"],
+    tools: ["Zendesk", "Shopify", "17TRACK", "Slack / email reporting"],
+    faqs: [
+      { q: "Can MATIG work inside our existing Zendesk?", a: "Yes. We work in your Zendesk with your macros, tags, views and escalation rules, then improve them as patterns appear." },
+      { q: "What tickets do you handle?", a: "Orders, tracking, returns, exchanges, refunds, product questions and Tier 1/Tier 2 support, with clear escalation for sensitive cases." },
+    ],
+  },
+  {
+    slug: "returns-refunds-management", title: "Returns & Refunds Management", pillar: "Support",
+    short: "Returns helper, exchanges and refund processing support.",
+    body: "A simple returns process customers trust, with policy checks, carrier updates and refund status communication.",
+    bullets: ["Return eligibility checks", "Exchange and refund updates", "Chargeback-prevention communication"],
+    outcome: "Customers know exactly what happens next, so disputes and chargebacks drop.",
+    result: "Clear return and refund status updates",
+    audience: "eCommerce brands where returns create reviews, disputes or repeat tickets",
+    deliverables: ["Return eligibility and policy checks", "Exchange and refund status messages", "Carrier and warehouse follow-up", "Chargeback-prevention communication"],
+    process: ["Review policy, return window and refund timeline", "Create customer update templates", "Pilot on live return requests", "Report return reasons and refund delays weekly"],
+    tools: ["Zendesk", "Shopify", "17TRACK", "Returns portals"],
+    faqs: [
+      { q: "Do you process refunds in Shopify?", a: "We can support the workflow and customer communication, and process agreed actions inside your tools with clear approval rules." },
+      { q: "Can you help reduce chargebacks?", a: "Yes. Fast acknowledgement, clear timelines and proactive refund updates remove the silence that usually triggers disputes." },
+    ],
+  },
+  {
+    slug: "order-tracking-17track", title: "Order Tracking with 17TRACK", pillar: "Support",
+    short: "Reduce “Where is my order?” tickets proactively.",
+    body: "We monitor tracking, message customers before they ask, and resolve delayed, lost or exception shipments.",
+    bullets: ["17TRACK monitoring", "Proactive delay messages", "WISMO ticket reduction"],
+    outcome: "Customers hear about delays from you first, not after opening a ticket.",
+    result: "Fewer “Where is my order?” tickets",
+    audience: "Shopify stores shipping locally or internationally with tracking questions",
+    deliverables: ["17TRACK exception monitoring", "Proactive delay and delivery messages", "Lost or stuck shipment follow-up", "WISMO macro and reporting workflow"],
+    process: ["Connect order and tracking views", "Define delay thresholds and message templates", "Monitor exceptions daily", "Report WISMO drivers and carrier issues"],
+    tools: ["17TRACK", "Shopify", "Zendesk", "Email / SMS updates"],
+    faqs: [
+      { q: "How does proactive tracking reduce tickets?", a: "Customers mainly ask when they feel uninformed. A clear delay message with a new estimate prevents many repeat contacts." },
+      { q: "Which shipments do you watch?", a: "Delayed, exception, stuck, returned-to-sender and delivered-but-not-received cases, based on your agreed rules." },
+    ],
+  },
+  {
+    slug: "shopify-support", title: "Shopify Support", pillar: "Support",
+    short: "Store operations, product updates and customer journey fixes.",
+    body: "Shopify support connected to your customer service, so repeat ticket causes get fixed at the source.",
+    bullets: ["Product and order updates", "Checkout and policy checks", "App and workflow support"],
+    outcome: "Store issues get fixed at the source instead of becoming repeat tickets.",
+    result: "Support connected to store operations",
+    audience: "Shopify brands that need reliable store operations beside customer support",
+    deliverables: ["Product, collection and order updates", "Checkout, shipping and policy checks", "App and workflow support", "Ticket-driver fixes with the CX team"],
+    process: ["Audit store, policies and repeat ticket causes", "Prioritize quick customer-journey fixes", "Pilot updates with approval rules", "Report fixes and remaining friction weekly"],
+    tools: ["Shopify", "Zendesk", "17TRACK", "Google Sheets"],
+    faqs: [
+      { q: "Is this Shopify development or support?", a: "It is store operations support connected to CX. Larger custom development is covered by Development & Automation." },
+      { q: "Can you update products and policies?", a: "Yes, with your approval rules for pricing, product content, shipping, returns and refund policy pages." },
+    ],
+  },
+  {
+    slug: "b2b-lead-generation", title: "B2B Lead Generation", pillar: "Grow",
+    short: "Verified prospect lists and LinkedIn outreach.",
+    body: "Targeted B2B prospect research with verified emails, LinkedIn URLs, company details and outreach support.",
+    bullets: ["ICP prospect lists", "Email verification", "LinkedIn outreach support"],
+    outcome: "Sales-ready prospects your team can contact with confidence.",
+    result: "202+ jobs delivered · 100% Job Success",
+    audience: "B2B SaaS, agencies and service companies that need verified decision-makers",
+    deliverables: ["ICP prospect research", "Verified business emails", "LinkedIn URLs and company context", "CRM-ready lists and outreach support"],
+    process: ["Define ICP, geography and decision-maker titles", "Build a small sample list for approval", "Verify, deduplicate and enrich contacts", "Deliver CRM-ready data with clear fields"],
+    tools: ["LinkedIn", "Email verification", "CRM enrichment", "Google Sheets"],
+    faqs: [
+      { q: "Can we start with a sample list?", a: "Yes. A small sample or paid pilot lets you check ICP fit, fields and verification quality before a larger list." },
+      { q: "What fields are included?", a: "Typically name, title, company, website, LinkedIn URL, verified email, location and relevant company context." },
+    ],
+  },
+  {
+    slug: "development-automation", title: "Development & Automation", pillar: "Build",
+    short: "Node.js, JavaScript, Python and Google Apps Script automation.",
+    body: "Websites, integrations, dashboards and automations that remove manual work from support and sales operations.",
+    bullets: ["Node.js / JavaScript / HTML / CSS", "Python and databases", "Google Apps Script workflows"],
+    outcome: "Manual reporting and copy-paste work becomes a reliable automated workflow.",
+    result: "Manual hours reduced with connected tools",
+    audience: "Teams losing hours to reporting, integrations and repeat operational tasks",
+    deliverables: ["Node.js and JavaScript development", "HTML, CSS and database work", "Python scripts and data workflows", "Google Apps Script automations and dashboards"],
+    process: ["Map the manual workflow and data sources", "Build a small working automation first", "Test with real operational data", "Document, monitor and improve monthly"],
+    tools: ["Node.js", "JavaScript", "HTML & CSS", "Python", "Databases", "Google Apps Script"],
+    faqs: [
+      { q: "What should we automate first?", a: "Start with the report or copy-paste task your team repeats every week. It is easy to measure and usually pays back quickly." },
+      { q: "Can automation connect support and sales data?", a: "Yes. We connect store, support, CRM and spreadsheet data into clear dashboards and alerts." },
+    ],
+  },
 ];
 export const packages = [
   { title: "CX Starter", price: "Monthly retainer", features: ["Zendesk tickets","Returns & refunds","17TRACK order tracking","Weekly report"] },
