@@ -9,6 +9,8 @@ import { cloudinaryAssets } from "@/lib/assets";
 import { CTA, JsonLd } from "@/components/ui";
 import { BusinessEmailCards } from "@/components/business-emails";
 import { BlogCard, NewsletterForm } from "@/components/blog";
+import { BlogToc } from "@/components/blog-toc";
+import { SocialIcon } from "@/components/social-bar";
 import { formatBlogDate } from "@/lib/blog";
 
 export const revalidate = 60;
@@ -90,9 +92,9 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const relatedServices = services.filter((s: any) => String(s.pillar).toLowerCase() === p.pillar).slice(0, 3);
   const url = `${site.url}/blog/${p.slug}`;
   const share = [
-    { label: "Share on LinkedIn", href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}` },
-    { label: "Share on Facebook", href: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}` },
-    { label: "Share by email", href: `mailto:?subject=${encodeURIComponent(p.title)}&body=${encodeURIComponent(`${p.title}\n${url}`)}` },
+    { key: "linkedin", label: "LinkedIn", aria: "Share this article on LinkedIn", href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}` },
+    { key: "facebook", label: "Facebook", aria: "Share this article on Facebook", href: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}` },
+    { key: "mail", label: "Email", aria: "Share this article by email", href: `mailto:?subject=${encodeURIComponent(p.title)}&body=${encodeURIComponent(`${p.title}\n${url}`)}` },
   ];
   const articleLd = {
     "@context": "https://schema.org",
@@ -138,7 +140,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     {faqLd && <JsonLd data={faqLd} />}
 
     <section className="hero blog-article-hero">
-      <div className="wrap">
+      <div className="wrap blog-article-wrap">
         <nav className="blog-breadcrumb" aria-label="Breadcrumb">
           <Link href="/">Home</Link><span aria-hidden="true">›</span>
           <Link href="/blog">Blog</Link><span aria-hidden="true">›</span>
@@ -169,22 +171,48 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     </section>
 
     <section className="section blog-article-section">
-      <div className="wrap blog-article-grid">
-        <aside className="blog-toc" aria-label="Article contents">
-          <strong>In this article</strong>
-          <ol>{toc.map((t) => <li key={t.id}><a href={`#${t.id}`}>{t.label}</a></li>)}</ol>
+      <div className="wrap blog-article-wrap blog-article-grid">
+        <aside className="blog-sidebar" aria-label="Article contents and actions">
+          <nav className="blog-toc" aria-label="Article contents">
+            <strong><span className="blog-toc-kicker" aria-hidden="true">☰</span> In this article</strong>
+            <BlogToc items={toc} />
+          </nav>
           <div className="blog-share">
-            <strong>Share</strong>
-            {share.map((s) => <a key={s.label} href={s.href} target={s.href.startsWith("mailto:") ? undefined : "_blank"} rel="noreferrer">{s.label}</a>)}
+            <strong>Share this article</strong>
+            <div className="blog-share-row">
+              {share.map((s) => (
+                <a key={s.key} className={`blog-share-btn is-${s.key}`} href={s.href} aria-label={s.aria}
+                  target={s.href.startsWith("mailto:") ? undefined : "_blank"} rel="noreferrer">
+                  <span className="blog-share-icon"><SocialIcon name={s.key} /></span><span>{s.label}</span>
+                </a>
+              ))}
+            </div>
           </div>
           <div className="blog-toc-cta">
+            <span className="blog-toc-cta-logo"><Image src={settings.logo} alt="MATIG Technologix logo" width={150} height={107} sizes="96px" /></span>
             <strong>Need this done for you?</strong>
-            <p>Free CX audit, then a small paid pilot before any retainer.</p>
+            <p>Free CX audit first, then a small paid pilot — see real work before any monthly retainer.</p>
             <Link className="btn primary blog-read-btn" href="/contact?type=cx_audit"><span>Get a Free CX Audit</span><span className="blog-btn-arrow" aria-hidden="true">→</span></Link>
+            <Link className="btn blog-toc-cta-alt" href="/packages">View packages</Link>
           </div>
         </aside>
 
         <article className="blog-article-body">
+          <details className="blog-toc-mobile">
+            <summary><span>In this article</span><span className="blog-toc-mobile-count">{toc.length} sections</span></summary>
+            <BlogToc items={toc} />
+          </details>
+          <aside className="blog-takeaway" aria-label="Key takeaway">
+            <span className="blog-takeaway-logo"><Image src={settings.logo} alt="MATIG Technologix logo" width={120} height={86} sizes="72px" /></span>
+            <div>
+              <strong>MATIG key takeaway</strong>
+              <p>{p.excerpt}</p>
+              <div className="blog-takeaway-actions">
+                <Link className="btn primary blog-read-btn" href="/contact?type=cx_audit"><span>Get a Free CX Audit</span><span className="blog-btn-arrow" aria-hidden="true">→</span></Link>
+                <Link className="btn blog-service-btn" href="/packages">View packages</Link>
+              </div>
+            </div>
+          </aside>
           {blocks.map((b, i) => b.type === "h2"
             ? <h2 key={i} id={b.id}>{b.text}</h2>
             : b.type === "ul"
@@ -233,11 +261,12 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
             </article>
           ))}
         </div>
-        <p className="section-sub center-note">
-          Compare <Link className="inline-link" href="/packages">packages</Link>, see{" "}
-          <Link className="inline-link" href="/use-cases">use cases</Link> and{" "}
-          <Link className="inline-link" href="/testimonials">verified testimonials</Link>.
-        </p>
+        <div className="actions blog-related-actions">
+          <Link className="btn primary blog-read-btn" href="/packages"><span>Compare packages</span><span className="blog-btn-arrow" aria-hidden="true">→</span></Link>
+          <Link className="btn blog-service-btn" href="/use-cases">See use cases</Link>
+          <Link className="btn blog-package-btn" href="/testimonials">Verified testimonials</Link>
+          <Link className="btn blog-service-btn" href="/contact?type=cx_audit">Get a Free CX Audit</Link>
+        </div>
       </div>
     </section>}
 
