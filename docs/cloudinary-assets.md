@@ -4,7 +4,7 @@ Cloudinary cloud: `llal1jyw`. All designed/edited MATIG pics below are uploaded
 and verified, and the site now serves them from Cloudinary (seed/fallback URLs in
 `lib/assets.ts`, Supabase seed + backfill in `supabase/schema.sql`).
 
-Cloudinary dynamic folders: `Matig/logo`, `Matig/team`, `Matig/testimonials` and `Matig/use-cases`. Public IDs are bare —
+Cloudinary dynamic folders: `Matig/logo`, `Matig/team`, `Matig/testimonials`, `Matig/use-cases`, `Matig/services` and `Matig/packages`. Public IDs are bare —
 the folder is not part of the delivery public ID.
 
 | Asset | Folder | Public ID | Delivery URL | Used for |
@@ -72,19 +72,17 @@ admin-uploaded service images always take priority.
 | Development & Automation | `public/images/service-development-automation.svg` | `Matig/services` | `service-development-automation` | `https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_1200/service-development-automation.png` | Development & Automation card/detail |
 
 
-## Package graphic design assets (pending parent upload)
+## Package graphic design assets
 
-Designed package graphics are local source/fallback until the parent uploads
-them to Cloudinary folder `Matig/packages`. The site serves them through the
-central asset map in `lib/assets.ts`; admin-uploaded package images
-(`image_url` + `cloudinary_public_id` in Admin → Packages) always take priority.
-After upload, swap the three `package*` values in `lib/assets.ts` and the
-schema backfill `image_url`s to Cloudinary PNG delivery URLs (SVG delivery is
-restricted/404 on this cloud), e.g.
-`https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_1200/package-cx-starter.png`.
+Uploaded to Cloudinary folder `Matig/packages`. Dynamic folders mean the
+delivery public IDs are bare (the folder is not part of the public ID).
+PNG delivery is used because SVG delivery is restricted (404) on this cloud.
+The site serves these through the central asset map in `lib/assets.ts`;
+admin-uploaded package images (`image_url` + `cloudinary_public_id` in
+Admin → Packages) always take priority. Local SVGs remain source/fallback.
 
-| Asset | Local source | Intended folder | Intended public ID | Current delivery | Used for |
+| Asset | Local source | Folder | Public ID | Delivery URL | Used for |
 |---|---|---|---|---|---|
-| CX Starter | `public/images/package-cx-starter.svg` | `Matig/packages` | `package-cx-starter` | `/images/package-cx-starter.svg` | CX Starter card (homepage + /packages) |
-| Support + Growth | `public/images/package-support-growth.svg` | `Matig/packages` | `package-support-growth` | `/images/package-support-growth.svg` | Support + Growth featured card |
-| Dedicated Team | `public/images/package-dedicated-team.svg` | `Matig/packages` | `package-dedicated-team` | `/images/package-dedicated-team.svg` | Dedicated Team card |
+| CX Starter | `public/images/package-cx-starter.svg` | `Matig/packages` | `package-cx-starter` | `https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_1200/package-cx-starter.png` | CX Starter card (homepage + /packages) |
+| Support + Growth | `public/images/package-support-growth.svg` | `Matig/packages` | `package-support-growth` | `https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_1200/package-support-growth.png` | Support + Growth featured card |
+| Dedicated Team | `public/images/package-dedicated-team.svg` | `Matig/packages` | `package-dedicated-team` | `https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_1200/package-dedicated-team.png` | Dedicated Team card |

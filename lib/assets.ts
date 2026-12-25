@@ -1,5 +1,5 @@
 // Designed MATIG pics hosted on Cloudinary (cloud: llal1jyw).
-// Dynamic folders in Cloudinary: Matig/logo, Matig/team, Matig/testimonials, Matig/use-cases and Matig/services; package graphics are local until parent upload to Matig/packages; public IDs are bare
+// Dynamic folders in Cloudinary: Matig/logo, Matig/team, Matig/testimonials, Matig/use-cases, Matig/services and Matig/packages; public IDs are bare
 // (the folder is not part of the delivery public ID).
 export const cloudinaryAssets = {
   logo: "https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_400/v1798199450/matig-logo.png",
@@ -29,14 +29,12 @@ export const cloudinaryAssets = {
   serviceShopifySupport: "https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_1200/service-shopify-support.png",
   serviceLeadGeneration: "https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_1200/service-lead-generation.png",
   serviceDevelopmentAutomation: "https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_1200/service-development-automation.png",
-  // Package graphic design assets: local source/fallback until parent uploads
-  // them to Cloudinary folder Matig/packages. Intended public IDs:
-  // package-cx-starter, package-support-growth, package-dedicated-team.
-  // After upload, swap these to Cloudinary PNG delivery URLs (SVG delivery
-  // is restricted on this cloud); admin-uploaded package images win.
-  packageCxStarter: "/images/package-cx-starter.svg",
-  packageSupportGrowth: "/images/package-support-growth.svg",
-  packageDedicatedTeam: "/images/package-dedicated-team.svg",
+  // Package graphic design assets in Cloudinary folder Matig/packages.
+  // Dynamic folder: public IDs are bare. PNG delivery is used because SVG
+  // delivery is restricted (404) on this cloud; admin-uploaded images win.
+  packageCxStarter: "https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_1200/package-cx-starter.png",
+  packageSupportGrowth: "https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_1200/package-support-growth.png",
+  packageDedicatedTeam: "https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_1200/package-dedicated-team.png",
 } as const;
 
 export const serviceGraphicFor = (slug = "", title = ""): string => {
@@ -96,6 +94,12 @@ const legacyAssetMap: Record<string, string> = {
   "/images/service-shopify-support.svg": cloudinaryAssets.serviceShopifySupport,
   "/images/service-lead-generation.svg": cloudinaryAssets.serviceLeadGeneration,
   "/images/service-development-automation.svg": cloudinaryAssets.serviceDevelopmentAutomation,
+  "/images/package-cx-starter.svg": cloudinaryAssets.packageCxStarter,
+  "/images/package-support-growth.svg": cloudinaryAssets.packageSupportGrowth,
+  "/images/package-dedicated-team.svg": cloudinaryAssets.packageDedicatedTeam,
+  "https://res.cloudinary.com/llal1jyw/image/upload/package-cx-starter.svg": cloudinaryAssets.packageCxStarter,
+  "https://res.cloudinary.com/llal1jyw/image/upload/package-support-growth.svg": cloudinaryAssets.packageSupportGrowth,
+  "https://res.cloudinary.com/llal1jyw/image/upload/package-dedicated-team.svg": cloudinaryAssets.packageDedicatedTeam,
   // Restricted Cloudinary SVG delivery URLs for these graphics map to PNG delivery.
   "https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_1200/Matig/use-cases/use-case-support-dashboard.svg": cloudinaryAssets.useCaseSupportDashboard,
   "https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_1200/Matig/use-cases/use-case-returns-flow.svg": cloudinaryAssets.useCaseReturnsFlow,
