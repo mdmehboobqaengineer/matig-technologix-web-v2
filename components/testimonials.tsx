@@ -74,11 +74,18 @@ export function TestimonialGrid({ items, variant = "page", upworkUrl }: { items:
               {points.map((point) => <li key={point}>{point}</li>)}
             </ul>
             <footer className="testimonial-person">
-              {t.image ? (
-                <Image src={t.image} alt={`${t.name} testimonial`} width={112} height={112} className="testimonial-avatar is-photo" loading="lazy" sizes="56px" />
-              ) : (
-                <span className="testimonial-avatar" aria-hidden="true">{initials(t.name)}</span>
-              )}
+              <span className="testimonial-avatar-wrap">
+                <Image
+                  src={t.image || cloudinaryAssets.testimonialClientPlaceholder}
+                  alt={t.image ? `${t.name}, ${category} client testimonial` : `${t.name} client image placeholder`}
+                  width={112}
+                  height={112}
+                  className={`testimonial-avatar is-photo${t.image ? "" : " is-placeholder"}`}
+                  loading="lazy"
+                  sizes="56px"
+                />
+                {!t.image && <span className="testimonial-avatar-initials" aria-hidden="true">{initials(t.name)}</span>}
+              </span>
               <span className="testimonial-identity">
                 <strong>{t.name}</strong>
                 <span>{meta || category}</span>

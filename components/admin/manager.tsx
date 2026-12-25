@@ -1,6 +1,6 @@
 "use client";
 import {useEffect,useState} from "react";
-type Field={name:string;label:string;type?:"text"|"textarea"|"select"|"number"|"lines"|"url";options?:string[];required?:boolean};
+type Field={name:string;label:string;type?:"text"|"textarea"|"select"|"number"|"lines"|"url";options?:string[];required?:boolean;help?:string};
 export const CONFIGS:Record<string,{title:string;fields:Field[];titleField:string}> = {
   services:{title:"Services",titleField:"title",fields:[
     {name:"title",label:"Title",required:true},{name:"slug",label:"Slug",required:true},
@@ -24,7 +24,9 @@ export const CONFIGS:Record<string,{title:string;fields:Field[];titleField:strin
   testimonials:{title:"Testimonials",titleField:"client_name",fields:[
     {name:"client_name",label:"Client name",required:true},{name:"client_role",label:"Role"},{name:"company",label:"Company"},
     {name:"country",label:"Country"},{name:"service",label:"Service"},{name:"quote",label:"Quote",type:"textarea",required:true},
-    {name:"rating",label:"Rating 1-5",type:"number"},{name:"image_url",label:"Image URL",type:"url"},
+    {name:"rating",label:"Rating 1-5",type:"number"},
+    {name:"image_url",label:"Client image URL",type:"url",help:"Upload the real client photo to Cloudinary or paste its URL. Leave blank to use the created MATIG client placeholder."},
+    {name:"cloudinary_public_id",label:"Cloudinary public ID",help:"Filled automatically after upload; keep it with the client image for media management."},
     {name:"status",label:"Status",type:"select",options:["draft","published"]},{name:"sort_order",label:"Sort order",type:"number"}]},
   blog_posts:{title:"Blog Posts",titleField:"title",fields:[
     {name:"title",label:"Title",required:true},{name:"slug",label:"Slug",required:true},{name:"category",label:"Category"},
@@ -78,12 +80,13 @@ export default function Manager({table}:{table:string}){
     if(!up.ok){setMsg("Cloudinary upload failed.");return;}
     await fetch("/api/admin/media_assets",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({cloudinary_public_id:d.public_id,secure_url:d.secure_url,alt_text:file.name,folder:sig.folder,width:d.width,height:d.height})});
     const input=document.querySelector<HTMLInputElement>(`input[name="${field}"]`); if(input) input.value=d.secure_url;
+    const publicId=document.querySelector<HTMLInputElement>('input[name="cloudinary_public_id"]'); if(publicId) publicId.value=d.public_id||"";
     setMsg("Image uploaded to Cloudinary and saved to Media Library.");
   }
   return <><div className="admin-head"><h1>{cfg.title}</h1><button className="btn primary" onClick={()=>setEditing(blank())}>+ Add new</button></div>
   {msg&&<p role="status" className="notice">{msg}</p>}
   <div className="table-wrap"><table className="table"><thead><tr><th>Title</th><th>Status</th><th>Order</th><th>Actions</th></tr></thead>
-  <tbody>{rows.map(r=><tr key={r.id}><td><strong>{r[cfg.titleField]}</strong>{r.slug&&<><br/><small>/{r.slug}</small></>}</td>
+  <tbody>{rows.map(r=><tr key={r.id}><td>{table==="testimonials"&&<img className="admin-thumb" src={r.image_url||"/images/testimonial-client-placeholder.svg"} alt=""/>}<strong>{r[cfg.titleField]}</strong>{r.slug&&<><br/><small>/{r.slug}</small></>}</td>
     <td><span className="pill">{r.status||"—"}</span></td><td>{r.sort_order??"—"}</td>
     <td className="row-actions"><button className="btn small-btn" onClick={()=>setEditing(r)}>Edit</button>
     <button className="btn small-btn danger" onClick={()=>del(r)}>Delete</button></td></tr>)}
@@ -96,6 +99,7 @@ export default function Manager({table}:{table:string}){
         :f.type==="select"
         ?<select name={f.name} defaultValue={editing[f.name]||f.options?.[0]}>{f.options?.map(o=><option key={o} value={o}>{o}</option>)}</select>
         :<input name={f.name} type={f.type==="number"?"number":f.type==="url"?"url":"text"} required={f.required} defaultValue={editing[f.name]??""}/>}
+      {f.help&&<span className="field-help">{f.help}</span>}
       {(f.name.includes("image")||f.name.includes("cover"))&&<span className="upload-row"><input type="file" accept="image/*" onChange={e=>{const file=e.target.files?.[0]; if(file) upload(file,f.name);}}/><small>Upload to Cloudinary or paste URL above</small></span>}
     </label>)}
     <div className="full actions"><button className="btn primary" disabled={busy}>{busy?"Saving…":"Save"}</button>

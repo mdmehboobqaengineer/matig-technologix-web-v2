@@ -28,3 +28,18 @@ the folder is not part of the delivery public ID.
   re-running `supabase/schema.sql` backfills `site_settings`, `team_members`
   (`image_url` + `cloudinary_public_id`) and upserts `media_assets` rows.
 - Local files in `public/images/` and the local favicon are kept as source/fallback.
+
+## Pending upload — testimonial client placeholder
+
+Created locally and currently served as the fallback when a Supabase testimonial
+has no `image_url`:
+
+| Asset | Local source | Intended Cloudinary folder | Intended public ID | Used for |
+|---|---|---|---|---|
+| Client placeholder | `public/images/testimonial-client-placeholder.svg` | `Matig/testimonials` | `testimonial-client-placeholder` | Circular testimonial avatar until a real client image is added in Admin → Testimonials |
+
+After upload, replace `cloudinaryAssets.testimonialClientPlaceholder` in
+`lib/assets.ts` with the verified Cloudinary delivery URL and record the asset
+in Supabase `media_assets`. Real client photos should be uploaded per
+testimonial in Admin → Testimonials, which saves `image_url` and
+`cloudinary_public_id`.

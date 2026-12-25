@@ -11,6 +11,9 @@ export const cloudinaryAssets = {
   muhammadSaqibSajjad: "https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_800/v1798199496/muhammad-saqib-sajjad.webp",
   raoShahzaib: "https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_800/v1798199497/rao-shahzaib.webp",
   muhammadMehboob: "https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_800/v1798199498/muhammad-mehboob.webp",
+  // Created placeholder until a real testimonial client image is supplied.
+  // Parent upload target: Cloudinary Matig/testimonials, public ID testimonial-client-placeholder.
+  testimonialClientPlaceholder: "/images/testimonial-client-placeholder.svg",
 } as const;
 
 // Legacy local designed-pic paths (still present in older Supabase rows) map to
