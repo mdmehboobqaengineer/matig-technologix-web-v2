@@ -974,3 +974,20 @@ nav a,.dropdown-button{min-height:40px;display:inline-flex;align-items:center}
 @media(max-width:700px){.usecase-body-v3{padding:21px 20px 22px}.usecase-body-v3 .usecase-result-headline{font-size:30px}.usecase-media-v3{aspect-ratio:16/10}.usecase-result-badge{left:13px;bottom:13px}.usecase-media-v3 .usecase-category{left:13px;top:13px}.usecase-featured-badge{right:13px;top:13px}}
 @media(max-width:390px){.usecase-body-v3 .usecase-actions{flex-direction:column}.usecase-body-v3 .usecase-actions .btn{width:100%}.usecase-result-badge{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.usecase-media-v3 .usecase-img,.usecase-body-v3 .usecase-actions .btn{transition:none}.usecase-card-v3:hover .usecase-media-v3 .usecase-img,.usecase-body-v3 .usecase-actions .btn:hover{transform:none}}
+
+/* Upwork agency CTA pair */
+.testimonials-home-action{gap:14px;margin-top:10px}
+.btn-upwork,.btn-proof{min-height:52px;padding:10px 20px 10px 12px;border-radius:14px;font-size:15px;font-weight:950;line-height:1;text-decoration:none!important;transition:transform .18s ease,box-shadow .18s ease,background .18s ease,border-color .18s ease}
+.btn-upwork{gap:11px;border:1px solid #0d7a00;background:linear-gradient(135deg,#1db954 0%,#14a800 55%,#0d7a00 100%);color:#fff!important;box-shadow:0 14px 30px rgba(20,168,0,.32),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn-upwork-icon{display:grid;place-items:center;width:34px;height:34px;flex:0 0 auto;border-radius:10px;background:rgba(255,255,255,.18);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
+.btn-upwork-icon svg{width:22px;height:22px;display:block}
+.btn-upwork-arrow,.btn-proof-arrow{display:inline-block;font-size:18px;transition:transform .18s ease}
+.btn-upwork:hover,.btn-upwork:focus-visible{transform:translateY(-3px);box-shadow:0 20px 42px rgba(20,168,0,.42),0 0 0 4px rgba(20,168,0,.16);color:#fff!important}
+.btn-upwork:hover .btn-upwork-arrow,.btn-upwork:focus-visible .btn-upwork-arrow,.btn-proof:hover .btn-proof-arrow,.btn-proof:focus-visible .btn-proof-arrow{transform:translateX(4px)}
+.btn-proof{gap:10px;padding-inline:22px;border:1.5px solid #b9cdea;background:linear-gradient(180deg,#fff,#f3f7ff);color:var(--navy)!important;box-shadow:0 12px 28px rgba(6,43,138,.12)}
+.btn-proof:hover,.btn-proof:focus-visible{transform:translateY(-3px);border-color:var(--navy);background:var(--navy);color:#fff!important;box-shadow:0 18px 38px rgba(6,43,138,.3)}
+.btn-upwork.btn-lg{min-height:58px;padding:11px 24px 11px 13px;font-size:16px}
+.btn-upwork-compact{min-height:42px;margin-left:10px;padding:7px 14px 7px 8px;border-radius:11px;font-size:13.5px;vertical-align:middle}
+.btn-upwork-compact .btn-upwork-icon{width:28px;height:28px;border-radius:8px}.btn-upwork-compact .btn-upwork-icon svg{width:18px;height:18px}
+@media(max-width:640px){.testimonials-home-action{flex-direction:column;align-items:stretch}.testimonials-home-action .btn-upwork,.testimonials-home-action .btn-proof{width:100%;justify-content:center}.btn-upwork-compact{margin:10px 0 0}}
+@media(prefers-reduced-motion:reduce){.btn-upwork,.btn-proof,.btn-upwork-arrow,.btn-proof-arrow{transition:none}.btn-upwork:hover,.btn-proof:hover{transform:none}}

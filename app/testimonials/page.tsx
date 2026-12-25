@@ -6,6 +6,7 @@ import { CTA, Proof } from "@/components/ui";
 import { Stars, TestimonialGrid } from "@/components/testimonials";
 import { BusinessEmailCards } from "@/components/business-emails";
 import { PremiumIcon, type PremiumIconName } from "@/components/premium-icons";
+import { UpworkButton } from "@/components/social-bar";
 
 export const metadata = pageMeta(
   "Testimonials & Client Proof",
@@ -73,7 +74,7 @@ export default async function Page() {
               <span>202+ completed jobs · $60K+ earned on Upwork</span>
             </div>
             <div className="actions">
-              <a className="btn primary btn-lg" href={settings.upwork} target="_blank" rel="noopener noreferrer">View Upwork agency profile →</a>
+              <UpworkButton href={settings.upwork} className="btn-lg" />
               <Link className="btn btn-lg testimonials-hero-ghost" href="/contact?type=cx_audit">Get a Free CX Audit</Link>
             </div>
             <ul className="hero-checks testimonials-hero-checks">
