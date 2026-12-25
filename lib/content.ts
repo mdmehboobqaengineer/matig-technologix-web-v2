@@ -20,7 +20,7 @@ export async function getUseCases():Promise<any[]>{
 export async function getTestimonials():Promise<any[]>{
   const rows=await supabaseSelect<any>("testimonials","select=*&status=eq.published&order=sort_order.asc");
   if(!rows) return seedTestimonials;
-  return rows.map(r=>({quote:r.quote,name:r.client_name,role:r.client_role||r.service||"",company:r.company||"",country:r.country||"",image:r.image_url||""}));
+  return rows.map(r=>({quote:r.quote,name:r.client_name,role:r.client_role||r.service||"",service:r.service||r.client_role||"",company:r.company||"",country:r.country||"",image:resolveAssetUrl(r.image_url,""),rating:Number(r.rating)||5}));
 }
 export async function getPosts():Promise<any[]>{
   const rows=await supabaseSelect<any>("blog_posts","select=*&status=eq.published&order=published_at.desc.nullslast,created_at.desc");

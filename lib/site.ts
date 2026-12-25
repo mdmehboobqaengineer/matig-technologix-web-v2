@@ -40,9 +40,9 @@ export const useCases = [
   { slug: "automation-operations", title: "Automation for Operations", meta: "Shopify · Google Apps Script", result: "Manual hours reduced", text: "Reporting and workflow automation connecting support, sales and store data." },
 ];
 export const testimonials = [
-  { quote: "Reliable communication, fast turnaround and work delivered exactly as briefed.", name: "Upwork Client", role: "Lead Generation" },
-  { quote: "A support partner that understands Shopify customers, returns and refunds.", name: "eCommerce Client", role: "Customer Support" },
-  { quote: "Professional team, clear reporting and consistent quality across projects.", name: "International Client", role: "Ongoing Partnership" },
+  { quote: "Reliable communication, fast turnaround and work delivered exactly as briefed.", name: "Upwork Client", role: "Lead Generation", service: "Lead Generation", rating: 5 },
+  { quote: "A support partner that understands Shopify customers, returns and refunds.", name: "eCommerce Client", role: "Customer Support", service: "Customer Support", rating: 5 },
+  { quote: "Professional team, clear reporting and consistent quality across projects.", name: "International Client", role: "Ongoing Partnership", service: "Ongoing Partnership", rating: 5 },
 ];
 export const posts = [
   { slug: "reduce-where-is-my-order-tickets", title: "How Shopify Brands Reduce “Where Is My Order?” Tickets", category: "Customer Support", excerpt: "Use 17TRACK proactively, set delivery expectations and message customers before they open a ticket.", body: "Most WISMO tickets are preventable. Confirm dispatch clearly, share tracking early, monitor exceptions daily, and send a proactive delay message with a new delivery estimate. Connect tracking status to Zendesk macros so agents answer in one click." },
