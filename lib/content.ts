@@ -29,7 +29,7 @@ export async function getPosts():Promise<any[]>{
 export async function getTeam():Promise<any[]>{
   const rows=await supabaseSelect<any>("team_members","select=*&status=eq.published&order=sort_order.asc");
   if(!rows) return seedTeam;
-  return rows.map(r=>({name:r.name,role:r.role||"",image:r.image_url||"",bio:r.bio||"",email:r.email||"",linkedin:r.linkedin_url||""}));
+  return rows.map(r=>({name:r.name,role:r.role||"",image:r.image_url||"",bio:r.bio||"",email:r.email||"",linkedin:r.linkedin_url||seedTeam.find(m=>m.name===r.name)?.linkedin||""}));
 }
 export async function getFaqs(){
   const rows=await supabaseSelect<any>("faqs","select=*&status=eq.published&order=sort_order.asc");

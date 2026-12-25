@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { getServices,getPackages,getUseCases,getTestimonials,getPosts,getFaqs,getSettings,getTeam } from "@/lib/content";
 import { Proof, CTA, JsonLd } from "@/components/ui";
+import { LinkedInButton } from "@/components/social-bar";
 import { pageMeta } from "@/lib/seo";
 export const metadata = pageMeta("Zendesk Customer Support, Lead Generation & Automation", "MATIG helps Shopify brands support customers, grow sales and automate operations. 202+ jobs, 100% Job Success.", "/");
 export const revalidate=60;
@@ -106,7 +107,7 @@ export default async function Home() {
 
     <section className="section"><div className="wrap">
       <div className="section-head"><p className="eyebrow">Meet the team</p><h2>Real specialists. One project manager.</h2><p className="section-sub">Projects are managed by Muhammad Mehboob — Project Manager at MATIG Technologix — so you always know who owns delivery.</p></div>
-      <div className="team-strip">{team.map(m=><article className="team-mini" key={m.name}>{m.image?<Image src={m.image} alt={`${m.name}, ${m.role} at MATIG Technologix`} width={360} height={432} className="team-mini-photo" sizes="(max-width:860px) 45vw, 200px"/>:<span className="avatar" aria-hidden="true">{m.name.split(" ").map((x:string)=>x[0]).slice(0,2).join("")}</span>}<strong>{m.name}</strong><span>{m.role}</span></article>)}</div>
+      <div className="team-strip">{team.map(m=><article className="team-mini" key={m.name}>{m.image?<Image src={m.image} alt={`${m.name}, ${m.role} at MATIG Technologix`} width={360} height={432} className="team-mini-photo" sizes="(max-width:860px) 45vw, 200px"/>:<span className="avatar" aria-hidden="true">{m.name.split(" ").map((x:string)=>x[0]).slice(0,2).join("")}</span>}<strong>{m.name}</strong><span>{m.role}</span><LinkedInButton href={m.linkedin} name={m.name} compact /></article>)}</div>
       <div className="actions center-actions"><Link className="btn" href="/team">Meet the full team</Link></div>
     </div></section>
 
