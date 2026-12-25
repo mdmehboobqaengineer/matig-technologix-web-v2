@@ -14,7 +14,12 @@ export async function POST(req:Request){
     // redirect allowlist; the callback defaults to /admin.
     const redirectTo=`${origin}/auth/callback`;
     const r=await fetch(`${supabaseUrl}/auth/v1/otp?redirect_to=${encodeURIComponent(redirectTo)}`,{method:"POST",headers:{apikey:supabaseAnon,"Content-Type":"application/json"},body:JSON.stringify({email,create_user:false})});
-    if(!r.ok) return NextResponse.json({error:"Could not send magic link. Check the email is an invited admin."},{status:502});
+    if(!r.ok){
+      const e=await r.json().catch(()=>null);
+      const detail=String(e?.msg||e?.message||e?.error_description||e?.error||"").toLowerCase();
+      if(r.status===429||detail.includes("rate limit")) return NextResponse.json({error:"Email rate limit reached. Please wait about 1 hour, then request one magic link, or sign in with password."},{status:429});
+      return NextResponse.json({error:"Could not send magic link. Please try again later, or sign in with password."},{status:502});
+    }
     return NextResponse.json({ok:true,message:"Magic link sent. Open it on this device to sign in."});
   }
   const password=String(b.password||"");
