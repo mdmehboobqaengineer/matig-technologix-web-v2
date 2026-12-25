@@ -320,11 +320,9 @@ update public.testimonials set client_role='Founder', service='Web Scraping', te
 update public.testimonials set client_role='Sales Development Team Lead', service='Lead Generation', testimonial_date='Feb 2021', verified=true, rating=coalesce(rating,5), status='published', sort_order=3, image_url=coalesce(nullif(image_url,''),'https://res.cloudinary.com/llal1jyw/image/upload/v1798204625/testimonial-client-placeholder.svg'), cloudinary_public_id=coalesce(nullif(cloudinary_public_id,''),'testimonial-client-placeholder') where client_name='Marcin U.';
 update public.testimonials set client_role='Owner', service='Facebook Ads Lead Generation', testimonial_date='May 2021', verified=true, rating=coalesce(rating,5), status='published', sort_order=4, image_url=coalesce(nullif(image_url,''),'https://res.cloudinary.com/llal1jyw/image/upload/v1798204625/testimonial-client-placeholder.svg'), cloudinary_public_id=coalesce(nullif(cloudinary_public_id,''),'testimonial-client-placeholder') where client_name='Steve R.';
 
--- Retire placeholder/generic testimonials (draft, not delete, so admin can review; delete manually if unwanted).
-update public.testimonials set status='draft' where client_name in ('Upwork Client','eCommerce Client','International Client','Sarah Mitchell')
+-- Delete fake/placeholder testimonials. Only the 4 original verified reviews above remain seeded.
+delete from public.testimonials where client_name in ('James Carter','Emily Chen','Sarah Mitchell','Upwork Client','eCommerce Client','International Client')
   or quote in ('Reliable communication, fast turnaround and work delivered exactly as briefed.','A support partner that understands Shopify customers, returns and refunds.','Professional team, clear reporting and consistent quality across projects.');
--- Optional hard delete instead of draft:
--- delete from public.testimonials where client_name in ('Upwork Client','eCommerce Client','International Client','Sarah Mitchell');
 
 insert into public.blog_posts (slug,title,category,excerpt,body,status,published_at,seo_title,seo_description) values
 ('reduce-where-is-my-order-tickets','How Shopify Brands Reduce “Where Is My Order?” Tickets','Customer Support','Use 17TRACK proactively, set delivery expectations and message customers before they open a ticket.','Most WISMO tickets are preventable. Confirm dispatch clearly, share tracking early, monitor exceptions daily, and send a proactive delay message with a new delivery estimate. Connect tracking status to Zendesk macros so agents answer in one click.','published',now(),'How Shopify Brands Reduce WISMO Tickets','Use 17TRACK proactively to reduce Where Is My Order support tickets.'),
