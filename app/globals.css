@@ -613,3 +613,18 @@ nav a,.dropdown-button{min-height:40px;display:inline-flex;align-items:center}
 .social-btn .social-icon svg{width:19px;height:19px}
 .social-topbar .social-btn{padding:7px}
 @media(max-width:640px){.footer .social-footer .social-btn{flex:1 1 calc(50% - 10px);padding-inline:12px}}
+
+/* Business email cards: real Cloudinary pics instead of initials */
+.business-email-avatar{width:72px;height:72px;border-radius:18px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:0 14px 28px rgba(6,43,138,.18)}
+.business-email-avatar img{width:100%;height:100%;display:block;object-fit:cover;object-position:top center;transition:transform .3s ease}
+.business-email-avatar.is-logo{padding:6px;background:#fff}
+.business-email-avatar.is-logo img{object-fit:contain;object-position:center}
+.business-email-card:hover .business-email-avatar{transform:translateY(-2px)}
+.business-email-card:hover .business-email-avatar img{transform:scale(1.08)}
+.business-email-address{grid-column:1/-1;font-size:14px;white-space:nowrap;overflow:visible;text-overflow:clip;margin-top:8px}
+.business-email-note{grid-column:1/-1}
+@media(max-width:480px){
+ .business-email-avatar{width:64px;height:64px;border-radius:16px}
+ .business-email-address{font-size:13.5px;white-space:normal;overflow-wrap:anywhere;line-height:1.45}
+}
+@media(prefers-reduced-motion:reduce){.business-email-avatar img{transition:none}.business-email-card:hover .business-email-avatar img{transform:none}}
