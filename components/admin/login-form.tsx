@@ -9,6 +9,8 @@ export default function LoginForm() {
   useEffect(() => { // invite / magic-link redirect tokens in hash
     const h = new URLSearchParams(window.location.hash.replace(/^#/, ""));
     const at = h.get("access_token"), rt = h.get("refresh_token");
+    const err = h.get("error_description");
+    if (err) setMsg(decodeURIComponent(err.replace(/\+/g, " ")));
     if (at) {
       setMsg("Signing you in…");
       fetch("/api/admin/session", {
@@ -16,7 +18,7 @@ export default function LoginForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ access_token: at, refresh_token: rt, expires_in: Number(h.get("expires_in") || 3600) }),
       }).then(r => {
-        if (r.ok) window.location.href = "/admin";
+        if (r.ok) window.location.href = (h.get("type") === "invite" || h.get("type") === "recovery") ? "/admin/set-password" : "/admin";
         else setMsg("This link is not for an admin account.");
       });
     }

@@ -7,7 +7,13 @@ export async function POST(req:Request){
   if(!email) return NextResponse.json({error:"Email required"},{status:400});
   if(b.mode==="magic"){
     const origin=new URL(req.url).origin;
-    const r=await fetch(`${supabaseUrl}/auth/v1/otp`,{method:"POST",headers:{apikey:supabaseAnon,"Content-Type":"application/json"},body:JSON.stringify({email,create_user:false,options:{email_redirect_to:`${origin}/admin/login`}})});
+    // GoTrue reads redirect_to from the query string (the JS client's
+    // options.email_redirect_to is translated to this). Putting it in the
+    // body is ignored and Supabase falls back to the Site URL (homepage).
+    // Plain /auth/callback (no query) so it exact-matches the dashboard
+    // redirect allowlist; the callback defaults to /admin.
+    const redirectTo=`${origin}/auth/callback`;
+    const r=await fetch(`${supabaseUrl}/auth/v1/otp?redirect_to=${encodeURIComponent(redirectTo)}`,{method:"POST",headers:{apikey:supabaseAnon,"Content-Type":"application/json"},body:JSON.stringify({email,create_user:false})});
     if(!r.ok) return NextResponse.json({error:"Could not send magic link. Check the email is an invited admin."},{status:502});
     return NextResponse.json({ok:true,message:"Magic link sent. Open it on this device to sign in."});
   }
