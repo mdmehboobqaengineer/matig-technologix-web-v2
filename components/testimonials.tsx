@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { cloudinaryAssets } from "@/lib/assets";
 import { PremiumIcon, type PremiumIconName } from "@/components/premium-icons";
 import { UpworkButton } from "@/components/social-bar";
 
@@ -16,22 +15,6 @@ export type Testimonial = {
   date?: string;
   verified?: boolean;
 };
-
-const categoryPoints: Record<string, string[]> = {
-  "Lead Generation": ["Punctual, accurate and honest", "Long-term working relationship", "True expert on Lead Generation"],
-  "Web Scraping": ["Dependable and extremely fast", "Trustworthy and fairly priced", "Repeat work over several months"],
-  "Facebook Ads Lead Generation": ["Professionalism and patience", "Clear resolution", "Would work with the team again"],
-  "Lead list of Healthcare Providers": ["Thousands of leads generated", "Receptive to new instructions", "Quick to solve problems"],
-  "Customer Support": ["Shopify customer understanding", "Returns & refunds handled", "Clear customer communication"],
-};
-
-function categoryOf(t: Testimonial) {
-  const value = `${t.service || ""} ${t.role || ""}`.toLowerCase();
-  if (value.includes("lead")) return "Lead Generation";
-  if (value.includes("ongoing") || value.includes("partner")) return "Ongoing Partnership";
-  if (value.includes("support") || value.includes("zendesk") || value.includes("shopify")) return "Customer Support";
-  return t.service || t.role || "Client Feedback";
-}
 
 function initials(name: string) {
   return name.split(/\s+/).filter(Boolean).slice(0, 2).map((part) => part[0]?.toUpperCase()).join("") || "M";
@@ -50,60 +33,47 @@ export function Stars({ rating = 5 }: { rating?: number }) {
   );
 }
 
-function QuoteIcon() {
-  return <PremiumIcon name="quote" tone="green" className="testimonial-quote-icon" />;
-}
+const avatarTones = ["is-navy", "is-green", "is-teal", "is-violet"];
 
 export function TestimonialGrid({ items, variant = "page", upworkUrl }: { items: Testimonial[]; variant?: "page" | "home"; upworkUrl?: string }) {
   if (!items.length) return null;
   return (
-    <div className={`testimonials-grid is-${variant}${items.length === 3 ? " has-three" : items.length === 4 ? " has-four" : ""}`}>
+    <div className={`testimonials-grid review-grid is-${variant}${items.length === 3 ? " has-three" : items.length === 4 ? " has-four" : ""}`}>
       {items.map((t, index) => {
-        const category = categoryOf(t);
-        const points = categoryPoints[t.service || ""] || categoryPoints[category] || ["Clear communication", "Professional delivery", "Consistent quality"];
-        const featured = variant === "page" && index === 0;
-        const meta = [t.role, t.company, t.country].filter(Boolean).join(" · ");
-        const serviceMeta = [t.service, t.date].filter(Boolean).join(" · ");
+        const hasRealImage = Boolean(t.image && !t.image.includes("testimonial-client-placeholder"));
+        const featured = index === 0;
         return (
-          <blockquote className={`testimonial-card${featured ? " is-featured" : ""}`} key={`${t.name}-${t.quote}`}>
-            <span className="testimonial-glow" aria-hidden="true" />
-            <div className="testimonial-top">
-              <span className="testimonial-tag">{category}</span>
-              <Stars rating={t.rating} />
-            </div>
-            <QuoteIcon />
-            <p className="testimonial-quote">“{t.quote}”</p>
-            <ul className="testimonial-points">
-              {points.map((point) => <li key={point}>{point}</li>)}
-            </ul>
-            <footer className="testimonial-person">
-              <span className="testimonial-avatar-wrap">
-                <Image
-                  src={t.image || cloudinaryAssets.testimonialClientPlaceholder}
-                  alt={t.image ? `${t.name}, ${category} client testimonial` : `${t.name} client image placeholder`}
-                  width={144}
-                  height={144}
-                  className={`testimonial-avatar is-photo${t.image ? "" : " is-placeholder"}`}
-                  loading="lazy"
-                  unoptimized={!t.image}
-                  sizes="72px"
-                />
-                {!t.image && <span className="testimonial-avatar-initials" aria-hidden="true">{initials(t.name)}</span>}
-              </span>
-              <span className="testimonial-identity">
+          <blockquote className={`testimonial-card review-card${featured ? " is-featured-review" : ""}`} key={`${t.name}-${t.quote}`}>
+            <header className="review-head">
+              {hasRealImage ? (
+                <Image src={t.image!} alt={`${t.name}, verified MATIG client`} width={112} height={112} className="review-avatar is-photo" loading="lazy" sizes="56px" />
+              ) : (
+                <span className={`review-avatar ${avatarTones[index % avatarTones.length]}`} aria-hidden="true">{initials(t.name)}</span>
+              )}
+              <span className="review-identity">
                 <strong>{t.name}</strong>
-                <span>{meta || category}</span>{serviceMeta && <span className="testimonial-service-meta">{serviceMeta}</span>}
+                <span>{t.role}</span>
               </span>
-              <span className="testimonial-verified" title={t.verified ? "Verified client testimonial" : "Client feedback shared with MATIG Technologix"}>
-                <PremiumIcon name="verified" tone="green" className="testimonial-verified-icon" />
-                {t.verified ? "Verified" : "Client feedback"}
-              </span>
-            </footer>
-            {featured && (
-              <span className="testimonial-featured-mark" aria-hidden="true">
-                <Image src={cloudinaryAssets.mark} alt="" width={72} height={72} loading="lazy" />
-              </span>
+              {t.verified && (
+                <span className="review-seal" title="Verified Upwork review">
+                  <PremiumIcon name="verified" tone="green" className="review-seal-icon" />
+                  Verified
+                </span>
+              )}
+            </header>
+            <div className="review-meta">
+              <Stars rating={t.rating} />
+              {t.service && <span className="review-chip">{t.service}</span>}
+              {t.date && <span className="review-chip is-date">{t.date}</span>}
+            </div>
+            <p className="review-quote">“{t.quote}”</p>
+            {featured && t.name === "Kelsey D." && (
+              <p className="review-metric"><strong>Thousands of leads</strong><span>generated for the client’s company</span></p>
             )}
+            <footer className="review-source">
+              <span className="review-upwork-mark" aria-hidden="true">Up</span>
+              <span>{t.verified ? "Verified Upwork review" : "Client review"}</span>
+            </footer>
           </blockquote>
         );
       })}
