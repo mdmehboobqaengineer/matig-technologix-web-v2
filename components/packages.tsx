@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { PremiumIcon, type PremiumIconName } from "@/components/premium-icons";
+import { packageContactHref } from "@/lib/contact-options";
 
 export type PackageItem = {
   slug?: string;
@@ -24,7 +25,7 @@ const packageMeta: Record<string, { icon: PremiumIconName; tone: "navy" | "green
 export function PackageCard({ pkg, index, priority = false }: { pkg: PackageItem; index: number; priority?: boolean }) {
   const featured = pkg.featured || index === 1;
   const meta = packageMeta[pkg.slug || ""] || packageMeta["cx-starter"];
-  const contactHref = `/contact?type=package&service=${encodeURIComponent(pkg.title)}`;
+  const contactHref = packageContactHref(pkg.slug || pkg.title);
   return (
     <article className={`pkg-card${featured ? " is-featured" : ""}`}>
       <div className="pkg-media">
@@ -69,7 +70,7 @@ export function PackageCard({ pkg, index, priority = false }: { pkg: PackageItem
           <Link className={`btn btn-lg ${featured ? "primary" : "pkg-btn"}`} href={contactHref}>
             Request pricing <span aria-hidden="true">→</span>
           </Link>
-          <Link className="pkg-pilot-link" href={`/contact?type=cx_audit&service=${encodeURIComponent(pkg.title)}`}>
+          <Link className="pkg-pilot-link" href={packageContactHref(pkg.slug || pkg.title, { type: "cx_audit" })}>
             Start with a small paid pilot
           </Link>
         </div>
@@ -161,7 +162,7 @@ export function PackageComparison({ packages }: { packages: PackageItem[] }) {
             <th scope="row">Next step</th>
             {plans.map((pkg, i) => (
               <td key={pkg.slug || pkg.title} className={i === 1 ? "pkg-compare-featured" : undefined}>
-                <Link className={`btn ${i === 1 ? "primary" : "pkg-btn"}`} href={`/contact?type=package&service=${encodeURIComponent(pkg.title)}`}>
+                <Link className={`btn ${i === 1 ? "primary" : "pkg-btn"}`} href={packageContactHref(pkg.slug || pkg.title)}>
                   Request pricing
                 </Link>
               </td>

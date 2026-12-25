@@ -7,7 +7,7 @@ export const ADMIN_TABLES:Record<string,{label:string;fields:string[];order:stri
   team_members:{label:"Team Members",order:"sort_order.asc",fields:["name","role","bio","email","linkedin_url","image_url","cloudinary_public_id","status","sort_order"]},
   faqs:{label:"FAQs",order:"sort_order.asc",fields:["question","answer","status","sort_order"]},
   media_assets:{label:"Media Library",order:"created_at.desc",fields:["cloudinary_public_id","secure_url","alt_text","folder","width","height"]},
-  contact_messages:{label:"Messages / Leads",order:"created_at.desc",fields:["type","name","email","company","website","country","service","budget","message","source_page","status","priority","assigned_to","internal_notes"]},
+  contact_messages:{label:"Messages / Leads",order:"created_at.desc",fields:["type","name","email","company","website","country","service","package","budget","budget_note","message","source_page","status","priority","assigned_to","internal_notes"]},
   newsletter_subscribers:{label:"Newsletter",order:"created_at.desc",fields:["email","source_page"]},
 };
 export function cleanRow(table:string,body:any){
