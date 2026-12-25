@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { services, useCases, testimonials, posts, faqs } from "@/lib/site";
 import { Proof, CTA, JsonLd } from "@/components/ui";
 import { pageMeta } from "@/lib/seo";
@@ -7,12 +8,12 @@ export default function Home() {
   const faqLd = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map(f => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) };
   return <>
     <JsonLd data={faqLd} />
-    <section className="hero"><div className="wrap">
+    <section className="hero"><div className="wrap hero-grid"><div>
       <p className="eyebrow">Support · Grow · Build</p>
       <h1>Your eCommerce customer operations & technology team.</h1>
       <p className="lead">We help international Shopify and DTC brands support customers on Zendesk, handle returns and refunds, reduce tracking tickets with 17TRACK, generate B2B leads, and automate operations with Node.js, Python and Google Apps Script.</p>
       <div className="actions"><Link className="btn primary" href="/contact?type=cx_audit">Get a Free CX Audit</Link><Link className="btn" href="/use-cases">See Use Cases</Link></div>
-    </div></section>
+    </div><figure className="hero-team"><Image src="/images/matig-team.svg" alt="MATIG Technologix team members together at the company office" width={1280} height={625} priority sizes="(max-width: 860px) 100vw, 520px" /><figcaption>Real people, clear communication — the MATIG Technologix team.</figcaption></figure></div></section>
     <Proof />
     <section className="section alt"><div className="wrap"><p className="eyebrow">Services</p><h2>One team for support, growth and build.</h2>
       <div className="grid">{services.map(s => <article className="card" key={s.slug}><span className="tag">{s.pillar}</span><h3>{s.title}</h3><p>{s.short}</p><Link href={`/services/${s.slug}`}><strong>Learn more →</strong></Link></article>)}</div>
