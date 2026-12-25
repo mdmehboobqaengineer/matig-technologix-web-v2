@@ -4,7 +4,7 @@ Cloudinary cloud: `llal1jyw`. All designed/edited MATIG pics below are uploaded
 and verified, and the site now serves them from Cloudinary (seed/fallback URLs in
 `lib/assets.ts`, Supabase seed + backfill in `supabase/schema.sql`).
 
-Cloudinary dynamic folders: `Matig/logo`, `Matig/team` and `Matig/testimonials`. Public IDs are bare —
+Cloudinary dynamic folders: `Matig/logo`, `Matig/team`, `Matig/testimonials` and `Matig/use-cases`. Public IDs are bare —
 the folder is not part of the delivery public ID.
 
 | Asset | Folder | Public ID | Delivery URL | Used for |
@@ -37,22 +37,18 @@ The placeholder above is served from Cloudinary when a Supabase testimonial has
 no `image_url`. Real client photos should be uploaded per testimonial in
 Admin → Testimonials, which saves `image_url` and `cloudinary_public_id`.
 
-## Use-case graphic design assets — pending Cloudinary upload
+## Use-case graphic design assets
 
-Created polished SVG graphics for use-case cards/hero when an admin use case has
-no `image_url`. Upload these exact local files to Cloudinary folder
-`Matig/use-cases`, then swap the four URLs in `lib/assets.ts`
-(`useCaseSupportDashboard`, `useCaseReturnsFlow`, `useCaseLeadGrowth`,
-`useCaseAutomation`) to the verified Cloudinary delivery URLs and record them
-in Supabase `media_assets`.
-
-| Asset | Local file for upload | Intended folder | Intended public ID | Used for |
-|---|---|---|---|---|
-| Support dashboard | `public/images/use-case-support-dashboard.svg` | `Matig/use-cases` | `use-case-support-dashboard` | Support use cases + /use-cases hero |
-| Returns flow | `public/images/use-case-returns-flow.svg` | `Matig/use-cases` | `use-case-returns-flow` | Returns/refunds use cases |
-| Lead growth | `public/images/use-case-lead-growth.svg` | `Matig/use-cases` | `use-case-lead-growth` | Grow / lead-generation use cases |
-| Automation | `public/images/use-case-automation.svg` | `Matig/use-cases` | `use-case-automation` | Build / automation use cases |
-
-Until upload, the site serves the local SVG paths from the central asset map.
+Polished graphics for use-case cards/hero when an admin use case has no
+`image_url`, uploaded to Cloudinary folder `Matig/use-cases`. Delivery uses
+`.png` because SVG delivery is restricted (404) on this cloud; the corrected
+source SVGs (escaped ampersands) remain in `public/images/`.
 Admin-uploaded use-case images (`image_url` + `cloudinary_public_id`) always
 take priority over these designed graphics.
+
+| Asset | Folder | Public ID | Delivery URL | Used for |
+|---|---|---|---|---|
+| Support dashboard | `Matig/use-cases` | `Matig/use-cases/use-case-support-dashboard` | https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_1200/Matig/use-cases/use-case-support-dashboard.png | Support use cases + /use-cases hero |
+| Returns flow | `Matig/use-cases` | `Matig/use-cases/use-case-returns-flow` | https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_1200/Matig/use-cases/use-case-returns-flow.png | Returns/refunds use cases |
+| Lead growth | `Matig/use-cases` | `Matig/use-cases/use-case-lead-growth` | https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_1200/Matig/use-cases/use-case-lead-growth.png | Grow / lead-generation use cases |
+| Automation | `Matig/use-cases` | `Matig/use-cases/use-case-automation` | https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_1200/Matig/use-cases/use-case-automation.png | Build / automation use cases |
