@@ -1,5 +1,5 @@
 import { supabaseSelect } from "@/lib/supabase";
-import { cloudinaryAssets, resolveAssetUrl, packageGraphicFor, serviceGraphicFor, useCaseGraphicFor } from "@/lib/assets";
+import { cloudinaryAssets, resolveAssetUrl, packageGraphicFor, serviceGraphicFor, useCaseGraphicFor, blogGraphicFor } from "@/lib/assets";
 import { services as seedServices, packages as seedPackages, useCases as seedUseCases, testimonials as seedTestimonials, posts as seedPosts, team as seedTeam, faqs as seedFaqs, proof as seedProof, site as seedSite } from "@/lib/site";
 const cap=(s:string)=>s?s[0].toUpperCase()+s.slice(1):s;
 export async function getServices():Promise<any[]>{
@@ -83,10 +83,47 @@ export async function getTestimonials():Promise<any[]>{
   const seedOrder=new Map(seedTestimonials.map((t,i)=>[t.name.toLowerCase(),i+1]));
   return merged.sort((a:any,b:any)=>(seedOrder.get(String(a.name).toLowerCase())??(100+(a.sortOrder||999)))-(seedOrder.get(String(b.name).toLowerCase())??(100+(b.sortOrder||999))));
 }
+const pillarForPost=(r:any,seed:any)=>{
+  const raw=String(r?.pillar||r?.category||seed?.pillar||"").toLowerCase();
+  if(raw.includes("grow")||raw.includes("lead")) return "grow";
+  if(raw.includes("build")||raw.includes("automation")||raw.includes("development")) return "build";
+  return "support";
+};
+const readTimeFor=(body:string,fallback="")=>fallback||`${Math.max(3,Math.round(String(body||"").split(/\s+/).filter(Boolean).length/200))} min read`;
 export async function getPosts():Promise<any[]>{
   const rows=await supabaseSelect<any>("blog_posts","select=*&status=eq.published&order=published_at.desc.nullslast,created_at.desc");
-  if(!rows) return seedPosts;
-  return rows.map(r=>({slug:r.slug,title:r.title,category:r.category||"Insights",excerpt:r.excerpt||"",body:r.body||"",image:r.cover_image_url||"",seoTitle:r.seo_title||"",seoDescription:r.seo_description||""}));
+  const seedBySlug=new Map(seedPosts.map(p=>[p.slug,p]));
+  const normalize=(r:any,seed:any)=>{
+    // Admin body wins once substantive; short legacy DB bodies fall back to
+    // the expanded seed article so thin content never reaches Google.
+    const body=String(r?.body||"").trim().length>=600?r.body:(seed?.body||r?.body||"");
+    const pillar=pillarForPost(r,seed);
+    return {
+      slug:r?.slug||seed.slug,
+      title:r?.title||seed.title,
+      category:r?.category&&!/^(support|grow|build)$/i.test(r.category)?r.category:(seed?.category||"Insights"),
+      pillar,
+      excerpt:r?.excerpt||seed?.excerpt||"",
+      body,
+      image:resolveAssetUrl(r?.cover_image_url||r?.image_url,seed?.image||blogGraphicFor(r?.slug||seed?.slug,r?.category||seed?.category,r?.title||seed?.title)),
+      author:r?.author||seed?.author||"Muhammad Mehboob",
+      authorRole:r?.author_role||seed?.authorRole||"Project Manager · Business Automation Expert",
+      date:(r?.published_at||seed?.date||"").slice(0,10),
+      readTime:readTimeFor(body,r?.read_time||seed?.readTime||""),
+      tags:Array.isArray(r?.tags)&&r.tags.length?r.tags:(seed?.tags||[]),
+      faqs:Array.isArray(r?.faqs)&&r.faqs.length?r.faqs:(seed?.faqs||[]),
+      seoTitle:r?.seo_title||seed?.seoTitle||"",
+      seoDescription:r?.seo_description||seed?.seoDescription||"",
+    };
+  };
+  if(!rows) return seedPosts.map(seed=>normalize(null,seed));
+  const db=rows.map(r=>normalize(r,seedBySlug.get(r.slug)));
+  const dbSlugs=new Set(db.map(p=>p.slug));
+  // Quality articles only: seed articles always complete; admin articles
+  // (new one every 15 days) show once excerpt + substantive body exist.
+  const merged=[...db.filter(p=>seedBySlug.has(p.slug)||(p.excerpt&&String(p.body).trim().length>=300)),
+    ...seedPosts.filter(seed=>!dbSlugs.has(seed.slug)).map(seed=>normalize(null,seed))];
+  return merged.sort((a,b)=>String(b.date).localeCompare(String(a.date)));
 }
 export async function getTeam():Promise<any[]>{
   const rows=await supabaseSelect<any>("team_members","select=*&status=eq.published&order=sort_order.asc");

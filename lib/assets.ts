@@ -1,5 +1,5 @@
 // Designed MATIG pics hosted on Cloudinary (cloud: llal1jyw).
-// Dynamic folders in Cloudinary: Matig/logo, Matig/team, Matig/testimonials, Matig/use-cases, Matig/services and Matig/packages; public IDs are bare
+// Dynamic folders in Cloudinary: Matig/logo, Matig/team, Matig/testimonials, Matig/use-cases, Matig/services, Matig/packages and Matig/blog; public IDs are bare
 // (the folder is not part of the delivery public ID).
 export const cloudinaryAssets = {
   logo: "https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_400/v1798199450/matig-logo.png",
@@ -35,7 +35,20 @@ export const cloudinaryAssets = {
   packageCxStarter: "https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_1200/package-cx-starter.png",
   packageSupportGrowth: "https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_1200/package-support-growth.png",
   packageDedicatedTeam: "https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_1200/package-dedicated-team.png",
+  // Blog graphic design assets: local SVG sources in public/images, to be
+  // uploaded to Cloudinary folder Matig/blog (bare public IDs, PNG delivery
+  // because SVG delivery is restricted on this cloud). Admin cover images win.
+  blogWismoTracking: "/images/blog-wismo-tracking.svg",
+  blogReturnsTrust: "/images/blog-returns-trust.svg",
+  blogVerifiedProspectList: "/images/blog-verified-prospect-list.svg",
 } as const;
+
+export const blogGraphicFor = (slug = "", category = "", title = ""): string => {
+  const key = `${slug} ${category} ${title}`.toLowerCase();
+  if (key.includes("return") || key.includes("refund")) return cloudinaryAssets.blogReturnsTrust;
+  if (key.includes("lead") || key.includes("prospect") || key.includes("grow")) return cloudinaryAssets.blogVerifiedProspectList;
+  return cloudinaryAssets.blogWismoTracking;
+};
 
 export const serviceGraphicFor = (slug = "", title = ""): string => {
   const key = `${slug} ${title}`.toLowerCase();

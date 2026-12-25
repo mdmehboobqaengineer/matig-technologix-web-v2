@@ -483,3 +483,56 @@ insert into public.media_assets (cloudinary_public_id,secure_url,alt_text,folder
 ('package-support-growth','https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_1200/package-support-growth.png','MATIG Support + Growth package graphic','Matig/packages'),
 ('package-dedicated-team','https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_1200/package-dedicated-team.png','MATIG Dedicated Team package graphic','Matig/packages')
 on conflict (cloudinary_public_id) do update set secure_url=excluded.secure_url, alt_text=excluded.alt_text, folder=excluded.folder;
+
+-- Blog rebuild: pillar filter, author, read time, tags, FAQs.
+-- New quality SEO article every 15 days (or sooner on owner request),
+-- managed in Admin -> Blog Posts. Cover graphics: Cloudinary Matig/blog.
+alter table public.blog_posts add column if not exists pillar text check (pillar in ('support','grow','build'));
+alter table public.blog_posts add column if not exists author text;
+alter table public.blog_posts add column if not exists author_role text;
+alter table public.blog_posts add column if not exists read_time text;
+alter table public.blog_posts add column if not exists tags jsonb not null default '[]'::jsonb;
+alter table public.blog_posts add column if not exists faqs jsonb not null default '[]'::jsonb;
+
+-- Backfill the three quality seed articles. Admin cover images and
+-- substantive admin bodies are preserved; short legacy bodies fall back to
+-- the expanded seed article in lib/site.ts at read time.
+update public.blog_posts set pillar='support', category='Customer Support',
+  author=coalesce(nullif(author,''),'Muhammad Mehboob'),
+  author_role=coalesce(nullif(author_role,''),'Project Manager · Business Automation Expert'),
+  read_time=coalesce(nullif(read_time,''),'6 min read'),
+  tags=case when tags='[]'::jsonb then '["Shopify support","17TRACK","Zendesk","WISMO"]'::jsonb else tags end,
+  cover_image_url=coalesce(nullif(cover_image_url,''),'/images/blog-wismo-tracking.svg'),
+  cloudinary_public_id=coalesce(nullif(cloudinary_public_id,''),'blog-wismo-tracking'),
+  seo_title=coalesce(nullif(seo_title,''),'How Shopify Brands Reduce WISMO Tickets with 17TRACK'),
+  seo_description=coalesce(nullif(seo_description,''),'Reduce Where Is My Order tickets with proactive 17TRACK monitoring, clear delivery expectations and Zendesk macros for Shopify brands.'),
+  status='published'
+where slug='reduce-where-is-my-order-tickets';
+update public.blog_posts set pillar='support', category='Returns & Refunds',
+  author=coalesce(nullif(author,''),'Muhammad Mehboob'),
+  author_role=coalesce(nullif(author_role,''),'Project Manager · Business Automation Expert'),
+  read_time=coalesce(nullif(read_time,''),'6 min read'),
+  tags=case when tags='[]'::jsonb then '["Returns","Refunds","Shopify","Zendesk"]'::jsonb else tags end,
+  cover_image_url=coalesce(nullif(cover_image_url,''),'/images/blog-returns-trust.svg'),
+  cloudinary_public_id=coalesce(nullif(cloudinary_public_id,''),'blog-returns-trust'),
+  seo_title=coalesce(nullif(seo_title,''),'A Simple Returns and Refunds Process Customers Trust'),
+  seo_description=coalesce(nullif(seo_description,''),'Build a Shopify returns and refunds process customers trust: clear policy, fast eligibility checks, status updates and chargeback prevention.'),
+  status='published'
+where slug='returns-process-customers-trust';
+update public.blog_posts set pillar='grow', category='Lead Generation',
+  author=coalesce(nullif(author,''),'Muhammad Mehboob'),
+  author_role=coalesce(nullif(author_role,''),'Project Manager · Business Automation Expert'),
+  read_time=coalesce(nullif(read_time,''),'6 min read'),
+  tags=case when tags='[]'::jsonb then '["Lead generation","B2B","LinkedIn outreach","CRM"]'::jsonb else tags end,
+  cover_image_url=coalesce(nullif(cover_image_url,''),'/images/blog-verified-prospect-list.svg'),
+  cloudinary_public_id=coalesce(nullif(cloudinary_public_id,''),'blog-verified-prospect-list'),
+  seo_title=coalesce(nullif(seo_title,''),'How to Build a Verified B2B Prospect List That Converts'),
+  seo_description=coalesce(nullif(seo_description,''),'Build a verified B2B prospect list: define your ICP, research decision-makers, verify emails, deduplicate against your CRM and deliver outreach-ready data.'),
+  status='published'
+where slug='verified-b2b-prospect-list';
+
+insert into public.media_assets (cloudinary_public_id,secure_url,alt_text,folder) values
+('blog-wismo-tracking','/images/blog-wismo-tracking.svg','MATIG blog graphic: reduce Where Is My Order tickets with 17TRACK','Matig/blog'),
+('blog-returns-trust','/images/blog-returns-trust.svg','MATIG blog graphic: a returns process customers trust','Matig/blog'),
+('blog-verified-prospect-list','/images/blog-verified-prospect-list.svg','MATIG blog graphic: build a verified B2B prospect list','Matig/blog')
+on conflict (cloudinary_public_id) do nothing;

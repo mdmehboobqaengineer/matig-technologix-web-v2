@@ -57,11 +57,23 @@ export const CONFIGS:Record<string,{title:string;fields:Field[];titleField:strin
     {name:"cloudinary_public_id",label:"Cloudinary public ID",help:"Filled automatically after upload; keep it with the client image for media management."},
     {name:"status",label:"Status",type:"select",options:["draft","published"]},{name:"sort_order",label:"Sort order",type:"number"}]},
   blog_posts:{title:"Blog Posts",titleField:"title",fields:[
-    {name:"title",label:"Title",required:true},{name:"slug",label:"Slug",required:true},{name:"category",label:"Category"},
-    {name:"excerpt",label:"Excerpt",type:"textarea"},{name:"body",label:"Body",type:"textarea"},
-    {name:"cover_image_url",label:"Cover image URL",type:"url"},
-    {name:"status",label:"Status",type:"select",options:["draft","published"]},
-    {name:"seo_title",label:"SEO title"},{name:"seo_description",label:"SEO description",type:"textarea"}]},
+    {name:"title",label:"Article title",required:true,help:"Keyword-rich, clear promise. New quality article every 15 days."},
+    {name:"slug",label:"Slug",required:true,help:"Auto-filled from title if blank. Public URL: /blog/your-slug."},
+    {name:"pillar",label:"Pillar / filter",type:"select",options:["support","grow","build"],help:"Support = Zendesk/Shopify/returns/tracking, Grow = lead generation, Build = development/automation."},
+    {name:"category",label:"Category label",help:"Example: Customer Support, Returns & Refunds, Lead Generation."},
+    {name:"excerpt",label:"Excerpt",type:"textarea",required:true,help:"One or two sentences shown on cards and in search results."},
+    {name:"body",label:"Article body",type:"textarea",required:true,help:"Substantive article. Use ## for headings, - for bullets, [label](/services/...) for internal links. Aim for a complete, helpful guide; no invented metrics."},
+    {name:"author",label:"Author",help:"Default: Muhammad Mehboob."},
+    {name:"author_role",label:"Author role",help:"Example: Project Manager · Business Automation Expert."},
+    {name:"read_time",label:"Read time",help:"Example: 6 min read. Leave blank to auto-calculate from body length."},
+    {name:"tags",label:"Tags (one per line)",type:"lines",help:"Example: Shopify support, 17TRACK, Zendesk."},
+    {name:"faqs",label:"FAQs (one per line: Question | Answer)",type:"lines",help:"Optional. Powers the FAQ section + FAQ schema on the article page."},
+    {name:"cover_image_url",label:"Cover graphic / image URL",type:"url",help:"Upload a designed blog graphic to Cloudinary Matig/blog or paste its URL. Leave blank to use the designed MATIG blog graphic."},
+    {name:"cloudinary_public_id",label:"Cloudinary public ID",help:"Filled automatically after upload; intended folder: Matig/blog."},
+    {name:"status",label:"Status",type:"select",options:["draft","published"],help:"Published articles appear on /blog, homepage and sitemap within about a minute."},
+    {name:"published_at",label:"Published date (ISO)",help:"Example: 2026-12-25. Auto-set on first publish if blank."},
+    {name:"seo_title",label:"SEO title",help:"Keyword-rich title for Google and social sharing."},
+    {name:"seo_description",label:"SEO description",type:"textarea",help:"One or two sentences with topic, audience and outcome."}]},
   team_members:{title:"Team Members",titleField:"name",fields:[
     {name:"name",label:"Name",required:true},{name:"role",label:"Role"},{name:"bio",label:"Bio",type:"textarea"},
     {name:"email",label:"Email"},{name:"linkedin_url",label:"LinkedIn URL",type:"url"},{name:"image_url",label:"Photo URL",type:"url"},
@@ -99,7 +111,7 @@ export default function Manager({table}:{table:string}){
     if(r.ok){setMsg("Deleted.");load();} else setMsg("Delete failed."); }
   async function upload(file:File,field:string){
     setMsg("Uploading to Cloudinary…");
-    const s=await fetch("/api/cloudinary/sign",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({folder:table==="services"?"Matig/services":table==="packages"?"Matig/packages":`matig/${table}`})});
+    const s=await fetch("/api/cloudinary/sign",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({folder:table==="services"?"Matig/services":table==="packages"?"Matig/packages":table==="blog_posts"?"Matig/blog":`matig/${table}`})});
     const sig=await s.json().catch(()=>({}));
     if(!s.ok){setMsg(sig.error||"Upload signing failed.");return;}
     const fd=new FormData(); fd.append("file",file); fd.append("api_key",sig.apiKey); fd.append("timestamp",String(sig.timestamp));
@@ -114,17 +126,17 @@ export default function Manager({table}:{table:string}){
   return <><div className="admin-head"><h1>{cfg.title}</h1><button className="btn primary" onClick={()=>setEditing(blank())}>+ Add new</button></div>
   {msg&&<p role="status" className="notice">{msg}</p>}
   <div className="table-wrap"><table className="table"><thead><tr><th>Title</th><th>Status</th><th>Order</th><th>Actions</th></tr></thead>
-  <tbody>{rows.map(r=><tr key={r.id}><td>{(table==="testimonials"||table==="use_cases"||table==="services"||table==="packages")&&<img className="admin-thumb" src={r.image_url||(table==="testimonials"?cloudinaryAssets.testimonialClientPlaceholder:table==="services"?cloudinaryAssets.serviceZendeskSupport:table==="packages"?cloudinaryAssets.packageSupportGrowth:cloudinaryAssets.useCaseSupportDashboard)} alt=""/>}<strong>{r[cfg.titleField]}</strong>{r.slug&&<><br/><small>/{r.slug}</small></>}{table==="use_cases"&&<><br/><small>{[r.category,r.client_type,r.country,r.service].filter(Boolean).join(" · ")||"Add category, industry, country and service"}</small></>}</td>
+  <tbody>{rows.map(r=><tr key={r.id}><td>{(table==="testimonials"||table==="use_cases"||table==="services"||table==="packages"||table==="blog_posts")&&<img className="admin-thumb" src={(table==="blog_posts"?r.cover_image_url:r.image_url)||(table==="testimonials"?cloudinaryAssets.testimonialClientPlaceholder:table==="services"?cloudinaryAssets.serviceZendeskSupport:table==="packages"?cloudinaryAssets.packageSupportGrowth:table==="blog_posts"?cloudinaryAssets.blogWismoTracking:cloudinaryAssets.useCaseSupportDashboard)} alt=""/>}<strong>{r[cfg.titleField]}</strong>{r.slug&&<><br/><small>/{r.slug}</small></>}{table==="use_cases"&&<><br/><small>{[r.category,r.client_type,r.country,r.service].filter(Boolean).join(" · ")||"Add category, industry, country and service"}</small></>}{table==="blog_posts"&&<><br/><small>{[r.pillar,r.category,r.author,r.read_time].filter(Boolean).join(" · ")||"Add pillar, category, author and read time"}</small></>}</td>
     <td><span className="pill">{r.status||"—"}</span></td><td>{r.sort_order??"—"}</td>
     <td className="row-actions"><button className="btn small-btn" onClick={()=>setEditing(r)}>Edit</button>
     <button className="btn small-btn danger" onClick={()=>del(r)}>Delete</button></td></tr>)}
     {!rows.length&&<tr><td colSpan={4}>No records yet. Add the first one.</td></tr>}</tbody></table></div>
   {editing&&<div className="card editor"><h2>{editing.id?"Edit":"Add"} {cfg.title.replace(/s$/,"")}</h2>
-    {(table==="use_cases"||table==="testimonials"||table==="services"||table==="packages")&&<div className="admin-editor-preview"><img src={editing.image_url||(table==="testimonials"?cloudinaryAssets.testimonialClientPlaceholder:table==="services"?cloudinaryAssets.serviceZendeskSupport:table==="packages"?cloudinaryAssets.packageSupportGrowth:cloudinaryAssets.useCaseSupportDashboard)} alt=""/><div><strong>{table==="use_cases"?"Use case image preview":table==="services"?"Service graphic preview":table==="packages"?"Package graphic preview":"Client image preview"}</strong><span>{editing.image_url?"Using the saved image URL. Upload a new image below to replace it.":"No image saved yet — the designed MATIG placeholder/graphic will show publicly."}</span></div></div>}
+    {(table==="use_cases"||table==="testimonials"||table==="services"||table==="packages"||table==="blog_posts")&&<div className="admin-editor-preview"><img src={(table==="blog_posts"?editing.cover_image_url:editing.image_url)||(table==="testimonials"?cloudinaryAssets.testimonialClientPlaceholder:table==="services"?cloudinaryAssets.serviceZendeskSupport:table==="packages"?cloudinaryAssets.packageSupportGrowth:table==="blog_posts"?cloudinaryAssets.blogWismoTracking:cloudinaryAssets.useCaseSupportDashboard)} alt=""/><div><strong>{table==="use_cases"?"Use case image preview":table==="services"?"Service graphic preview":table==="packages"?"Package graphic preview":table==="blog_posts"?"Blog cover preview":"Client image preview"}</strong><span>{(table==="blog_posts"?editing.cover_image_url:editing.image_url)?"Using the saved image URL. Upload a new image below to replace it.":"No image saved yet — the designed MATIG placeholder/graphic will show publicly."}</span></div></div>}
     <form className="form" onSubmit={save} key={editing.id||"new"}>
     {cfg.fields.map(f=><label key={f.name} className={f.type==="textarea"||f.type==="lines"?"full":""}>{f.label}
       {f.type==="textarea"||f.type==="lines"
-        ?<textarea name={f.name} rows={f.name==="body"?10:4} required={f.required} defaultValue={Array.isArray(editing[f.name])?editing[f.name].join("\n"):(editing[f.name]||"")}/>
+        ?<textarea name={f.name} rows={f.name==="body"?16:4} required={f.required} defaultValue={Array.isArray(editing[f.name])?editing[f.name].map((x:any)=>typeof x==="object"&&x?`${x.q||""} | ${x.a||""}`:x).join("\n"):(editing[f.name]||"")}/>
         :f.type==="select"
         ?<select name={f.name} defaultValue={editing[f.name]||f.options?.[0]}>{f.options?.map(o=><option key={o} value={o}>{o}</option>)}</select>
         :<input name={f.name} type={f.type==="number"?"number":f.type==="url"?"url":"text"} required={f.required} defaultValue={editing[f.name]??""}/>}

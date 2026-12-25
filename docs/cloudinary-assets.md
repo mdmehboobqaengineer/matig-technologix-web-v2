@@ -86,3 +86,21 @@ Admin → Packages) always take priority. Local SVGs remain source/fallback.
 | CX Starter | `public/images/package-cx-starter.svg` | `Matig/packages` | `package-cx-starter` | `https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_1200/package-cx-starter.png` | CX Starter card (homepage + /packages) |
 | Support + Growth | `public/images/package-support-growth.svg` | `Matig/packages` | `package-support-growth` | `https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_1200/package-support-growth.png` | Support + Growth featured card |
 | Dedicated Team | `public/images/package-dedicated-team.svg` | `Matig/packages` | `package-dedicated-team` | `https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_1200/package-dedicated-team.png` | Dedicated Team card |
+
+## Blog graphic design assets
+
+Designed blog cover graphics (1200×760 SVG sources in `public/images/`).
+Upload to Cloudinary folder `Matig/blog`; dynamic folders mean delivery
+public IDs are bare. After upload, swap `lib/assets.ts` blog entries to PNG
+delivery (`https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_1200/<public-id>.png`)
+because SVG delivery is restricted (404) on this cloud, and update
+`blog_posts.cover_image_url` / `media_assets.secure_url` in Supabase.
+Admin-uploaded cover images (`cover_image_url` + `cloudinary_public_id` in
+Admin → Blog Posts) always take priority. New article every 15 days: add a
+matching graphic here + in `lib/assets.ts` (`blogGraphicFor`).
+
+| Asset | Local source | Folder | Public ID | Used for |
+|---|---|---|---|---|
+| WISMO tracking | `public/images/blog-wismo-tracking.svg` | `Matig/blog` | `blog-wismo-tracking` | Reduce “Where Is My Order?” Tickets |
+| Returns trust | `public/images/blog-returns-trust.svg` | `Matig/blog` | `blog-returns-trust` | A Simple Returns Process Customers Trust |
+| Verified prospect list | `public/images/blog-verified-prospect-list.svg` | `Matig/blog` | `blog-verified-prospect-list` | How to Build a Verified B2B Prospect List |
