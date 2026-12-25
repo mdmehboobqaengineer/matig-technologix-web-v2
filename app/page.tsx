@@ -94,7 +94,7 @@ export default async function Home() {
     </div></section>
 
     <section className="section"><div className="wrap">
-      <div className="section-head"><p className="eyebrow">Use Cases</p><h2>Proof, not promises.</h2><p className="section-sub">Support, growth and automation stories managed from the MATIG admin panel — challenge, solution and outcome.</p></div>
+      <div className="section-head"><p className="eyebrow">Use Cases</p><h2>Results clients can see.</h2><p className="section-sub">Outcome-first support, growth and automation stories managed from the MATIG admin panel. Explore any card for the full challenge and solution.</p></div>
       <UseCaseGrid items={useCases} />
       <div className="actions center-actions"><Link className="btn" href="/use-cases">See all use cases →</Link></div>
     </div></section>

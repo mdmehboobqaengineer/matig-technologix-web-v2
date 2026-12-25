@@ -37,6 +37,75 @@ function auditHref(item: UseCaseItem) {
   return `/contact?type=cx_audit&service=${encodeURIComponent(item.service || item.title)}`;
 }
 
+function cleanResult(value?: string) {
+  const result = (value || "").trim().replace(/\s+/g, " ");
+  if (!result) return "Clear, measurable outcome";
+  return result
+    .replace(/^first response time reduced from hours to under\s+/i, "First response under ")
+    .replace(/^return status updates sent within one business day$/i, "Return updates within 1 business day")
+    .replace(/^manual ticket triage reduced through automation$/i, "Manual ticket triage reduced")
+    .replace(/^predictable inbound lead flow from search and ads$/i, "Predictable inbound lead flow")
+    .replace(/\.$/, "");
+}
+
+function resultBadge(result: string) {
+  const metric = result.match(/\b(?:under\s+)?\d[\d,.]*\+?\s*(?:minutes?|mins?|hours?|days?|tickets?|jobs?|%|months?)?\b/i)?.[0];
+  return metric && metric.length <= 24 ? metric.replace(/^under\s+/i, "Under ") : "Result";
+}
+
+function resultPoints(item: UseCaseItem, headline: string) {
+  const seen = new Set([headline.toLowerCase()]);
+  return (item.results || [])
+    .map((point) => point.trim().replace(/\.$/, ""))
+    .filter((point) => {
+      const key = point.toLowerCase();
+      if (!point || seen.has(key) || headline.toLowerCase().includes(key) || key.includes(headline.toLowerCase())) return false;
+      seen.add(key);
+      return true;
+    })
+    .slice(0, 2);
+}
+
+function sortUseCases(items: UseCaseItem[]) {
+  const titleCounts = new Map<string, number>();
+  return items
+    .map((item, index) => {
+      const titleKey = item.title.trim().toLowerCase().replace(/[^a-z0-9]+/g, " ");
+      const duplicateIndex = titleCounts.get(titleKey) || 0;
+      titleCounts.set(titleKey, duplicateIndex + 1);
+      const score =
+        (item.result ? 30 : 0) +
+        (/\d/.test(item.result || "") ? 18 : 0) +
+        (item.challenge ? 10 : 0) +
+        (item.solution ? 10 : 0) +
+        Math.min(item.results?.length || 0, 3) * 5 +
+        (item.image ? 6 : 0) -
+        duplicateIndex * 35;
+      return { item, index, score };
+    })
+    .sort((a, b) => b.score - a.score || a.index - b.index)
+    .map(({ item }) => item);
+}
+
+function homepageUseCases(items: UseCaseItem[]) {
+  const sorted = sortUseCases(items);
+  const picked: UseCaseItem[] = [];
+  const categories = new Set<string>();
+  for (const item of sorted) {
+    const category = (item.category || "support").toLowerCase();
+    if (!categories.has(category)) {
+      picked.push(item);
+      categories.add(category);
+    }
+    if (picked.length === 3) return picked;
+  }
+  for (const item of sorted) {
+    if (!picked.includes(item)) picked.push(item);
+    if (picked.length === 3) break;
+  }
+  return picked;
+}
+
 export function UseCaseCard({
   item,
   featured = false,
@@ -48,10 +117,12 @@ export function UseCaseCard({
   onExplore?: (item: UseCaseItem, trigger: HTMLButtonElement) => void;
 }) {
   const { category, meta } = metaFor(item);
-  const chips = (item.results || []).filter(Boolean).slice(0, 3);
+  const headline = cleanResult(item.result || item.results?.[0]);
+  const points = resultPoints(item, headline);
+  const clientLine = [meta, item.service].filter(Boolean).join(" · ");
   return (
-    <article className={`card usecase-card-v2${featured ? " is-featured" : ""}`}>
-      <div className="usecase-media">
+    <article className={`card usecase-card-v2 usecase-card-v3${featured ? " is-featured" : ""}`}>
+      <div className="usecase-media usecase-media-v3">
         {item.image ? (
           <Image
             src={item.image}
@@ -66,17 +137,22 @@ export function UseCaseCard({
         ) : (
           <div className="usecase-media-fallback" aria-hidden="true"><PremiumIcon name={category.icon} tone={category.tone} /></div>
         )}
+        <span className="usecase-media-shade" aria-hidden="true" />
         <span className="usecase-category"><PremiumIcon name={category.icon} tone={category.tone} className="usecase-category-icon" />{category.label}</span>
+        <span className="usecase-result-badge"><PremiumIcon name="verified" tone="green" className="usecase-result-badge-icon" />{resultBadge(headline)}</span>
         {featured && <span className="usecase-featured-badge">Featured</span>}
       </div>
-      <div className="usecase-body">
-        <p className="usecase-meta">{meta}{item.service ? ` · ${item.service}` : ""}</p>
-        <h3>{item.title}</h3>
-        {item.result && <p className="usecase-result">{item.result}</p>}
+      <div className="usecase-body usecase-body-v3">
+        <p className="usecase-result-label"><span aria-hidden="true" />Result</p>
+        <h3 className="usecase-result-headline">{headline}</h3>
+        <p className="usecase-title">{item.title}</p>
+        <p className="usecase-meta">{clientLine}</p>
         {item.text && <p className="usecase-summary">{item.text}</p>}
-        {chips.length > 0 && (
-          <ul className="usecase-chips" aria-label="Key results">
-            {chips.map((chip) => <li key={chip}>{chip}</li>)}
+        {points.length > 0 && (
+          <ul className="usecase-result-strip" aria-label="More results">
+            {points.map((point) => (
+              <li key={point}><span aria-hidden="true">✓</span>{point}</li>
+            ))}
           </ul>
         )}
         <div className="usecase-actions">
@@ -85,6 +161,7 @@ export function UseCaseCard({
             className="btn navy usecase-explore-btn"
             onClick={(event) => onExplore?.(item, event.currentTarget)}
             aria-haspopup="dialog"
+            aria-label={`Explore ${item.title} use case`}
           >
             Explore <span aria-hidden="true">→</span>
           </button>
@@ -136,7 +213,7 @@ function UseCaseModal({ item, onClose }: { item: UseCaseItem; onClose: () => voi
         <div className="usecase-modal-body">
           <p className="usecase-meta">{meta}{item.service ? ` · ${item.service}` : ""}</p>
           <h3 id={titleId}>{item.title}</h3>
-          {item.result && <p className="usecase-result">{item.result}</p>}
+          {item.result && <p className="usecase-result usecase-modal-result"><span>Result</span>{cleanResult(item.result)}</p>}
           {item.text && <p className="usecase-modal-summary">{item.text}</p>}
           {(item.challenge || item.solution) && (
             <div className="usecase-story">
@@ -178,7 +255,8 @@ function useExploreModal() {
   return { open, modal };
 }
 
-export function UseCaseExplorer({ items }: { items: UseCaseItem[] }) {
+export function UseCaseExplorer({ items: rawItems }: { items: UseCaseItem[] }) {
+  const items = useMemo(() => sortUseCases(rawItems), [rawItems]);
   const [filter, setFilter] = useState("all");
   const { open, modal } = useExploreModal();
   const filters = useMemo(() => {
@@ -230,10 +308,11 @@ export function UseCaseExplorer({ items }: { items: UseCaseItem[] }) {
 
 export function UseCaseGrid({ items }: { items: UseCaseItem[] }) {
   const { open, modal } = useExploreModal();
+  const visible = useMemo(() => homepageUseCases(items), [items]);
   return (
     <>
       <div className="usecase-home-grid">
-        {items.slice(0, 3).map((item, index) => (
+        {visible.map((item, index) => (
           <UseCaseCard key={item.slug} item={item} featured={index === 0} onExplore={open} />
         ))}
       </div>
