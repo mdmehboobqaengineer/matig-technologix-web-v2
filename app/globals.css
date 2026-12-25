@@ -1520,3 +1520,64 @@ html{scroll-padding-top:24px}
 @media(max-width:900px){.blog-hero-grid,.blog-newsletter{grid-template-columns:1fr}.blog-post-card.is-featured{grid-template-columns:1fr}.blog-post-card.is-featured .blog-post-media{aspect-ratio:16/10}.blog-article-grid{grid-template-columns:1fr}.blog-toc{position:static;order:2}}
 @media(max-width:640px){.blog-grid,.blog-explore-grid{grid-template-columns:1fr}.blog-post-body{padding:20px}.blog-author-card{grid-template-columns:1fr}.blog-article-body{font-size:16.5px}.blog-cover-logo{width:82px;height:58px;right:12px;bottom:12px}.blog-newsletter-form .btn{width:100%}.blog-read-btn{align-self:stretch}}
 @media(prefers-reduced-motion:reduce){.blog-post-card,.blog-post-media img,.blog-filters button,.blog-read-btn,.blog-btn-arrow{transition:none}.blog-post-card:hover,.blog-filters button:hover,.blog-read-btn:hover{transform:none}.blog-post-card:hover .blog-post-media img{transform:none}}
+
+/* Blog redesign v2: equal cards, gradient newsletter, icon explore, spacious reviews, buttons everywhere */
+.blog-grid-equal{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,2.4vw,30px)}
+.blog-grid-equal .blog-post-card,.blog-grid-equal .blog-post-card.is-featured{display:flex;flex-direction:column;border:1px solid #cfe3d4}
+.blog-grid-equal .blog-post-card.is-featured{box-shadow:0 26px 58px rgba(18,168,59,.2)}
+.blog-grid-equal .blog-post-media,.blog-grid-equal .blog-post-card.is-featured .blog-post-media{aspect-ratio:16/10;min-height:0}
+.blog-grid-equal .blog-post-body,.blog-grid-equal .blog-post-card.is-featured .blog-post-body{padding:clamp(22px,2.2vw,30px);justify-content:flex-start}
+.blog-grid-equal .blog-post-body h3,.blog-grid-equal .blog-post-card.is-featured h3{font-size:clamp(22px,1.8vw,27px)}
+.blog-card-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.blog-card-actions .blog-read-btn{margin-top:0;flex:1 1 100%}
+.blog-service-btn,.blog-package-btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:11px 18px;border-radius:999px;font-weight:950;text-decoration:none;transition:transform .2s ease,box-shadow .2s ease,background .2s ease,color .2s ease}
+.blog-service-btn{border:1.5px solid #b9cdea;background:linear-gradient(180deg,#fff,#f3f7ff);color:var(--navy);box-shadow:0 10px 24px rgba(6,43,138,.1)}
+.blog-service-btn:hover,.blog-service-btn:focus-visible{transform:translateY(-2px);background:var(--navy);color:#fff;box-shadow:0 16px 34px rgba(6,43,138,.28)}
+.blog-package-btn{border:1.5px solid #bfe8cb;background:linear-gradient(180deg,#fff,#effcf3);color:#075e25;box-shadow:0 10px 24px rgba(18,168,59,.12)}
+.blog-package-btn:hover,.blog-package-btn:focus-visible{transform:translateY(-2px);background:var(--green);color:#052117;box-shadow:0 16px 34px rgba(18,168,59,.3)}
+.blog-home-actions{gap:12px;flex-wrap:wrap}
+.blog-newsletter-section{background:linear-gradient(180deg,#fff,#f3f7ff)}
+.blog-newsletter-panel{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(26px,4vw,56px);align-items:center;padding:clamp(30px,4.5vw,56px);border-radius:32px;background:radial-gradient(circle at 92% 0,rgba(34,197,94,.42),transparent 38%),radial-gradient(circle at 4% 100%,rgba(56,189,248,.28),transparent 42%),linear-gradient(135deg,#041f63,var(--navy) 48%,#064e2b);color:#fff;box-shadow:0 34px 80px rgba(6,43,138,.32)}
+.blog-newsletter-panel:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:44px 44px;pointer-events:none}
+.blog-newsletter-copy,.blog-newsletter-panel .blog-newsletter-card{position:relative;z-index:1}
+.blog-newsletter-logo{display:grid;place-items:center;width:150px;padding:10px 14px;border-radius:18px;background:#fff;box-shadow:0 16px 36px rgba(0,0,0,.25);margin-bottom:22px}
+.blog-newsletter-logo img{width:100%;height:auto;object-fit:contain}
+.blog-newsletter-copy .eyebrow.is-light{color:#8df0ae}
+.blog-newsletter-copy h2{color:#fff;margin:10px 0 14px;font-size:clamp(32px,3.4vw,48px);line-height:1.08;letter-spacing:-.03em}
+.blog-newsletter-copy p{color:#d9ecff;line-height:1.7;font-size:17px;margin:0}
+.blog-newsletter-points{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 0;padding:0;list-style:none}
+.blog-newsletter-points li{padding:9px 14px;border:1px solid rgba(255,255,255,.32);border-radius:999px;background:rgba(255,255,255,.1);font-weight:900;font-size:13.5px}
+.blog-newsletter-panel .blog-newsletter-card{padding:clamp(24px,3vw,34px);border-radius:26px}
+.blog-newsletter-card h3{margin:0 0 8px;color:var(--navy);font-size:24px}
+.blog-newsletter-card>p{margin:0 0 18px;color:var(--muted);line-height:1.6}
+.blog-newsletter-form .btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding-inline:22px;background:linear-gradient(120deg,#0a7a35,var(--green));border-color:transparent;color:#052117;font-weight:950;box-shadow:0 16px 34px rgba(18,168,59,.32)}
+.blog-newsletter-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.blog-newsletter-actions .blog-read-btn{margin-top:0}
+.blog-explore-grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.blog-explore-card{position:relative;overflow:hidden;padding:28px;border-radius:26px;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.blog-explore-card:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,var(--navy),var(--green))}
+.blog-explore-card:hover{transform:translateY(-6px);border-color:#bfe8cb;box-shadow:0 28px 58px rgba(6,43,138,.16)}
+.blog-explore-card.is-featured-explore{border:1.5px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,var(--navy),var(--green)) border-box;box-shadow:0 24px 54px rgba(18,168,59,.18)}
+.blog-explore-icon{width:58px;height:58px;border-radius:18px;margin-bottom:18px}
+.blog-explore-icon svg{width:30px;height:30px}
+.blog-explore-card h3{font-size:23px;margin-bottom:10px}
+.blog-explore-card ul li a{display:inline-flex;align-items:center;gap:8px}
+.blog-explore-card ul li a:before{content:"✓";display:grid;place-items:center;width:20px;height:20px;flex:0 0 auto;border-radius:50%;background:#e9f9ef;color:#075e25;font-size:11px;font-weight:950}
+.blog-explore-actions{display:flex;flex-direction:column;gap:10px;margin-top:auto}
+.blog-explore-actions .blog-read-btn,.blog-explore-actions .blog-service-btn{margin-top:0;width:100%}
+.blog-testimonials-section .testimonials-grid{gap:clamp(22px,2.6vw,34px)}
+.review-card{padding:clamp(28px,2.8vw,38px);border-radius:28px}
+.review-avatar{width:64px;height:64px;font-size:19px}
+.review-identity strong{font-size:19px}
+.review-quote{font-size:clamp(17.5px,1.35vw,20px);line-height:1.72}
+.is-featured-review .review-quote{font-size:clamp(19px,1.6vw,22px)}
+.testimonials-home-action{gap:12px;margin-top:14px}
+.testimonials-action-btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:11px 22px;border-radius:14px;font-weight:950;text-decoration:none}
+.testimonials-action-btn.primary{background:linear-gradient(120deg,var(--navy),#0a7a35 72%,var(--green));border-color:transparent;color:#fff;box-shadow:0 16px 34px rgba(18,168,59,.3)}
+.testimonials-action-btn.is-outline{border:1.5px solid #b9cdea;background:#fff;color:var(--navy);box-shadow:0 12px 28px rgba(6,43,138,.1)}
+.testimonials-action-btn:hover{transform:translateY(-2px)}
+@media(max-width:1240px){.blog-explore-grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1100px){.blog-grid-equal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.blog-newsletter-panel{grid-template-columns:1fr}}
+@media(max-width:640px){.blog-grid-equal,.blog-explore-grid-4{grid-template-columns:1fr}.blog-card-actions .blog-service-btn,.blog-card-actions .blog-package-btn{flex:1}.blog-newsletter-actions .btn,.testimonials-home-action .btn{width:100%;justify-content:center}.review-card{padding:26px}}
+@media(prefers-reduced-motion:reduce){.blog-explore-card,.blog-service-btn,.blog-package-btn,.testimonials-action-btn{transition:none}.blog-explore-card:hover,.blog-service-btn:hover,.blog-package-btn:hover,.testimonials-action-btn:hover{transform:none}}

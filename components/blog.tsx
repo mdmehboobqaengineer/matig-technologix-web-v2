@@ -14,7 +14,14 @@ export const blogPillars = [
 ] as const;
 
 
+const pillarLinks: Record<string, { service: string; serviceLabel: string; pkg: string }> = {
+  support: { service: "/services/zendesk-customer-support", serviceLabel: "Zendesk support", pkg: "/contact?type=package&package=cx-starter" },
+  grow: { service: "/services/b2b-lead-generation", serviceLabel: "Lead generation", pkg: "/contact?type=package&package=support-growth" },
+  build: { service: "/services/development-automation", serviceLabel: "Automation", pkg: "/contact?type=package&package=dedicated-team" },
+};
+
 export function BlogCard({ post, featured = false }: { post: any; featured?: boolean }) {
+  const links = pillarLinks[String(post.pillar || "support")] || pillarLinks.support;
   return (
     <article className={`blog-post-card${featured ? " is-featured" : ""}`}>
       <Link className="blog-post-media" href={`/blog/${post.slug}`} aria-label={`Read article: ${post.title}`}>
@@ -37,9 +44,13 @@ export function BlogCard({ post, featured = false }: { post: any; featured?: boo
           <Image src={cloudinaryAssets.muhammadMehboob} alt="Muhammad Mehboob, Project Manager at MATIG Technologix" width={96} height={96} sizes="42px" />
           <span><strong>{post.author || "Muhammad Mehboob"}</strong><small>{post.authorRole || "Project Manager · MATIG Technologix"}</small></span>
         </div>
-        <Link className="btn primary blog-read-btn" href={`/blog/${post.slug}`}>
-          <span>Read article</span><span className="blog-btn-arrow" aria-hidden="true">→</span>
-        </Link>
+        <div className="blog-card-actions">
+          <Link className="btn primary blog-read-btn" href={`/blog/${post.slug}`}>
+            <span>Read article</span><span className="blog-btn-arrow" aria-hidden="true">→</span>
+          </Link>
+          <Link className="btn blog-service-btn" href={links.service}>{links.serviceLabel}</Link>
+          <Link className="btn blog-package-btn" href={links.pkg}>Request pricing</Link>
+        </div>
       </div>
     </article>
   );
@@ -53,7 +64,6 @@ export function BlogExplorer({ posts }: { posts: any[] }) {
     return c;
   }, [posts]);
   const visible = filter === "all" ? posts : posts.filter((p) => p.pillar === filter);
-  const [featured, ...rest] = visible;
   return (
     <>
       <div className="blog-filters" role="group" aria-label="Filter blog articles by category">
@@ -64,11 +74,8 @@ export function BlogExplorer({ posts }: { posts: any[] }) {
           </button>
         ))}
       </div>
-      {featured ? (
-        <>
-          <div className="blog-featured"><BlogCard post={featured} featured /></div>
-          {rest.length > 0 && <div className="blog-grid">{rest.map((p) => <BlogCard key={p.slug} post={p} />)}</div>}
-        </>
+      {visible.length ? (
+        <div className="blog-grid blog-grid-equal">{visible.map((p, i) => <BlogCard key={p.slug} post={p} featured={i === 0 && filter === "all"} />)}</div>
       ) : (
         <div className="blog-empty">
           <h3>New {filter} article coming soon.</h3>
@@ -105,7 +112,7 @@ export function NewsletterForm() {
       <input id="blog-newsletter-email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)}
         placeholder="Work email" autoComplete="email" />
       <button className="btn primary" type="submit" disabled={state === "busy"}>
-        {state === "busy" ? "Subscribing…" : "Subscribe"}
+        <span>{state === "busy" ? "Subscribing…" : "Subscribe free"}</span><span className="blog-btn-arrow" aria-hidden="true">→</span>
       </button>
       {state === "error" && <p className="blog-newsletter-error" role="alert">Please enter a valid email and try again.</p>}
     </form>
