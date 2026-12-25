@@ -10,21 +10,26 @@ import {
 } from "@/lib/contact-options";
 
 const serviceOptions = [
-  { value: "", label: "Select a service", description: "Choose the help you need most", icon: "◆" },
+  { value: "", label: "Select a service", description: "Choose what you need most", icon: "◆" },
   { value: "zendesk-customer-support", label: "Zendesk Customer Support", description: "Tickets, replies and customer care", icon: "🎧" },
-  { value: "returns-refunds-management", label: "Returns & Refunds Management", description: "Returns, exchanges and refund updates", icon: "↩" },
-  { value: "order-tracking-17track", label: "Order Tracking with 17TRACK", description: "Proactive tracking and WISMO support", icon: "◎" },
-  { value: "shopify-support", label: "Shopify Support", description: "Store, orders and customer operations", icon: "▦" },
-  { value: "b2b-lead-generation", label: "B2B Lead Generation", description: "Verified prospects and LinkedIn outreach", icon: "⌖" },
-  { value: "development-automation", label: "Development & Automation", description: "Node.js, Python, Apps Script and integrations", icon: "</>" },
+  { value: "returns-refunds-management", label: "Returns & Refunds Management", description: "Returns, exchanges & refunds", icon: "↩" },
+  { value: "order-tracking-17track", label: "Order Tracking with 17TRACK", description: "Proactive tracking, fewer WISMO tickets", icon: "◎" },
+  { value: "shopify-support", label: "Shopify Support", description: "Store, orders & customer operations", icon: "▦" },
+  { value: "b2b-lead-generation", label: "B2B Lead Generation", description: "Verified prospects & LinkedIn outreach", icon: "⌖" },
+  { value: "development-automation", label: "Development & Automation", description: "Node.js, Python & Apps Script", icon: "</>" },
 ];
 
 const packageDropdownOptions = [
-  { value: "", label: "Not sure / help me choose", description: "We will recommend the right starting scope", icon: "?" },
+  { value: "", label: "Not sure / help me choose", description: "We’ll recommend the right scope", icon: "?" },
   ...packageOptions.map((option) => ({
     value: option.value,
     label: option.label,
-    description: option.summary,
+    description:
+      option.value === "cx-starter"
+        ? "Zendesk, returns, refunds & tracking"
+        : option.value === "support-growth"
+          ? "Support, leads & LinkedIn outreach"
+          : "Support, Shopify & automation",
     icon: option.value === "cx-starter" ? "🎧" : option.value === "support-growth" ? "↗" : "♟",
   })),
 ];
@@ -32,14 +37,14 @@ const packageDropdownOptions = [
 const budgetDescriptions: Record<string, string> = {
   "Under $500/mo": "Small pilot or focused support",
   "$500-$1,000/mo": "Starter monthly team scope",
-  "$1,000-$2,500/mo": "Ongoing support and growth capacity",
-  "$2,500-$5,000/mo": "Dedicated specialists and priority coverage",
-  "$5,000+/mo": "Larger team across support, growth and build",
-  "Not sure yet": "Recommend a scope after the audit",
+  "$1,000-$2,500/mo": "Ongoing support & growth",
+  "$2,500-$5,000/mo": "Dedicated specialists, priority coverage",
+  "$5,000+/mo": "Larger support, growth & build team",
+  "Not sure yet": "Scope recommended after audit",
 };
 
 const budgetDropdownOptions = [
-  { value: "", label: "Select a budget range", description: "Monthly budget helps us scope the team", icon: "$" },
+  { value: "", label: "Select a budget range", description: "Helps us scope your team", icon: "$" },
   ...budgetOptions.map((option) => ({
     value: option,
     label: option,

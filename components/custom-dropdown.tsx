@@ -156,7 +156,11 @@ export default function CustomDropdown({
             <strong>{selected?.label || placeholder}</strong>
             {selected && <small>{selected.description}</small>}
           </span>
-          <span className="custom-dropdown-chevron" aria-hidden="true">⌄</span>
+          <span className="custom-dropdown-chevron" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false">
+              <path d="m6.5 9.25 5.5 5.5 5.5-5.5" />
+            </svg>
+          </span>
         </button>
 
         {open && (
@@ -188,7 +192,13 @@ export default function CustomDropdown({
                     <strong>{option.label}</strong>
                     <small>{option.description}</small>
                   </span>
-                  <span className="custom-dropdown-check" aria-hidden="true">{isSelected ? "✓" : ""}</span>
+                  <span className="custom-dropdown-check" aria-hidden="true">
+                    {isSelected && (
+                      <svg viewBox="0 0 24 24" focusable="false">
+                        <path d="m5 12.5 4.25 4.25L19 7" />
+                      </svg>
+                    )}
+                  </span>
                 </div>
               );
             })}
