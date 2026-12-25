@@ -628,3 +628,140 @@ nav a,.dropdown-button{min-height:40px;display:inline-flex;align-items:center}
  .business-email-address{font-size:13.5px;white-space:normal;overflow-wrap:anywhere;line-height:1.45}
 }
 @media(prefers-reduced-motion:reduce){.business-email-avatar img{transition:none}.business-email-card:hover .business-email-avatar img{transform:none}}
+
+/* ===== Testimonials premium redesign ===== */
+.testimonials-hero{padding:clamp(58px,6vw,92px) 0 clamp(64px,6vw,96px);background:radial-gradient(circle at 90% 4%,rgba(18,168,59,.3),transparent 36%),radial-gradient(circle at 4% 0,rgba(6,43,138,.22),transparent 40%),linear-gradient(180deg,#fff,var(--bg))}
+.testimonials-hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(34px,4.5vw,64px);align-items:center}
+.testimonials-hero-copy h1{max-width:760px}
+.testimonials-hero-copy h1 span{background:linear-gradient(92deg,var(--navy),var(--green));-webkit-background-clip:text;background-clip:text;color:transparent}
+.testimonials-hero-copy .lead strong{color:var(--navy)}
+.testimonials-rating-line{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:26px;background:rgba(255,255,255,.82);border:1px solid #cfe8d6;border-radius:16px;padding:14px 16px;box-shadow:0 14px 34px rgba(6,43,138,.1);backdrop-filter:blur(8px)}
+.testimonials-rating-line strong{color:var(--navy);font-size:17px}
+.testimonials-rating-line>span:last-child{color:var(--muted);font-weight:800;font-size:14px}
+.stars{display:inline-flex;gap:2px;align-items:center;line-height:0}
+.stars svg{width:19px;height:19px;fill:#d7e2ef;filter:drop-shadow(0 2px 3px rgba(180,83,9,.18))}
+.stars svg.is-filled{fill:#f5b301}
+.testimonials-hero-ghost{background:rgba(255,255,255,.9)}
+.testimonials-hero-visual{position:relative;min-width:0}
+.testimonials-team-photo{margin:0;background:#fff;border:1px solid var(--line);border-radius:26px;padding:12px;box-shadow:var(--shadow-lg);transform:rotate(.5deg)}
+.testimonials-team-photo>img{width:100%;height:auto;display:block;border-radius:19px;object-fit:cover}
+.testimonials-team-photo figcaption{display:flex;align-items:center;gap:14px;padding:14px 6px 4px;color:var(--muted);font-size:13.5px;font-weight:750;line-height:1.45}
+.testimonials-team-photo figcaption strong{display:block;color:var(--navy);font-size:15.5px}
+.testimonials-team-photo figcaption small{display:block}
+.testimonials-logo-chip{flex:0 0 auto;width:104px;background:#fff;border:1px solid var(--line);border-radius:13px;padding:7px 10px;box-shadow:0 10px 24px rgba(6,43,138,.12)}
+.testimonials-logo-chip img{display:block;width:100%;height:auto;object-fit:contain}
+.testimonials-float{position:absolute;display:grid;gap:2px;background:rgba(255,255,255,.97);border:1px solid var(--line);border-radius:17px;padding:13px 17px;box-shadow:var(--shadow);backdrop-filter:blur(7px);animation:floaty 5s ease-in-out infinite;z-index:2}
+.testimonials-float strong{color:var(--navy);font-size:25px;line-height:1}
+.testimonials-float span{color:var(--muted);font-size:12.5px;font-weight:850}
+.testimonials-float.is-success{top:-24px;right:18px}
+.testimonials-float.is-jobs{left:-24px;bottom:92px;animation-delay:1.1s}
+.testimonials-float.is-tickets{right:24px;bottom:-24px;animation-delay:2s}
+.testimonials-float.is-tickets .stars svg{width:16px;height:16px}
+.proof-premium{grid-template-columns:repeat(5,1fr);padding-top:clamp(34px,4vw,52px);padding-bottom:clamp(30px,3.5vw,46px)}
+.proof-premium .proof-card{position:relative;display:flex;align-items:center;gap:14px;overflow:hidden;border:1px solid var(--line);border-top:4px solid var(--green);border-radius:19px;padding:20px 18px;background:linear-gradient(160deg,#fff,#f4faff);box-shadow:0 14px 34px rgba(6,43,138,.09);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.proof-premium .proof-card:before{content:"";position:absolute;inset:auto -28px -42px auto;width:96px;height:96px;border-radius:50%;background:radial-gradient(circle,rgba(18,168,59,.18),transparent 68%)}
+.proof-premium .proof-card:hover{transform:translateY(-4px);border-color:#bfe8cb;box-shadow:0 22px 44px rgba(6,43,138,.15)}
+.proof-icon{position:relative;flex:0 0 auto;width:50px;height:50px;border-radius:15px;display:grid;place-items:center;color:#fff;background:linear-gradient(140deg,var(--navy),var(--green) 140%);box-shadow:0 13px 26px rgba(6,43,138,.24),inset 0 1px 0 rgba(255,255,255,.38);transition:transform .25s ease}
+.proof-card:hover .proof-icon{transform:translateY(-2px) rotate(-3deg) scale(1.06)}
+.proof-icon svg{width:26px;height:26px;fill:currentColor}
+.proof-copy{position:relative;display:grid;gap:2px;min-width:0}
+.proof-premium .proof-copy strong{font-size:clamp(27px,2.3vw,36px);line-height:1;color:var(--navy);letter-spacing:-.035em}
+.proof-premium .proof-copy span{color:var(--muted);font-size:13px;font-weight:800;line-height:1.35}
+.testimonials-platforms{background:linear-gradient(90deg,var(--navy),#052e1b)}
+.platform-proof-link{margin-left:auto;color:#7ee2a0;font-weight:950;white-space:nowrap}
+.platform-proof-link:hover{text-decoration:underline}
+.testimonials-section{background:radial-gradient(circle at 92% 0,rgba(18,168,59,.13),transparent 34%),radial-gradient(circle at 4% 18%,rgba(6,43,138,.1),transparent 36%),linear-gradient(180deg,#fff,#f7fbff)}
+.section.alt.testimonials-section{background:radial-gradient(circle at 92% 0,rgba(18,168,59,.15),transparent 34%),linear-gradient(180deg,var(--bg),#fff)}
+.testimonials-head{max-width:880px}
+.testimonials-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2vw,26px);margin-top:34px;align-items:stretch}
+.testimonials-grid.is-page.has-three{grid-template-columns:1.18fr .91fr .91fr}
+.testimonial-card{position:relative;overflow:hidden;display:flex;flex-direction:column;margin:0;background:linear-gradient(165deg,#fff 58%,#f2f8ff);border:1px solid var(--line);border-radius:24px;padding:clamp(24px,2.4vw,34px);box-shadow:0 16px 40px rgba(6,43,138,.09);transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.testimonial-card:before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,var(--navy),var(--green));transform:scaleX(.38);transform-origin:left;transition:transform .3s ease}
+.testimonial-card:hover{transform:translateY(-6px);border-color:#bfe8cb;box-shadow:0 28px 58px rgba(6,43,138,.17)}
+.testimonial-card:hover:before{transform:scaleX(1)}
+.testimonial-card.is-featured{background:radial-gradient(circle at 92% 0,rgba(18,168,59,.42),transparent 44%),linear-gradient(150deg,#0a3aa8,var(--navy) 54%,#07111f);border-color:rgba(126,226,160,.35);color:#fff;box-shadow:0 30px 68px rgba(6,43,138,.3)}
+.testimonial-card.is-featured:hover{box-shadow:0 36px 76px rgba(6,43,138,.38)}
+.testimonial-glow{position:absolute;right:-54px;top:-54px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(18,168,59,.2),transparent 68%);pointer-events:none}
+.testimonial-top{position:relative;display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:22px}
+.testimonial-tag{display:inline-flex;align-items:center;min-height:32px;padding:6px 12px;border-radius:999px;background:#e9f9ef;color:#075e25;border:1px solid #bfe8cb;font-size:11.5px;font-weight:950;letter-spacing:.07em;text-transform:uppercase}
+.is-featured .testimonial-tag{background:rgba(255,255,255,.12);color:#7ee2a0;border-color:rgba(126,226,160,.35)}
+.testimonial-quote-icon{position:relative;width:54px;height:54px;border-radius:17px;display:grid;place-items:center;color:#fff;background:linear-gradient(140deg,var(--navy),var(--green) 145%);box-shadow:0 15px 30px rgba(6,43,138,.26);margin-bottom:20px;transition:transform .25s ease}
+.testimonial-card:hover .testimonial-quote-icon{transform:translateY(-3px) rotate(-3deg) scale(1.05)}
+.testimonial-quote-icon svg{width:29px;height:29px;fill:currentColor}
+.is-featured .testimonial-quote-icon{background:linear-gradient(140deg,#1cc455,var(--green));color:#052117}
+.testimonial-quote{position:relative;margin:0;color:var(--ink);font-size:clamp(19px,1.55vw,23px);font-weight:800;line-height:1.55;letter-spacing:-.015em}
+.is-featured .testimonial-quote{font-size:clamp(24px,2.2vw,32px);color:#fff}
+.testimonial-points{position:relative;list-style:none;display:grid;gap:9px;margin:24px 0 28px;padding:18px 0 0;border-top:1px solid var(--line);color:var(--muted);font-size:14px;font-weight:800}
+.is-featured .testimonial-points{border-top-color:rgba(255,255,255,.18);color:#dbeafe}
+.testimonial-points li{display:flex;gap:9px;align-items:flex-start;line-height:1.45}
+.testimonial-points li:before{content:"✓";flex:0 0 auto;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:#e9f9ef;color:#075e25;font-size:12px;font-weight:950}
+.is-featured .testimonial-points li:before{background:var(--green);color:#052117}
+.testimonial-person{position:relative;display:flex;align-items:center;gap:13px;margin-top:auto;padding-top:4px}
+.testimonial-avatar{flex:0 0 auto;width:56px;height:56px;border-radius:17px;display:grid;place-items:center;object-fit:cover;object-position:top;background:linear-gradient(140deg,var(--navy),var(--green));color:#fff;font-size:17px;font-weight:950;box-shadow:0 12px 26px rgba(6,43,138,.24);border:2px solid #fff}
+.testimonial-identity{display:grid;gap:2px;min-width:0}
+.testimonial-identity strong{color:var(--navy);font-size:16.5px;line-height:1.25}
+.is-featured .testimonial-identity strong{color:#fff}
+.testimonial-identity span{color:var(--muted);font-size:13px;font-weight:800;line-height:1.4}
+.is-featured .testimonial-identity span{color:#bcd2f5}
+.testimonial-verified{margin-left:auto;display:inline-flex;align-items:center;gap:6px;color:#075e25;background:#e9f9ef;border:1px solid #bfe8cb;border-radius:999px;padding:6px 10px;font-size:11px;font-weight:950;white-space:nowrap}
+.testimonial-verified svg{width:15px;height:15px;fill:currentColor}
+.is-featured .testimonial-verified{background:rgba(255,255,255,.1);color:#7ee2a0;border-color:rgba(126,226,160,.35)}
+.testimonial-featured-mark{position:absolute;right:22px;bottom:92px;width:64px;height:64px;border-radius:18px;background:rgba(255,255,255,.96);padding:8px;box-shadow:0 16px 34px rgba(0,0,0,.24);transform:rotate(3deg)}
+.testimonial-featured-mark img{width:100%;height:100%;display:block;object-fit:contain}
+.testimonials-proof-note{display:flex;align-items:center;gap:16px;margin-top:26px;background:#fff;border:1px solid #bfe8cb;border-radius:20px;padding:20px 22px;box-shadow:0 16px 38px rgba(6,43,138,.09)}
+.testimonials-proof-note>span{flex:0 0 auto;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--green);color:#052117;font-weight:950;font-size:19px;box-shadow:0 12px 26px rgba(18,168,59,.3)}
+.testimonials-proof-note p{margin:0;color:var(--muted);line-height:1.6;font-weight:700}
+.testimonials-proof-note strong{color:var(--navy)}
+.testimonials-proof-note .btn{margin-left:auto;flex:0 0 auto}
+.testimonials-home-action{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;margin-top:4px}
+.why-stay-section{background:radial-gradient(circle at 8% 0,rgba(6,43,138,.12),transparent 36%),linear-gradient(180deg,var(--bg),#fff)}
+.why-stay-card{position:relative;overflow:hidden;background:linear-gradient(165deg,#fff 58%,#eef7ff)}
+.why-stay-number{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:15px;margin-bottom:18px;color:#052117;background:linear-gradient(140deg,#7ee2a0,var(--green));font-weight:950;box-shadow:0 13px 28px rgba(18,168,59,.28)}
+.why-stay-card h3{font-size:20px;line-height:1.3}
+.why-stay-card .check-list{margin-bottom:0}
+.testimonials-email-section{padding-top:clamp(48px,5vw,72px)}
+@media(max-width:1240px){
+ .proof-premium{grid-template-columns:repeat(3,1fr)}
+ .proof-premium .proof-card:nth-child(4),.proof-premium .proof-card:nth-child(5){grid-column:span 1}
+ .testimonials-grid.is-page.has-three{grid-template-columns:1.1fr .95fr .95fr}
+ .testimonial-verified{display:none}
+}
+@media(max-width:1100px){
+ .testimonials-hero-grid{grid-template-columns:1fr;max-width:920px;margin-inline:auto}
+ .testimonials-hero-visual{max-width:780px;width:100%;margin-inline:auto}
+ .testimonials-grid,.testimonials-grid.is-page.has-three{grid-template-columns:1fr 1fr}
+ .testimonial-card.is-featured{grid-column:1/-1}
+ .testimonial-verified{display:inline-flex}
+}
+@media(max-width:860px){
+ .proof-premium{grid-template-columns:repeat(2,1fr)}
+ .proof-premium .proof-card:last-child{grid-column:1/-1}
+ .platform-proof-link{margin-left:0}
+ .testimonials-float.is-jobs{left:8px}
+ .testimonials-proof-note{align-items:flex-start;flex-wrap:wrap}
+ .testimonials-proof-note .btn{margin-left:58px}
+}
+@media(max-width:700px){
+ .testimonials-grid,.testimonials-grid.is-page.has-three{grid-template-columns:1fr}
+ .testimonial-card.is-featured{grid-column:auto}
+ .testimonial-featured-mark{display:none}
+ .testimonials-team-photo figcaption{align-items:flex-start}
+ .testimonials-logo-chip{width:88px}
+ .testimonials-float.is-success{top:-18px;right:8px}
+ .testimonials-float.is-jobs{display:none}
+ .testimonials-float.is-tickets{right:8px;bottom:-22px}
+ .testimonials-rating-line{align-items:flex-start}
+ .testimonials-proof-note .btn{margin-left:0;width:100%}
+}
+@media(max-width:480px){
+ .proof-premium{grid-template-columns:1fr 1fr;gap:10px}
+ .proof-premium .proof-card{padding:16px 13px;gap:10px}
+ .proof-icon{width:42px;height:42px;border-radius:13px}.proof-icon svg{width:22px;height:22px}
+ .proof-premium .proof-copy strong{font-size:24px}
+ .testimonial-person{align-items:flex-start;flex-wrap:wrap}
+ .testimonial-verified{margin-left:69px}
+ .testimonials-team-photo figcaption{display:grid}
+ .testimonials-float{padding:10px 13px}.testimonials-float strong{font-size:20px}
+}
+@media(max-width:360px){.proof-premium{grid-template-columns:1fr}.testimonial-verified{margin-left:0}}
+@media(prefers-reduced-motion:reduce){.testimonials-float{animation:none}.proof-premium .proof-card,.proof-icon,.testimonial-card,.testimonial-card:before,.testimonial-quote-icon{transition:none}.proof-premium .proof-card:hover,.testimonial-card:hover,.testimonial-card:hover .testimonial-quote-icon,.proof-card:hover .proof-icon{transform:none}}

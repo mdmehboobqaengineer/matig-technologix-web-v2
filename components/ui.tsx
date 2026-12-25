@@ -6,6 +6,7 @@ import { getServices, getSettings } from "@/lib/content";
 import { ServicesDropdown } from "@/components/services-dropdown";
 import { SocialBar } from "@/components/social-bar";
 import { cloudinaryAssets } from "@/lib/assets";
+import { ProofStats } from "@/components/testimonials";
 export async function Header() {
   const [settings, services] = await Promise.all([getSettings(), getServices()]);
   return <header className="header">
@@ -42,7 +43,7 @@ export async function StickyCTA() {
 }
 export function Proof({items}:{items?:{value:string;label:string}[]}) {
   const list = items && items.length ? items : proof;
-  return <section className="wrap proof" aria-label="MATIG proof points">{list.map(p => <div key={p.label}><strong>{p.value}</strong><span>{p.label}</span></div>)}</section>;
+  return <ProofStats items={list} />;
 }
 export function CTA() {
   return <section className="wrap"><div className="cta"><div className="cta-logo"><Image src={cloudinaryAssets.logo} alt="MATIG Technologix logo" width={160} height={114} loading="lazy" /></div><p className="eyebrow cta-eyebrow">Small pilot · Clear reporting · Monthly team</p><h2>Start with a small paid trial.</h2><p>See real support, lead generation or automation work before any long-term commitment. We reply within one business day.</p><div className="actions"><Link className="btn primary btn-lg" href="/contact?type=cx_audit">Get a Free CX Audit</Link><Link className="btn ghost btn-lg" href="/packages">View Packages</Link><a className="btn ghost btn-lg" href={mailto("hello@matigtechnologix.online")}>hello@matigtechnologix.online</a></div></div></section>;
