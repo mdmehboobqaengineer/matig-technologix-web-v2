@@ -35,12 +35,13 @@ export const cloudinaryAssets = {
   packageCxStarter: "https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_1200/package-cx-starter.png",
   packageSupportGrowth: "https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_1200/package-support-growth.png",
   packageDedicatedTeam: "https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_1200/package-dedicated-team.png",
-  // Blog graphic design assets: local SVG sources in public/images, to be
-  // uploaded to Cloudinary folder Matig/blog (bare public IDs, PNG delivery
-  // because SVG delivery is restricted on this cloud). Admin cover images win.
-  blogWismoTracking: "/images/blog-wismo-tracking.svg",
-  blogReturnsTrust: "/images/blog-returns-trust.svg",
-  blogVerifiedProspectList: "/images/blog-verified-prospect-list.svg",
+  // Blog graphic design assets in Cloudinary folder Matig/blog (MATIG logo
+  // embedded in each graphic). Dynamic folder: public IDs are bare. PNG
+  // delivery is used because SVG delivery is restricted (404) on this
+  // cloud; local SVGs remain source/fallback. Admin cover images win.
+  blogWismoTracking: "https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_1200/blog-wismo-tracking.png",
+  blogReturnsTrust: "https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_1200/blog-returns-trust.png",
+  blogVerifiedProspectList: "https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_1200/blog-verified-prospect-list.png",
 } as const;
 
 export const blogGraphicFor = (slug = "", category = "", title = ""): string => {
@@ -113,6 +114,12 @@ const legacyAssetMap: Record<string, string> = {
   "https://res.cloudinary.com/llal1jyw/image/upload/package-cx-starter.svg": cloudinaryAssets.packageCxStarter,
   "https://res.cloudinary.com/llal1jyw/image/upload/package-support-growth.svg": cloudinaryAssets.packageSupportGrowth,
   "https://res.cloudinary.com/llal1jyw/image/upload/package-dedicated-team.svg": cloudinaryAssets.packageDedicatedTeam,
+  "/images/blog-wismo-tracking.svg": cloudinaryAssets.blogWismoTracking,
+  "/images/blog-returns-trust.svg": cloudinaryAssets.blogReturnsTrust,
+  "/images/blog-verified-prospect-list.svg": cloudinaryAssets.blogVerifiedProspectList,
+  "https://res.cloudinary.com/llal1jyw/image/upload/blog-wismo-tracking.svg": cloudinaryAssets.blogWismoTracking,
+  "https://res.cloudinary.com/llal1jyw/image/upload/blog-returns-trust.svg": cloudinaryAssets.blogReturnsTrust,
+  "https://res.cloudinary.com/llal1jyw/image/upload/blog-verified-prospect-list.svg": cloudinaryAssets.blogVerifiedProspectList,
   // Restricted Cloudinary SVG delivery URLs for these graphics map to PNG delivery.
   "https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_1200/Matig/use-cases/use-case-support-dashboard.svg": cloudinaryAssets.useCaseSupportDashboard,
   "https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_1200/Matig/use-cases/use-case-returns-flow.svg": cloudinaryAssets.useCaseReturnsFlow,
