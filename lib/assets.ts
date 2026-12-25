@@ -1,5 +1,5 @@
 // Designed MATIG pics hosted on Cloudinary (cloud: llal1jyw).
-// Dynamic folders in Cloudinary: Matig/logo, Matig/team, Matig/testimonials, Matig/use-cases and Matig/services; public IDs are bare
+// Dynamic folders in Cloudinary: Matig/logo, Matig/team, Matig/testimonials, Matig/use-cases and Matig/services; package graphics are local until parent upload to Matig/packages; public IDs are bare
 // (the folder is not part of the delivery public ID).
 export const cloudinaryAssets = {
   logo: "https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_400/v1798199450/matig-logo.png",
@@ -29,6 +29,14 @@ export const cloudinaryAssets = {
   serviceShopifySupport: "https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_1200/service-shopify-support.png",
   serviceLeadGeneration: "https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_1200/service-lead-generation.png",
   serviceDevelopmentAutomation: "https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_1200/service-development-automation.png",
+  // Package graphic design assets: local source/fallback until parent uploads
+  // them to Cloudinary folder Matig/packages. Intended public IDs:
+  // package-cx-starter, package-support-growth, package-dedicated-team.
+  // After upload, swap these to Cloudinary PNG delivery URLs (SVG delivery
+  // is restricted on this cloud); admin-uploaded package images win.
+  packageCxStarter: "/images/package-cx-starter.svg",
+  packageSupportGrowth: "/images/package-support-growth.svg",
+  packageDedicatedTeam: "/images/package-dedicated-team.svg",
 } as const;
 
 export const serviceGraphicFor = (slug = "", title = ""): string => {
@@ -39,6 +47,13 @@ export const serviceGraphicFor = (slug = "", title = ""): string => {
   if (key.includes("lead") || key.includes("prospect")) return cloudinaryAssets.serviceLeadGeneration;
   if (key.includes("development") || key.includes("automation") || key.includes("build")) return cloudinaryAssets.serviceDevelopmentAutomation;
   return cloudinaryAssets.serviceZendeskSupport;
+};
+
+export const packageGraphicFor = (slug = "", title = ""): string => {
+  const key = `${slug} ${title}`.toLowerCase();
+  if (key.includes("growth") || key.includes("lead")) return cloudinaryAssets.packageSupportGrowth;
+  if (key.includes("dedicated") || key.includes("team")) return cloudinaryAssets.packageDedicatedTeam;
+  return cloudinaryAssets.packageCxStarter;
 };
 
 export const useCaseGraphicFor = (category = "", service = "", slug = ""): string => {

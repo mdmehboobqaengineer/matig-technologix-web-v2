@@ -123,10 +123,38 @@ export const services: Service[] = [
     ],
   },
 ];
-export const packages = [
-  { slug: "cx-starter", title: "CX Starter", price: "Monthly retainer", features: ["Zendesk tickets","Returns & refunds","17TRACK order tracking","Weekly report"] },
-  { slug: "support-growth", title: "Support + Growth", price: "Most popular", features: ["Everything in CX Starter","Lead generation","LinkedIn outreach","CRM enrichment"] },
-  { slug: "dedicated-team", title: "Dedicated Team", price: "Custom", features: ["Support specialists","Shopify support","Development & automation","Priority coverage"] },
+export type PackagePlan = {
+  slug: string; title: string; price: string; description: string; bestFor: string;
+  outcome: string; features: string[]; tools: string[]; image: string; featured?: boolean;
+};
+export const packages: PackagePlan[] = [
+  {
+    slug: "cx-starter", title: "CX Starter", price: "Custom monthly retainer",
+    description: "Customer operations essentials for growing Shopify and DTC brands that need calm, consistent support without hiring in-house.",
+    bestFor: "Growing Shopify / DTC brands with rising Zendesk, returns and tracking volume",
+    outcome: "Customers get fast, clear answers while your team stops living in the ticket queue.",
+    features: ["Zendesk Tier 1 & Tier 2 tickets", "Returns, exchanges & refund updates", "17TRACK order tracking + WISMO prevention", "Macros, escalation rules & QA checks", "Weekly ticket-driver report"],
+    tools: ["Zendesk", "Shopify", "17TRACK", "Weekly reporting"],
+    image: cloudinaryAssets.packageCxStarter,
+  },
+  {
+    slug: "support-growth", title: "Support + Growth", price: "Custom monthly retainer", featured: true,
+    description: "Our most popular combination: reliable customer support plus a verified B2B pipeline engine, managed as one accountable team.",
+    bestFor: "Brands that need support covered and new pipeline built at the same time",
+    outcome: "Happy customers today, verified prospects for tomorrow — no separate vendors to manage.",
+    features: ["Everything in CX Starter", "B2B lead generation & ICP research", "Verified emails + LinkedIn URLs", "LinkedIn outreach support", "CRM enrichment & clean handover lists"],
+    tools: ["Zendesk", "Shopify", "LinkedIn", "CRM enrichment"],
+    image: cloudinaryAssets.packageSupportGrowth,
+  },
+  {
+    slug: "dedicated-team", title: "Dedicated Team", price: "Custom monthly retainer",
+    description: "A dedicated remote team across support, Shopify operations, development and automation — with priority coverage and one project manager.",
+    bestFor: "International teams that need ongoing capacity across Support, Grow and Build",
+    outcome: "One accountable team fixes repeat ticket causes, ships improvements and reports clearly every week.",
+    features: ["Dedicated support specialists", "Shopify support & store operations", "Development & automation capacity", "Priority coverage & escalation ownership", "Project manager + weekly roadmap reporting"],
+    tools: ["Zendesk", "Shopify", "Node.js", "Python", "Google Apps Script"],
+    image: cloudinaryAssets.packageDedicatedTeam,
+  },
 ];
 export const useCases = [
   { slug: "shopify-zendesk-support", title: "Shopify Zendesk Support", category: "support", meta: "eCommerce · International", clientType: "Shopify / DTC brand", country: "International", service: "Zendesk Customer Support", result: "500+ tickets handled in 3 months", text: "Returns, refunds and tracking handled with macros, SLAs and proactive updates.", challenge: "Ticket volume across orders, returns and tracking questions needs fast, consistent answers without losing the brand voice.", solution: "A dedicated Zendesk workflow with macros, escalation rules, returns/refund checks and proactive 17TRACK updates.", results: ["500+ support tickets handled in 3 months", "Clear macros for returns, refunds and tracking", "Weekly reporting on ticket drivers"], image: "" },
