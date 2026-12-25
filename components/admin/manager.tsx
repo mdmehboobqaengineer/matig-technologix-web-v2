@@ -35,7 +35,7 @@ export const CONFIGS:Record<string,{title:string;fields:Field[];titleField:strin
     {name:"seo_title",label:"SEO title"},{name:"seo_description",label:"SEO description",type:"textarea"}]},
   testimonials:{title:"Testimonials",titleField:"client_name",fields:[
     {name:"client_name",label:"Client name",required:true},{name:"client_role",label:"Role"},{name:"company",label:"Company"},
-    {name:"country",label:"Country"},{name:"service",label:"Service"},{name:"quote",label:"Quote",type:"textarea",required:true},
+    {name:"country",label:"Country"},{name:"service",label:"Service"},{name:"testimonial_date",label:"Testimonial date",help:"Example: Feb 2021. Shown with the service on the public card."},{name:"verified",label:"Verified testimonial",type:"select",options:["true","false"],help:"Choose true only for verified reviews (e.g. Upwork Verified). Shows the Verified badge."},{name:"quote",label:"Quote",type:"textarea",required:true},
     {name:"rating",label:"Rating 1-5",type:"number"},
     {name:"image_url",label:"Client image URL",type:"url",help:"Upload the real client photo to Cloudinary or paste its URL. Leave blank to use the created MATIG client placeholder."},
     {name:"cloudinary_public_id",label:"Cloudinary public ID",help:"Filled automatically after upload; keep it with the client image for media management."},

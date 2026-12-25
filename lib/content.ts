@@ -17,10 +17,24 @@ export async function getUseCases():Promise<any[]>{
   if(!rows) return seedUseCases.map(u=>({...u,image:u.image||useCaseGraphicFor(u.category,u.service,u.slug)}));
   return rows.map(r=>{const category=(r.category||"").toLowerCase()||(/lead|grow|prospect/i.test(`${r.service||""} ${r.meta||""} ${r.slug||""} ${r.title||""}`)?"grow":/automation|development|build|apps script/i.test(`${r.service||""} ${r.meta||""} ${r.slug||""} ${r.title||""}`)?"build":"support");const results=Array.isArray(r.results)?r.results.filter(Boolean):[];return {slug:r.slug,title:r.title,category,meta:r.meta||[r.client_type,r.country].filter(Boolean).join(" · "),clientType:r.client_type||"",country:r.country||"",service:r.service||"",result:r.result||results[0]||"",text:r.summary||r.solution||r.challenge||"",challenge:r.challenge||"",solution:r.solution||"",results,image:resolveAssetUrl(r.image_url,useCaseGraphicFor(category,r.service,r.slug)),seoTitle:r.seo_title||"",seoDescription:r.seo_description||""};});
 }
+const placeholderTestimonialNames=new Set(["upwork client","ecommerce client","international client","sarah mitchell"]);
+const placeholderTestimonialQuotes=new Set([
+  "reliable communication, fast turnaround and work delivered exactly as briefed.",
+  "a support partner that understands shopify customers, returns and refunds.",
+  "professional team, clear reporting and consistent quality across projects.",
+]);
 export async function getTestimonials():Promise<any[]>{
   const rows=await supabaseSelect<any>("testimonials","select=*&status=eq.published&order=sort_order.asc");
   if(!rows) return seedTestimonials;
-  return rows.map(r=>({quote:r.quote,name:r.client_name,role:r.client_role||r.service||"",service:r.service||r.client_role||"",company:r.company||"",country:r.country||"",image:resolveAssetUrl(r.image_url,""),rating:Number(r.rating)||5}));
+  const db=rows
+    .filter(r=>!placeholderTestimonialNames.has(String(r.client_name||"").trim().toLowerCase())&&!placeholderTestimonialQuotes.has(String(r.quote||"").trim().toLowerCase()))
+    .map(r=>({quote:r.quote,name:r.client_name,role:r.client_role||"",service:r.service||"",company:r.company||"",country:r.country||"",date:r.testimonial_date||"",verified:r.verified===true||r.verified==="true",image:resolveAssetUrl(r.image_url,""),rating:Number(r.rating)||5,sortOrder:Number(r.sort_order)||999}));
+  // Original verified testimonials always show (seed) until schema backfill runs;
+  // a DB row with the same client name wins so admin edits/photos take over.
+  const dbNames=new Set(db.map(t=>String(t.name||"").trim().toLowerCase()));
+  const merged=[...seedTestimonials.filter(t=>!dbNames.has(t.name.toLowerCase())),...db];
+  const seedOrder=new Map(seedTestimonials.map((t,i)=>[t.name.toLowerCase(),i+1]));
+  return merged.sort((a:any,b:any)=>(seedOrder.get(String(a.name).toLowerCase())??(100+(a.sortOrder||999)))-(seedOrder.get(String(b.name).toLowerCase())??(100+(b.sortOrder||999))));
 }
 export async function getPosts():Promise<any[]>{
   const rows=await supabaseSelect<any>("blog_posts","select=*&status=eq.published&order=published_at.desc.nullslast,created_at.desc");

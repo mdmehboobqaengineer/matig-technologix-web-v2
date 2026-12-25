@@ -13,12 +13,16 @@ export type Testimonial = {
   country?: string;
   image?: string;
   rating?: number;
+  date?: string;
+  verified?: boolean;
 };
 
 const categoryPoints: Record<string, string[]> = {
+  "Lead Generation": ["Punctual, accurate and honest", "Long-term working relationship", "True expert on Lead Generation"],
+  "Web Scraping": ["Dependable and extremely fast", "Trustworthy and fairly priced", "Repeat work over several months"],
+  "Facebook Ads Lead Generation": ["Professionalism and patience", "Clear resolution", "Would work with the team again"],
+  "Lead list of Healthcare Providers": ["Thousands of leads generated", "Receptive to new instructions", "Quick to solve problems"],
   "Customer Support": ["Shopify customer understanding", "Returns & refunds handled", "Clear customer communication"],
-  "Lead Generation": ["Reliable communication", "Fast turnaround", "Delivered exactly as briefed"],
-  "Ongoing Partnership": ["Professional team", "Clear reporting", "Consistent quality"],
 };
 
 function categoryOf(t: Testimonial) {
@@ -53,12 +57,13 @@ function QuoteIcon() {
 export function TestimonialGrid({ items, variant = "page", upworkUrl }: { items: Testimonial[]; variant?: "page" | "home"; upworkUrl?: string }) {
   if (!items.length) return null;
   return (
-    <div className={`testimonials-grid is-${variant}${items.length === 3 ? " has-three" : ""}`}>
+    <div className={`testimonials-grid is-${variant}${items.length === 3 ? " has-three" : items.length === 4 ? " has-four" : ""}`}>
       {items.map((t, index) => {
         const category = categoryOf(t);
-        const points = categoryPoints[category] || ["Clear communication", "Professional delivery", "Consistent quality"];
+        const points = categoryPoints[t.service || ""] || categoryPoints[category] || ["Clear communication", "Professional delivery", "Consistent quality"];
         const featured = variant === "page" && index === 0;
-        const meta = [t.role && t.role !== category ? t.role : "", t.company, t.country].filter(Boolean).join(" · ");
+        const meta = [t.role, t.company, t.country].filter(Boolean).join(" · ");
+        const serviceMeta = [t.service, t.date].filter(Boolean).join(" · ");
         return (
           <blockquote className={`testimonial-card${featured ? " is-featured" : ""}`} key={`${t.name}-${t.quote}`}>
             <span className="testimonial-glow" aria-hidden="true" />
@@ -87,11 +92,11 @@ export function TestimonialGrid({ items, variant = "page", upworkUrl }: { items:
               </span>
               <span className="testimonial-identity">
                 <strong>{t.name}</strong>
-                <span>{meta || category}</span>
+                <span>{meta || category}</span>{serviceMeta && <span className="testimonial-service-meta">{serviceMeta}</span>}
               </span>
-              <span className="testimonial-verified" title="Client feedback shared with MATIG Technologix">
+              <span className="testimonial-verified" title={t.verified ? "Verified client testimonial" : "Client feedback shared with MATIG Technologix"}>
                 <PremiumIcon name="verified" tone="green" className="testimonial-verified-icon" />
-                Client feedback
+                {t.verified ? "Verified" : "Client feedback"}
               </span>
             </footer>
             {featured && (
