@@ -51,7 +51,7 @@ export const team = [
   { name: "Hafiz Tajwer Kamran", role: "Co-Founder" },
   { name: "Muhammad Saqib Sajjad", role: "Managing Partner" },
   { name: "Rao Shahzaib", role: "Assistant Manager" },
-  { name: "Muhammad Mehboob", role: "Technical Manager · Business Automation Expert" },
+  { name: "Muhammad Mehboob", role: "Project Manager · Business Automation Expert" },
 ];
 export const faqs = [
   { q: "What is MATIG Technologix's main service?", a: "Customer service for Shopify and DTC brands via Zendesk, including returns, refunds and 17TRACK order tracking, plus lead generation and development/automation." },

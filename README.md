@@ -36,3 +36,5 @@ npm run dev
 ```
 
 Build: `npm run build`. Copy `.env.example` to `.env.local` locally; in production add env variables in Vercel only. Run `supabase/schema.sql` in Supabase SQL Editor.
+
+Project Manager: Muhammad Mehboob — Project Manager at MATIG Technologix.
