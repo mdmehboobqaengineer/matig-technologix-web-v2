@@ -10,7 +10,7 @@ export default function SettingsForm(){
   const [s,setS]=useState<any>(null); const [msg,setMsg]=useState("Loading…");
   useEffect(()=>{fetch("/api/admin/settings").then(async r=>{const d=await r.json().catch(()=>({}));
     if(r.ok){setS(d.settings||{});setMsg(d.settings?"":"No settings row yet — save to create it.");}else setMsg(d.error||"Could not load settings.");});},[]);
-  if(!s) return <><h1>Site Settings / SEO</h1><p className="notice">{msg}</p></>;
+  if(!s) return <><h1>Site Settings / SEO</h1><p className="notice">Business emails: public hello@matigtechnologix.online · admin inbox admin@matigtechnologix.online (kept in admin context, not promoted publicly).</p><p className="notice">{msg}</p></>;
   async function save(e:React.FormEvent<HTMLFormElement>){ e.preventDefault();
     const fd=new FormData(e.currentTarget); const body:any={};
     for(const [n] of F) body[n]=fd.get(n);
@@ -19,7 +19,7 @@ export default function SettingsForm(){
     const d=await r.json().catch(()=>({})); setMsg(r.ok?"Settings saved. Site updates within about a minute.":(d.error||"Save failed."));
     if(r.ok) setS(d.settings);
   }
-  return <><h1>Site Settings / SEO</h1>{msg&&<p className="notice" role="status">{msg}</p>}
+  return <><h1>Site Settings / SEO</h1><p className="notice">Business emails: public hello@matigtechnologix.online · admin inbox admin@matigtechnologix.online (kept in admin context, not promoted publicly).</p>{msg&&<p className="notice" role="status">{msg}</p>}
   <div className="card editor"><form className="form" onSubmit={save}>
    {F.map(([n,l,t])=><label key={n} className={t==="textarea"?"full":""}>{l}
      {t==="textarea"?<textarea name={n} rows={4} defaultValue={s[n]||""}/>:<input name={n} defaultValue={s[n]||""}/>}</label>)}
