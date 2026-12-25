@@ -47,11 +47,11 @@ export const posts = [
   { slug: "verified-b2b-prospect-list", title: "How to Build a Verified B2B Prospect List", category: "Lead Generation", excerpt: "Start with a tight ICP, verify every email and deliver outreach-ready data.", body: "Define industry, company size, geography and decision-maker titles first. Verify emails, deduplicate against your CRM, and include LinkedIn URLs and company context so outreach can be personal." },
 ];
 export const team = [
-  { name: "Komal Bilal", role: "CEO & Founder" },
-  { name: "Hafiz Tajwer Kamran", role: "Co-Founder" },
-  { name: "Muhammad Saqib Sajjad", role: "Managing Partner" },
-  { name: "Rao Shahzaib", role: "Assistant Manager" },
-  { name: "Muhammad Mehboob", role: "Project Manager · Business Automation Expert" },
+  { name: "Komal Bilal", role: "CEO & Founder", image: "/images/komal-bilal.svg" },
+  { name: "Hafiz Tajwer Kamran", role: "Co-Founder", image: "/images/hafiz-tajwer-kamran.svg" },
+  { name: "Muhammad Saqib Sajjad", role: "Managing Partner", image: "/images/muhammad-saqib-sajjad.svg" },
+  { name: "Rao Shahzaib", role: "Assistant Manager", image: "/images/rao-shahzaib.svg" },
+  { name: "Muhammad Mehboob", role: "Project Manager · Business Automation Expert", image: "/images/muhammad-mehboob.svg" },
 ];
 export const faqs = [
   { q: "What is MATIG Technologix's main service?", a: "Customer service for Shopify and DTC brands via Zendesk, including returns, refunds and 17TRACK order tracking, plus lead generation and development/automation." },
