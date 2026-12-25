@@ -328,3 +328,31 @@ body:has(.admin-shell) .sticky-cta,body:has(.admin-shell) .topbar{display:none}
 .team-mini .member-linkedin.is-unavailable{color:#8494a9!important}
 @media(max-width:860px){.topbar-row{gap:8px}.topbar-proof{flex:1 1 100%}.social-topbar{justify-content:center}.social-btn .social-label{display:none}.social-footer .social-label{display:block}.social-footer .social-btn:hover .social-label,.social-footer .social-btn:focus-visible .social-label{max-width:92px}}
 @media(prefers-reduced-motion:reduce){.social-btn,.social-btn .social-icon,.social-btn .social-label,.member-linkedin{transition:none}.social-btn:hover,.social-btn:focus-visible,.member-linkedin:hover{transform:none}}
+
+/* Business email cards + member email buttons */
+.business-email-heading{font-size:28px;margin:34px 0 6px}.business-email-sub{color:var(--muted);line-height:1.6;margin:0 0 16px}
+.business-emails{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.business-emails.is-compact{grid-template-columns:repeat(4,1fr)}
+.business-email-card{position:relative;display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 10px 28px rgba(6,43,138,.07);overflow:hidden;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.business-email-card:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,var(--navy),var(--green));transform:scaleX(.35);transform-origin:left;transition:transform .28s ease}
+.business-email-card:hover,.business-email-card:focus-visible{transform:translateY(-4px);border-color:#bfe8cb;box-shadow:0 20px 42px rgba(6,43,138,.16);text-decoration:none}
+.business-email-card:hover:before,.business-email-card:focus-visible:before{transform:scaleX(1)}
+.business-email-card:focus-visible,.member-email:focus-visible,.footer-email:focus-visible{outline:3px solid #7ee2a0;outline-offset:3px}
+.business-email-icon{width:44px;height:44px;flex:0 0 auto;display:grid;place-items:center;border-radius:14px;background:linear-gradient(135deg,var(--navy),var(--green));color:#fff;box-shadow:0 10px 22px rgba(18,168,59,.25);transition:transform .22s ease}
+.business-email-card:hover .business-email-icon{transform:scale(1.08) rotate(-3deg)}
+.business-email-icon svg{width:22px;height:22px}
+.business-email-copy{display:grid;gap:2px;min-width:0}.business-email-copy small{color:var(--green);font-size:11px;font-weight:950;letter-spacing:.1em;text-transform:uppercase}
+.business-email-copy strong{color:var(--navy);font-size:17px}.business-email-copy span{color:var(--muted);font-size:13px;font-weight:750}
+.business-email-copy em{color:var(--ink);font-style:normal;font-weight:950;overflow-wrap:anywhere;user-select:all}
+.business-email-note{line-height:1.5;margin-top:4px}.business-email-arrow{margin-left:auto;color:var(--green);font-weight:950;transition:transform .22s ease}
+.business-email-card:hover .business-email-arrow{transform:translateX(4px)}
+.member-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.member-mini-actions{display:flex;gap:8px;align-items:center}
+.member-email{margin-top:12px;display:inline-flex;align-items:center;gap:8px;width:fit-content;max-width:100%;padding:9px 13px;border-radius:999px;background:#e9f9ef;color:#075e25!important;border:1px solid #bfe8cb;font-size:13px;font-weight:950;overflow-wrap:anywhere;transition:transform .22s ease,box-shadow .22s ease,background .22s ease}
+.member-email:hover{transform:translateY(-2px) scale(1.03);background:var(--green);color:#052117!important;box-shadow:0 16px 30px rgba(18,168,59,.3),0 0 0 4px rgba(18,168,59,.16);text-decoration:none}
+.member-email .social-icon{width:18px;height:18px;display:grid;place-items:center;flex:0 0 auto}.member-email .social-icon svg{width:16px;height:16px}
+.team-mini .member-email{margin-top:9px;padding:7px;width:34px;height:34px;justify-content:center}
+.footer .footgrid{grid-template-columns:1.6fr 1fr .8fr 1.35fr 1fr}
+.footer-email{overflow-wrap:anywhere;transition:color .2s ease,transform .2s ease}.footer-email:hover{color:#7ee2a0!important;transform:translateX(3px)}
+@media(max-width:1020px){.business-emails.is-compact{grid-template-columns:repeat(2,1fr)}.footer .footgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.business-emails,.business-emails.is-compact{grid-template-columns:1fr}.footer .footgrid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.business-email-card,.business-email-card:before,.business-email-icon,.business-email-arrow,.member-email,.footer-email{transition:none}.business-email-card:hover,.member-email:hover,.footer-email:hover{transform:none}}

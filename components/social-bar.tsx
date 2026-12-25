@@ -19,7 +19,7 @@ export function SocialBar({ settings, variant = "footer" }: { settings: Settings
     settings.upwork && { key: "upwork", label: "Upwork", href: settings.upwork },
     settings.facebook && { key: "facebook", label: "Facebook", href: settings.facebook },
     wa && { key: "whatsapp", label: "WhatsApp", href: `https://wa.me/${wa}` },
-    settings.email && { key: "mail", label: "Email", href: `mailto:${settings.email}` },
+    settings.email && { key: "mail", label: "Email", href: `mailto:${settings.email}?subject=${encodeURIComponent("New inquiry for MATIG Technologix")}` },
   ].filter(Boolean) as { key: string; label: string; href: string }[];
   return <div className={`social-bar social-${variant}`} aria-label="MATIG Technologix social profiles">
     {items.map(item => <a key={item.key} className={`social-btn social-${item.key}`} href={item.href} target={item.href.startsWith("mailto:") ? undefined : "_blank"} rel="noopener noreferrer" aria-label={`MATIG Technologix on ${item.label}`} title={item.label}><span className="social-icon"><Icon name={item.key} /></span><span className="social-label">{item.label}</span></a>)}
@@ -29,4 +29,10 @@ export function SocialBar({ settings, variant = "footer" }: { settings: Settings
 export function LinkedInButton({ href, name, compact = false }: { href?: string; name: string; compact?: boolean }) {
   if (!href) return <span className="member-linkedin is-unavailable" aria-label={`LinkedIn profile unavailable for ${name}`} title="LinkedIn profile unavailable"><span className="social-icon"><Icon name="linkedin" /></span>{!compact && <span>LinkedIn unavailable</span>}</span>;
   return <a className="member-linkedin" href={href} target="_blank" rel="noopener noreferrer" aria-label={`Connect with ${name} on LinkedIn`} title={`Connect with ${name} on LinkedIn`}><span className="social-icon"><Icon name="linkedin" /></span>{!compact && <span>Connect on LinkedIn</span>}</a>;
+}
+
+export function EmailButton({ email, name, compact = false }: { email?: string; name: string; compact?: boolean }) {
+  if (!email) return null;
+  const href = `mailto:${email}?subject=${encodeURIComponent(`Inquiry for ${name} — MATIG Technologix`)}`;
+  return <a className="member-email" href={href} aria-label={`Email ${name} at ${email}`} title={`Email ${name}: ${email}`}><span className="social-icon"><Icon name="mail" /></span>{!compact && <span>{email}</span>}</a>;
 }

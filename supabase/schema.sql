@@ -297,15 +297,23 @@ insert into public.blog_posts (slug,title,category,excerpt,body,status,published
 ('verified-b2b-prospect-list','How to Build a Verified B2B Prospect List','Lead Generation','Start with a tight ICP, verify every email and deliver outreach-ready data.','Define industry, company size, geography and decision-maker titles first. Verify emails, deduplicate against your CRM, and include LinkedIn URLs and company context so outreach can be personal.','published',now(),'How to Build a Verified B2B Prospect List','Build verified, outreach-ready B2B prospect lists.')
 on conflict (slug) do nothing;
 
-insert into public.team_members (name,role,image_url,cloudinary_public_id,linkedin_url,status,sort_order)
-select v.name,v.role,v.image_url,v.cloudinary_public_id,v.linkedin_url,'published',v.sort_order from (values
-('Komal Bilal','CEO & Founder','https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_800/v1798199495/komal-bilal.webp','komal-bilal','https://www.linkedin.com/in/komal-bilal-2368211bb/',1),
-('Hafiz Tajwer Kamran','Co-Founder','https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_800/v1798199496/hafiz-tajwer-kamran.webp','hafiz-tajwer-kamran','https://www.linkedin.com/in/hafiz-tajwer-kamran-3ba1a1411/',2),
-('Muhammad Saqib Sajjad','Managing Partner','https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_800/v1798199496/muhammad-saqib-sajjad.webp','muhammad-saqib-sajjad','https://www.linkedin.com/in/chmsaqibsajjad/',3),
-('Rao Shahzaib','Assistant Manager','https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_800/v1798199497/rao-shahzaib.webp','rao-shahzaib',null,4),
-('Muhammad Mehboob','Project Manager · Business Automation Expert','https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_800/v1798199498/muhammad-mehboob.webp','muhammad-mehboob','https://www.linkedin.com/in/muhammadmehboob-matig-technologix-projectmanager/',5)
-) as v(name,role,image_url,cloudinary_public_id,linkedin_url,sort_order)
+insert into public.team_members (name,role,email,image_url,cloudinary_public_id,linkedin_url,status,sort_order)
+select v.name,v.role,v.email,v.image_url,v.cloudinary_public_id,v.linkedin_url,'published',v.sort_order from (values
+('Komal Bilal','CEO & Founder','komal@matigtechnologix.online','https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_800/v1798199495/komal-bilal.webp','komal-bilal','https://www.linkedin.com/in/komal-bilal-2368211bb/',1),
+('Hafiz Tajwer Kamran','Co-Founder',null,'https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_800/v1798199496/hafiz-tajwer-kamran.webp','hafiz-tajwer-kamran','https://www.linkedin.com/in/hafiz-tajwer-kamran-3ba1a1411/',2),
+('Muhammad Saqib Sajjad','Managing Partner','saqib@matigtechnologix.online','https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_800/v1798199496/muhammad-saqib-sajjad.webp','muhammad-saqib-sajjad','https://www.linkedin.com/in/chmsaqibsajjad/',3),
+('Rao Shahzaib','Assistant Manager',null,'https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_800/v1798199497/rao-shahzaib.webp','rao-shahzaib',null,4),
+('Muhammad Mehboob','Project Manager · Business Automation Expert','mehboob@matigtechnologix.online','https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_800/v1798199498/muhammad-mehboob.webp','muhammad-mehboob','https://www.linkedin.com/in/muhammadmehboob-matig-technologix-projectmanager/',5)
+) as v(name,role,email,image_url,cloudinary_public_id,linkedin_url,sort_order)
 where not exists (select 1 from public.team_members t where t.name=v.name);
+
+-- Business emails verified from previous MATIG site. Public: hello@matigtechnologix.online.
+-- Admin inbox admin@matigtechnologix.online is documented for admin context only, not promoted publicly.
+-- No verified business email found for Hafiz Tajwer Kamran or Rao Shahzaib; left null.
+update public.team_members set email='komal@matigtechnologix.online' where name='Komal Bilal' and coalesce(email,'')='';
+update public.team_members set email='saqib@matigtechnologix.online' where name='Muhammad Saqib Sajjad' and coalesce(email,'')='';
+update public.team_members set email='mehboob@matigtechnologix.online' where name='Muhammad Mehboob' and coalesce(email,'')='';
+update public.site_settings set contact_email='hello@matigtechnologix.online' where id=1 and coalesce(contact_email,'')='';
 
 -- Backfill verified LinkedIn profiles on existing rows (Rao Shahzaib intentionally left null: unavailable on old site).
 update public.team_members set linkedin_url='https://www.linkedin.com/in/komal-bilal-2368211bb/' where name='Komal Bilal' and coalesce(linkedin_url,'')='';
