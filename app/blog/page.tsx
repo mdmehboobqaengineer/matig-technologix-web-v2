@@ -105,16 +105,27 @@ export default async function Page() {
       </div>
     </section>
 
-    <section className="section alt">
-      <div className="wrap blog-newsletter">
-        <div>
-          <p className="eyebrow">MATIG insights, every 15 days</p>
-          <h2>Get the next article in your inbox.</h2>
-          <p>One practical email when a new article publishes — Zendesk workflows, returns and refunds, tracking, lead generation and automation. No spam, unsubscribe anytime.</p>
-        </div>
-        <div className="blog-newsletter-card">
-          <NewsletterForm />
-          <p>Prefer a conversation? <Link className="inline-link" href="/contact?type=cx_audit">Get a free CX audit</Link> and we will review your tickets, returns flow and lead funnel.</p>
+    <section className="section blog-newsletter-section">
+      <div className="wrap">
+        <div className="blog-newsletter-panel">
+          <div className="blog-newsletter-copy">
+            <div className="blog-newsletter-logo"><Image src={settings.logo} alt="MATIG Technologix logo" width={170} height={121} /></div>
+            <p className="eyebrow is-light">MATIG insights · Every 15 days</p>
+            <h2>Get the next article in your inbox.</h2>
+            <p>One practical email when a new article publishes — Zendesk workflows, returns and refunds, 17TRACK tracking, lead generation and automation. No spam, unsubscribe anytime.</p>
+            <ul className="blog-newsletter-points">
+              <li>Support playbooks</li><li>Growth tactics</li><li>Automation ideas</li>
+            </ul>
+          </div>
+          <div className="blog-newsletter-card">
+            <h3>Join the MATIG insight list</h3>
+            <p>Free every 15 days. Written by Muhammad Mehboob, Project Manager.</p>
+            <NewsletterForm />
+            <div className="blog-newsletter-actions">
+              <Link className="btn primary blog-read-btn" href="/contact?type=cx_audit"><span>Get a Free CX Audit</span><span className="blog-btn-arrow" aria-hidden="true">→</span></Link>
+              <Link className="btn blog-service-btn" href="/packages">View packages</Link>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -125,39 +136,66 @@ export default async function Page() {
           <p className="eyebrow">Explore MATIG</p>
           <h2>From insight to a team that does it for you.</h2>
         </div>
-        <div className="blog-explore-grid">
+        <div className="blog-explore-grid blog-explore-grid-4">
           <article className="blog-explore-card">
+            <PremiumIcon name="tickets" tone="navy" className="blog-explore-icon" />
             <h3>Services</h3>
-            <ul>{services.slice(0, 6).map((s: any) => <li key={s.slug}><Link href={`/services/${s.slug}`}>{s.title}</Link></li>)}</ul>
-            <Link className="btn primary blog-read-btn" href="/services"><span>All services</span><span className="blog-btn-arrow" aria-hidden="true">→</span></Link>
+            <p>Zendesk support, returns &amp; refunds, 17TRACK tracking, Shopify, lead generation and automation.</p>
+            <ul>{services.slice(0, 3).map((sv: any) => <li key={sv.slug}><Link href={`/services/${sv.slug}`}>{sv.title}</Link></li>)}</ul>
+            <div className="blog-explore-actions">
+              <Link className="btn primary blog-read-btn" href="/services"><span>All services</span><span className="blog-btn-arrow" aria-hidden="true">→</span></Link>
+              <Link className="btn blog-service-btn" href="/contact?type=cx_audit">Free CX Audit</Link>
+            </div>
           </article>
-          <article className="blog-explore-card">
-            <h3>Packages &amp; proof</h3>
+          <article className="blog-explore-card is-featured-explore">
+            <PremiumIcon name="revenue" tone="green" className="blog-explore-icon" />
+            <h3>Packages</h3>
+            <p>CX Starter, Support + Growth or a Dedicated Team — start with a small paid pilot, then scale monthly.</p>
             <ul>
-              <li><Link href="/packages">CX Starter · Support + Growth · Dedicated Team</Link></li>
-              <li><Link href="/use-cases">Use cases with real results</Link></li>
-              <li><Link href="/testimonials">Verified client testimonials</Link></li>
-              <li><Link href="/team">Meet the MATIG team</Link></li>
+              <li><Link href="/contact?type=package&package=cx-starter">CX Starter pricing</Link></li>
+              <li><Link href="/contact?type=package&package=support-growth">Support + Growth pricing</Link></li>
+              <li><Link href="/contact?type=package&package=dedicated-team">Dedicated Team pricing</Link></li>
             </ul>
-            <Link className="btn primary blog-read-btn" href="/packages"><span>View packages</span><span className="blog-btn-arrow" aria-hidden="true">→</span></Link>
+            <div className="blog-explore-actions">
+              <Link className="btn primary blog-read-btn" href="/packages"><span>View packages</span><span className="blog-btn-arrow" aria-hidden="true">→</span></Link>
+              <Link className="btn blog-service-btn" href="/contact">Contact MATIG</Link>
+            </div>
           </article>
           <article className="blog-explore-card">
-            <h3>Latest use cases</h3>
-            <ul>{useCases.slice(0, 4).map((u: any) => <li key={u.slug}><Link href="/use-cases">{u.title}{u.result ? ` — ${u.result}` : ""}</Link></li>)}</ul>
-            <Link className="btn primary blog-read-btn" href="/use-cases"><span>See use cases</span><span className="blog-btn-arrow" aria-hidden="true">→</span></Link>
+            <PremiumIcon name="success" tone="teal" className="blog-explore-icon" />
+            <h3>Use cases &amp; proof</h3>
+            <p>Result-first stories: tickets handled, returns updated, verified prospect lists and automation wins.</p>
+            <ul>{useCases.slice(0, 3).map((u: any) => <li key={u.slug}><Link href="/use-cases">{u.title}{u.result ? ` — ${u.result}` : ""}</Link></li>)}</ul>
+            <div className="blog-explore-actions">
+              <Link className="btn primary blog-read-btn" href="/use-cases"><span>See use cases</span><span className="blog-btn-arrow" aria-hidden="true">→</span></Link>
+              <Link className="btn blog-service-btn" href="/testimonials">Testimonials</Link>
+            </div>
+          </article>
+          <article className="blog-explore-card">
+            <PremiumIcon name="team" tone="violet" className="blog-explore-icon" />
+            <h3>Meet the team</h3>
+            <p>Real specialists, one project manager. Muhammad Mehboob owns delivery, reporting and communication.</p>
+            <ul>
+              <li><Link href="/team">Komal Bilal · CEO &amp; Founder</Link></li>
+              <li><Link href="/team">Muhammad Mehboob · Project Manager</Link></li>
+              <li><Link href="/contact">hello@matigtechnologix.online</Link></li>
+            </ul>
+            <div className="blog-explore-actions">
+              <Link className="btn primary blog-read-btn" href="/team"><span>Meet the team</span><span className="blog-btn-arrow" aria-hidden="true">→</span></Link>
+              <Link className="btn blog-service-btn" href="/contact?type=book_call">Book a call</Link>
+            </div>
           </article>
         </div>
       </div>
     </section>
 
-    <section className="section alt">
+    <section className="section alt testimonials-section blog-testimonials-section">
       <div className="wrap">
         <div className="section-head pkg-head">
           <p className="eyebrow">Verified client proof</p>
           <h2>Clients who trusted the work behind these articles.</h2>
         </div>
         <TestimonialGrid items={testimonials.slice(0, 3)} variant="home" upworkUrl={settings.upwork} />
-        <p className="section-sub center-note"><Link className="inline-link" href="/testimonials">Read all verified testimonials</Link></p>
       </div>
     </section>
 

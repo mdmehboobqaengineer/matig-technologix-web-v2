@@ -77,10 +77,13 @@ export function TestimonialGrid({ items, variant = "page", upworkUrl }: { items:
           </blockquote>
         );
       })}
-      {variant === "home" && upworkUrl && (
+      {variant === "home" && (
         <div className="testimonials-home-action">
-          <Link className="btn btn-proof" href="/testimonials"><span>Read client proof</span><span className="btn-proof-arrow" aria-hidden="true">→</span></Link>
-          <UpworkButton href={upworkUrl} />
+          <Link className="btn btn-proof" href="/testimonials"><span>Read all testimonials</span><span className="btn-proof-arrow" aria-hidden="true">→</span></Link>
+          {upworkUrl && <UpworkButton href={upworkUrl} label="View Upwork agency profile" />}
+          <Link className="btn primary testimonials-action-btn" href="/contact?type=cx_audit"><span>Get a Free CX Audit</span><span className="blog-btn-arrow" aria-hidden="true">→</span></Link>
+          <Link className="btn testimonials-action-btn is-outline" href="/packages">View packages</Link>
+          <Link className="btn testimonials-action-btn is-outline" href="/contact">Contact MATIG</Link>
         </div>
       )}
     </div>

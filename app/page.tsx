@@ -104,7 +104,7 @@ export default async function Home() {
     <section className="section alt"><div className="wrap">
       <div className="section-head"><p className="eyebrow">Blog · New article every 15 days</p><h2>Practical insights for growing brands.</h2><p className="section-sub">Zendesk support, Shopify returns and refunds, 17TRACK tracking, verified lead generation and automation.</p></div>
       <div className="blog-grid">{posts.slice(0,3).map((p:any) => <BlogCard key={p.slug} post={p} />)}</div>
-      <div className="actions center-actions"><Link className="btn primary" href="/blog">Read all articles</Link></div>
+      <div className="actions center-actions blog-home-actions"><Link className="btn primary blog-read-btn" href="/blog"><span>Read all articles</span><span className="blog-btn-arrow" aria-hidden="true">→</span></Link><Link className="btn blog-service-btn" href="/contact?type=cx_audit">Get a Free CX Audit</Link><Link className="btn blog-package-btn" href="/packages">View packages</Link></div>
     </div></section>
 
     <section className="section"><div className="wrap faq-wrap">
