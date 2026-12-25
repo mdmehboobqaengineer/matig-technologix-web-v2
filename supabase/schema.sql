@@ -93,6 +93,8 @@ create table if not exists public.testimonials (
   company text,
   country text,
   service text,
+  testimonial_date text,
+  verified boolean not null default false,
   quote text not null,
   rating int check (rating between 1 and 5),
   image_url text,
@@ -297,13 +299,32 @@ update public.use_cases set image_url='https://res.cloudinary.com/llal1jyw/image
 update public.use_cases set image_url='https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_1200/Matig/use-cases/use-case-lead-growth.png', cloudinary_public_id='Matig/use-cases/use-case-lead-growth' where slug='verified-prospect-lists' and (coalesce(image_url,'')='' or image_url like '/images/use-case-%' or image_url like '%/Matig/use-cases/%.svg');
 update public.use_cases set image_url='https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_1200/Matig/use-cases/use-case-automation.png', cloudinary_public_id='Matig/use-cases/use-case-automation' where slug='automation-operations' and (coalesce(image_url,'')='' or image_url like '/images/use-case-%' or image_url like '%/Matig/use-cases/%.svg');
 
-insert into public.testimonials (client_name,client_role,quote,status,sort_order)
-select v.client_name,v.client_role,v.quote,'published',v.sort_order from (values
-('Upwork Client','Lead Generation','Reliable communication, fast turnaround and work delivered exactly as briefed.',1),
-('eCommerce Client','Customer Support','A support partner that understands Shopify customers, returns and refunds.',2),
-('International Client','Ongoing Partnership','Professional team, clear reporting and consistent quality across projects.',3)
-) as v(client_name,client_role,quote,sort_order)
-where not exists (select 1 from public.testimonials t where t.quote=v.quote);
+-- Original verified testimonials: additive columns for existing installs.
+alter table public.testimonials add column if not exists testimonial_date text;
+alter table public.testimonials add column if not exists verified boolean not null default false;
+
+-- Original verified MATIG testimonials (supplied by owner; Upwork Verified, 2021-2022).
+-- Homepage best three first: Kelsey D., Lucas F., Marcin U.; Steve R. fourth on /testimonials.
+insert into public.testimonials (client_name,client_role,service,testimonial_date,verified,quote,rating,image_url,cloudinary_public_id,status,sort_order)
+select v.client_name,v.client_role,v.service,v.testimonial_date,true,v.quote,5,'https://res.cloudinary.com/llal1jyw/image/upload/v1798204625/testimonial-client-placeholder.svg','testimonial-client-placeholder','published',v.sort_order from (values
+('Kelsey D.','Intern','Lead list of Healthcare Providers','Mar 2021','I hire Komal''s company to work on a project for my company. The are currently doing an amazing job, they are very receptive with new instructions and are quick to solve problems. They have generated thousands of leads for my company, and we were so please with their work we have hired more people from her team to join the project.',1),
+('Lucas F.','Founder','Web Scraping','Sep 2022','Komal and I have worked together on list building. We''ve worked together repeatedly over the last several months. I keep returning for her assistance because she is dependable, extremely fast, trust worthy, fairly priced, and always ready for more. I will continue working with Komal into the future.',2),
+('Marcin U.','Sales Development Team Lead','Lead Generation','Feb 2021','I hired Komal for many Lead Generation jobs. I''m working with already for a long time. She is punctual, accurate and honest (always warned when a delay could happen). I totally recommend her, a true expert on Lead Generation.',3),
+('Steve R.','Owner','Facebook Ads Lead Generation','May 2021','I really appreciated working with Komal. I was not the easiest person to work with this time around because I came to the table a little disorganized but Komal''s professionalism and patience were stellar and led to a resolution that I was very pleased with. I would be delighted to work with Komal and her team again on future projects related to lead generation via Facebook ads.',4)
+) as v(client_name,client_role,service,testimonial_date,quote,sort_order)
+where not exists (select 1 from public.testimonials t where t.client_name=v.client_name or t.quote=v.quote);
+
+-- Backfill originals if rows already exist (admin-chosen real client photos preserved).
+update public.testimonials set client_role='Intern', service='Lead list of Healthcare Providers', testimonial_date='Mar 2021', verified=true, rating=coalesce(rating,5), status='published', sort_order=1, image_url=coalesce(nullif(image_url,''),'https://res.cloudinary.com/llal1jyw/image/upload/v1798204625/testimonial-client-placeholder.svg'), cloudinary_public_id=coalesce(nullif(cloudinary_public_id,''),'testimonial-client-placeholder') where client_name='Kelsey D.';
+update public.testimonials set client_role='Founder', service='Web Scraping', testimonial_date='Sep 2022', verified=true, rating=coalesce(rating,5), status='published', sort_order=2, image_url=coalesce(nullif(image_url,''),'https://res.cloudinary.com/llal1jyw/image/upload/v1798204625/testimonial-client-placeholder.svg'), cloudinary_public_id=coalesce(nullif(cloudinary_public_id,''),'testimonial-client-placeholder') where client_name='Lucas F.';
+update public.testimonials set client_role='Sales Development Team Lead', service='Lead Generation', testimonial_date='Feb 2021', verified=true, rating=coalesce(rating,5), status='published', sort_order=3, image_url=coalesce(nullif(image_url,''),'https://res.cloudinary.com/llal1jyw/image/upload/v1798204625/testimonial-client-placeholder.svg'), cloudinary_public_id=coalesce(nullif(cloudinary_public_id,''),'testimonial-client-placeholder') where client_name='Marcin U.';
+update public.testimonials set client_role='Owner', service='Facebook Ads Lead Generation', testimonial_date='May 2021', verified=true, rating=coalesce(rating,5), status='published', sort_order=4, image_url=coalesce(nullif(image_url,''),'https://res.cloudinary.com/llal1jyw/image/upload/v1798204625/testimonial-client-placeholder.svg'), cloudinary_public_id=coalesce(nullif(cloudinary_public_id,''),'testimonial-client-placeholder') where client_name='Steve R.';
+
+-- Retire placeholder/generic testimonials (draft, not delete, so admin can review; delete manually if unwanted).
+update public.testimonials set status='draft' where client_name in ('Upwork Client','eCommerce Client','International Client','Sarah Mitchell')
+  or quote in ('Reliable communication, fast turnaround and work delivered exactly as briefed.','A support partner that understands Shopify customers, returns and refunds.','Professional team, clear reporting and consistent quality across projects.');
+-- Optional hard delete instead of draft:
+-- delete from public.testimonials where client_name in ('Upwork Client','eCommerce Client','International Client','Sarah Mitchell');
 
 insert into public.blog_posts (slug,title,category,excerpt,body,status,published_at,seo_title,seo_description) values
 ('reduce-where-is-my-order-tickets','How Shopify Brands Reduce “Where Is My Order?” Tickets','Customer Support','Use 17TRACK proactively, set delivery expectations and message customers before they open a ticket.','Most WISMO tickets are preventable. Confirm dispatch clearly, share tracking early, monitor exceptions daily, and send a proactive delay message with a new delivery estimate. Connect tracking status to Zendesk macros so agents answer in one click.','published',now(),'How Shopify Brands Reduce WISMO Tickets','Use 17TRACK proactively to reduce Where Is My Order support tickets.'),

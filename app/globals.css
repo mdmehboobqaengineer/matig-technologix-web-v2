@@ -991,3 +991,9 @@ nav a,.dropdown-button{min-height:40px;display:inline-flex;align-items:center}
 .btn-upwork-compact .btn-upwork-icon{width:28px;height:28px;border-radius:8px}.btn-upwork-compact .btn-upwork-icon svg{width:18px;height:18px}
 @media(max-width:640px){.testimonials-home-action{flex-direction:column;align-items:stretch}.testimonials-home-action .btn-upwork,.testimonials-home-action .btn-proof{width:100%;justify-content:center}.btn-upwork-compact{margin:10px 0 0}}
 @media(prefers-reduced-motion:reduce){.btn-upwork,.btn-proof,.btn-upwork-arrow,.btn-proof-arrow{transition:none}.btn-upwork:hover,.btn-proof:hover{transform:none}}
+
+/* Original verified testimonials: 4-card page grid + service/date meta */
+.testimonials-grid.is-page.has-four{grid-template-columns:1fr 1fr}
+.testimonial-service-meta{color:var(--green)!important;font-size:12.5px!important;letter-spacing:.01em}
+.is-featured .testimonial-service-meta{color:#8ee6a8!important}
+@media(max-width:860px){.testimonials-grid.is-page.has-four{grid-template-columns:1fr}}
