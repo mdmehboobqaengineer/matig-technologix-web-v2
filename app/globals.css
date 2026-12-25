@@ -906,3 +906,39 @@ nav a,.dropdown-button{min-height:40px;display:inline-flex;align-items:center}
 @media(max-width:1100px){.usecases-hero-grid{grid-template-columns:1fr}.usecase-layout{grid-template-columns:1fr}.usecase-grid{grid-template-columns:1fr 1fr}.usecase-home-grid{grid-template-columns:1fr 1fr}.usecase-process-grid{grid-template-columns:1fr}}
 @media(max-width:760px){.usecase-grid,.usecase-home-grid{grid-template-columns:1fr}.usecase-story{grid-template-columns:1fr}.usecase-filters{gap:8px}.usecase-filter{flex:1 1 auto;justify-content:center}.admin-editor-preview{align-items:flex-start;flex-direction:column}.admin-editor-preview img{width:100%}}
 @media(prefers-reduced-motion:reduce){.usecase-card-v2,.usecase-img,.usecase-filter{transition:none}.usecase-card-v2:hover,.usecase-filter:hover{transform:none}.usecase-card-v2:hover .usecase-img{transform:none}}
+
+/* Use cases: compact equal-height cards + Explore modal */
+.usecase-layout,.usecase-grid,.usecase-home-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2vw,26px);align-items:stretch}
+.usecase-home-grid{margin-top:30px}
+.usecase-card-v2{height:100%;min-width:0}
+.usecase-media{flex:0 0 auto;aspect-ratio:16/10}
+.usecase-img{width:100%;height:100%;aspect-ratio:auto;object-fit:cover}
+.usecase-media-fallback{height:100%;min-height:0}
+.usecase-body{padding:20px 22px 22px;min-width:0}
+.usecase-meta{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+.usecase-body h3{font-size:clamp(20px,1.55vw,24px);line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.usecase-result{margin-top:10px;font-size:17px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.usecase-summary{margin-top:8px;font-size:14.5px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.usecase-chips{display:flex;flex-wrap:wrap;gap:7px;list-style:none;margin:14px 0 0;padding:0}
+.usecase-chips li{max-width:100%;padding:6px 10px;border-radius:999px;background:#e9f9ef;color:#075e25;font-size:12px;font-weight:850;line-height:1.3;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.usecase-actions{flex-wrap:nowrap;gap:10px;padding-top:18px}
+.usecase-actions .btn{flex:1 1 0;text-align:center;padding:12px 10px;white-space:nowrap}
+.usecase-explore-btn{font:inherit}
+.usecase-modal-overlay{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:22px;background:rgba(4,18,43,.66);backdrop-filter:blur(6px);overflow-y:auto}
+.usecase-modal{position:relative;width:min(880px,100%);max-height:calc(100vh - 44px);overflow-y:auto;background:#fff;border-radius:26px;box-shadow:0 40px 100px rgba(0,0,0,.4)}
+.usecase-modal-close{position:absolute;right:16px;top:16px;z-index:2;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.95);color:var(--navy);font-size:28px;line-height:1;font-weight:900;cursor:pointer;box-shadow:0 12px 28px rgba(6,43,138,.28)}
+.usecase-modal-close:hover{background:var(--green);color:#052117}
+.usecase-modal-close:focus-visible,.usecase-explore-btn:focus-visible{outline:3px solid #7ee2a0;outline-offset:2px}
+.usecase-modal-media{position:relative;aspect-ratio:16/7;background:linear-gradient(135deg,var(--navy),var(--green));overflow:hidden;border-radius:26px 26px 0 0}
+.usecase-modal-img{display:block;width:100%;height:100%;object-fit:cover}
+.usecase-modal-body{padding:clamp(24px,3.4vw,40px)}
+.usecase-modal-body h3{font-size:clamp(28px,3.4vw,40px);line-height:1.12;margin:0;color:var(--navy)}
+.usecase-modal-summary{color:var(--muted);line-height:1.7;margin:12px 0 0}
+.usecase-modal-results{margin-top:22px}
+.usecase-modal-results>strong{color:var(--navy);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.usecase-modal-actions{flex-wrap:wrap}
+.usecase-modal-actions .btn{flex:0 1 auto;padding:12px 18px}
+.usecase-modal-back{font:inherit}
+@media(max-width:1100px){.usecase-layout,.usecase-grid,.usecase-home-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.usecase-layout,.usecase-grid,.usecase-home-grid{grid-template-columns:1fr}.usecase-modal-overlay{padding:12px;align-items:start}.usecase-modal{max-height:calc(100vh - 24px);border-radius:20px}.usecase-modal-media{aspect-ratio:16/10;border-radius:20px 20px 0 0}.usecase-story{grid-template-columns:1fr}.usecase-actions .btn{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.usecase-modal-overlay{backdrop-filter:none}}
