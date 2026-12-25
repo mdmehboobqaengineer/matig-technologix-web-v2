@@ -1,5 +1,5 @@
 import { supabaseSelect } from "@/lib/supabase";
-import { cloudinaryAssets, resolveAssetUrl } from "@/lib/assets";
+import { cloudinaryAssets, resolveAssetUrl, useCaseGraphicFor } from "@/lib/assets";
 import { services as seedServices, packages as seedPackages, useCases as seedUseCases, testimonials as seedTestimonials, posts as seedPosts, team as seedTeam, faqs as seedFaqs, proof as seedProof, site as seedSite } from "@/lib/site";
 const cap=(s:string)=>s?s[0].toUpperCase()+s.slice(1):s;
 export async function getServices():Promise<any[]>{
@@ -14,8 +14,8 @@ export async function getPackages():Promise<{slug?:string;title:string;price:str
 }
 export async function getUseCases():Promise<any[]>{
   const rows=await supabaseSelect<any>("use_cases","select=*&status=eq.published&order=sort_order.asc");
-  if(!rows) return seedUseCases;
-  return rows.map(r=>({slug:r.slug,title:r.title,meta:r.meta||[r.client_type,r.country].filter(Boolean).join(" · "),result:r.result||(Array.isArray(r.results)?r.results[0]:"")||"",text:r.summary||r.solution||r.challenge||"",image:r.image_url||""}));
+  if(!rows) return seedUseCases.map(u=>({...u,image:u.image||useCaseGraphicFor(u.category,u.service,u.slug)}));
+  return rows.map(r=>{const category=(r.category||"").toLowerCase()||(/lead|grow/i.test(`${r.service||""} ${r.meta||""}`)?"grow":/automation|development|build/i.test(`${r.service||""} ${r.meta||""}`)?"build":"support");const results=Array.isArray(r.results)?r.results.filter(Boolean):[];return {slug:r.slug,title:r.title,category,meta:r.meta||[r.client_type,r.country].filter(Boolean).join(" · "),clientType:r.client_type||"",country:r.country||"",service:r.service||"",result:r.result||results[0]||"",text:r.summary||r.solution||r.challenge||"",challenge:r.challenge||"",solution:r.solution||"",results,image:resolveAssetUrl(r.image_url,useCaseGraphicFor(category,r.service,r.slug)),seoTitle:r.seo_title||"",seoDescription:r.seo_description||""};});
 }
 export async function getTestimonials():Promise<any[]>{
   const rows=await supabaseSelect<any>("testimonials","select=*&status=eq.published&order=sort_order.asc");

@@ -8,6 +8,7 @@ import { BusinessEmailCards } from "@/components/business-emails";
 import { ServiceIcon } from "@/components/service-icon";
 import { TestimonialGrid } from "@/components/testimonials";
 import { SkillsStrip } from "@/components/skills-strip";
+import { UseCaseGrid } from "@/components/use-cases";
 import { pageMeta } from "@/lib/seo";
 export const metadata = pageMeta("Zendesk Customer Support, Lead Generation & Automation", "MATIG helps Shopify brands support customers, grow sales and automate operations. 202+ jobs, 100% Job Success.", "/");
 export const revalidate=60;
@@ -93,8 +94,9 @@ export default async function Home() {
     </div></section>
 
     <section className="section"><div className="wrap">
-      <div className="section-head"><p className="eyebrow">Use Cases</p><h2>Proof, not promises.</h2></div>
-      <div className="grid">{useCases.map(u => <article className="card usecase-card" key={u.slug}>{u.image&&<Image src={u.image} alt={`${u.title} — MATIG Technologix use case`} width={720} height={420} className="card-img" loading="lazy" sizes="(max-width:640px) 100vw, (max-width:1024px) 50vw, 420px"/>}<span className="tag">{u.meta}</span><h3>{u.title}</h3><p className="result-line">{u.result}</p><p>{u.text}</p><Link className="card-link" href="/use-cases">See use cases <span aria-hidden="true">→</span></Link></article>)}</div>
+      <div className="section-head"><p className="eyebrow">Use Cases</p><h2>Proof, not promises.</h2><p className="section-sub">Support, growth and automation stories managed from the MATIG admin panel — challenge, solution and outcome.</p></div>
+      <UseCaseGrid items={useCases} />
+      <div className="actions center-actions"><Link className="btn" href="/use-cases">See all use cases →</Link></div>
     </div></section>
 
     <section className="section alt testimonials-section"><div className="wrap">
