@@ -354,7 +354,8 @@ insert into public.media_assets (cloudinary_public_id,secure_url,alt_text,folder
 ('hafiz-tajwer-kamran','https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_800/v1798199496/hafiz-tajwer-kamran.webp','Hafiz Tajwer Kamran at MATIG Technologix','Matig/team'),
 ('muhammad-saqib-sajjad','https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_800/v1798199496/muhammad-saqib-sajjad.webp','Muhammad Saqib Sajjad at MATIG Technologix','Matig/team'),
 ('rao-shahzaib','https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_800/v1798199497/rao-shahzaib.webp','Rao Shahzaib at MATIG Technologix','Matig/team'),
-('muhammad-mehboob','https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_800/v1798199498/muhammad-mehboob.webp','Muhammad Mehboob at MATIG Technologix','Matig/team')
+('muhammad-mehboob','https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_800/v1798199498/muhammad-mehboob.webp','Muhammad Mehboob at MATIG Technologix','Matig/team'),
+('testimonial-client-placeholder','https://res.cloudinary.com/llal1jyw/image/upload/v1798204625/testimonial-client-placeholder.svg','MATIG Technologix client testimonial placeholder','Matig/testimonials')
 on conflict (cloudinary_public_id) do update set secure_url=excluded.secure_url, alt_text=excluded.alt_text, folder=excluded.folder;
 
 -- Owner admin: run AFTER inviting/creating the Auth user (Supabase Dashboard > Authentication > Users > Invite).

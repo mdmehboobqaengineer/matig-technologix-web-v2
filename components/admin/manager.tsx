@@ -1,5 +1,6 @@
 "use client";
 import {useEffect,useState} from "react";
+import { cloudinaryAssets } from "@/lib/assets";
 type Field={name:string;label:string;type?:"text"|"textarea"|"select"|"number"|"lines"|"url";options?:string[];required?:boolean;help?:string};
 export const CONFIGS:Record<string,{title:string;fields:Field[];titleField:string}> = {
   services:{title:"Services",titleField:"title",fields:[
@@ -86,7 +87,7 @@ export default function Manager({table}:{table:string}){
   return <><div className="admin-head"><h1>{cfg.title}</h1><button className="btn primary" onClick={()=>setEditing(blank())}>+ Add new</button></div>
   {msg&&<p role="status" className="notice">{msg}</p>}
   <div className="table-wrap"><table className="table"><thead><tr><th>Title</th><th>Status</th><th>Order</th><th>Actions</th></tr></thead>
-  <tbody>{rows.map(r=><tr key={r.id}><td>{table==="testimonials"&&<img className="admin-thumb" src={r.image_url||"/images/testimonial-client-placeholder.svg"} alt=""/>}<strong>{r[cfg.titleField]}</strong>{r.slug&&<><br/><small>/{r.slug}</small></>}</td>
+  <tbody>{rows.map(r=><tr key={r.id}><td>{table==="testimonials"&&<img className="admin-thumb" src={r.image_url||cloudinaryAssets.testimonialClientPlaceholder} alt=""/>}<strong>{r[cfg.titleField]}</strong>{r.slug&&<><br/><small>/{r.slug}</small></>}</td>
     <td><span className="pill">{r.status||"—"}</span></td><td>{r.sort_order??"—"}</td>
     <td className="row-actions"><button className="btn small-btn" onClick={()=>setEditing(r)}>Edit</button>
     <button className="btn small-btn danger" onClick={()=>del(r)}>Delete</button></td></tr>)}

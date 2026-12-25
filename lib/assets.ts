@@ -1,5 +1,5 @@
 // Designed MATIG pics hosted on Cloudinary (cloud: llal1jyw).
-// Dynamic folders in Cloudinary: Matig/logo and Matig/team; public IDs are bare
+// Dynamic folders in Cloudinary: Matig/logo, Matig/team and Matig/testimonials; public IDs are bare
 // (the folder is not part of the delivery public ID).
 export const cloudinaryAssets = {
   logo: "https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_400/v1798199450/matig-logo.png",
@@ -12,8 +12,8 @@ export const cloudinaryAssets = {
   raoShahzaib: "https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_800/v1798199497/rao-shahzaib.webp",
   muhammadMehboob: "https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_800/v1798199498/muhammad-mehboob.webp",
   // Created placeholder until a real testimonial client image is supplied.
-  // Parent upload target: Cloudinary Matig/testimonials, public ID testimonial-client-placeholder.
-  testimonialClientPlaceholder: "/images/testimonial-client-placeholder.svg",
+  // Cloudinary folder Matig/testimonials, public ID testimonial-client-placeholder.
+  testimonialClientPlaceholder: "https://res.cloudinary.com/llal1jyw/image/upload/v1798204625/testimonial-client-placeholder.svg",
 } as const;
 
 // Legacy local designed-pic paths (still present in older Supabase rows) map to
@@ -37,6 +37,7 @@ const legacyAssetMap: Record<string, string> = {
   "/images/rao-shahzaib.webp": cloudinaryAssets.raoShahzaib,
   "/images/muhammad-mehboob.svg": cloudinaryAssets.muhammadMehboob,
   "/images/muhammad-mehboob.webp": cloudinaryAssets.muhammadMehboob,
+  "/images/testimonial-client-placeholder.svg": cloudinaryAssets.testimonialClientPlaceholder,
 };
 
 export function resolveAssetUrl(url?: string | null, fallback = ""): string {

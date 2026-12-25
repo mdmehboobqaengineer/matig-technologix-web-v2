@@ -4,7 +4,7 @@ Cloudinary cloud: `llal1jyw`. All designed/edited MATIG pics below are uploaded
 and verified, and the site now serves them from Cloudinary (seed/fallback URLs in
 `lib/assets.ts`, Supabase seed + backfill in `supabase/schema.sql`).
 
-Cloudinary dynamic folders: `Matig/logo` and `Matig/team`. Public IDs are bare —
+Cloudinary dynamic folders: `Matig/logo`, `Matig/team` and `Matig/testimonials`. Public IDs are bare —
 the folder is not part of the delivery public ID.
 
 | Asset | Folder | Public ID | Delivery URL | Used for |
@@ -18,6 +18,7 @@ the folder is not part of the delivery public ID.
 | Muhammad Saqib Sajjad | `Matig/team` | `muhammad-saqib-sajjad` | https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_800/v1798199496/muhammad-saqib-sajjad.webp | Muhammad Saqib Sajjad profile |
 | Rao Shahzaib | `Matig/team` | `rao-shahzaib` | https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_800/v1798199497/rao-shahzaib.webp | Rao Shahzaib profile |
 | Muhammad Mehboob | `Matig/team` | `muhammad-mehboob` | https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_800/v1798199498/muhammad-mehboob.webp | Muhammad Mehboob profile |
+| Client placeholder | `Matig/testimonials` | `testimonial-client-placeholder` | https://res.cloudinary.com/llal1jyw/image/upload/v1798204625/testimonial-client-placeholder.svg | Circular testimonial avatar until a real client image is added in Admin → Testimonials |
 
 ## Notes
 
@@ -29,17 +30,9 @@ the folder is not part of the delivery public ID.
   (`image_url` + `cloudinary_public_id`) and upserts `media_assets` rows.
 - Local files in `public/images/` and the local favicon are kept as source/fallback.
 
-## Pending upload — testimonial client placeholder
 
-Created locally and currently served as the fallback when a Supabase testimonial
-has no `image_url`:
+## Testimonial client images
 
-| Asset | Local source | Intended Cloudinary folder | Intended public ID | Used for |
-|---|---|---|---|---|
-| Client placeholder | `public/images/testimonial-client-placeholder.svg` | `Matig/testimonials` | `testimonial-client-placeholder` | Circular testimonial avatar until a real client image is added in Admin → Testimonials |
-
-After upload, replace `cloudinaryAssets.testimonialClientPlaceholder` in
-`lib/assets.ts` with the verified Cloudinary delivery URL and record the asset
-in Supabase `media_assets`. Real client photos should be uploaded per
-testimonial in Admin → Testimonials, which saves `image_url` and
-`cloudinary_public_id`.
+The placeholder above is served from Cloudinary when a Supabase testimonial has
+no `image_url`. Real client photos should be uploaded per testimonial in
+Admin → Testimonials, which saves `image_url` and `cloudinary_public_id`.
