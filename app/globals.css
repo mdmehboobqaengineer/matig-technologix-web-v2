@@ -1128,3 +1128,16 @@ nav a,.dropdown-button{min-height:40px;display:inline-flex;align-items:center}
   .svc-card:hover,.svc-pillar:hover{transform:none}
   .svc-card:hover .svc-card-media img{transform:none}
 }
+
+/* Team duplicate/header-overlap fix: header (topbar + nav) no longer sticks
+   over page heroes; heroes keep clear top spacing on every page. */
+html{scroll-padding-top:24px}
+.header{position:relative;top:auto}
+.hero{padding-top:clamp(56px,7vw,88px)}
+.hero h1{line-height:1.04}
+.team-grid{align-items:stretch}
+.member{display:flex;flex-direction:column;height:100%}
+.member .member-photo{aspect-ratio:5/6;height:auto;flex:0 0 auto}
+.member h2{margin-top:18px}
+.member p{margin-top:2px}
+.member-actions{margin-top:auto;padding-top:14px}
