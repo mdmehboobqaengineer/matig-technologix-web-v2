@@ -1,0 +1,105 @@
+"use client";
+import {useEffect,useState} from "react";
+type Field={name:string;label:string;type?:"text"|"textarea"|"select"|"number"|"lines"|"url";options?:string[];required?:boolean};
+export const CONFIGS:Record<string,{title:string;fields:Field[];titleField:string}> = {
+  services:{title:"Services",titleField:"title",fields:[
+    {name:"title",label:"Title",required:true},{name:"slug",label:"Slug",required:true},
+    {name:"pillar",label:"Pillar",type:"select",options:["support","grow","build"]},
+    {name:"short_description",label:"Short description",type:"textarea"},{name:"body",label:"Body",type:"textarea"},
+    {name:"bullets",label:"Bullets (one per line)",type:"lines"},{name:"image_url",label:"Image URL",type:"url"},
+    {name:"status",label:"Status",type:"select",options:["draft","published"]},{name:"sort_order",label:"Sort order",type:"number"},
+    {name:"seo_title",label:"SEO title"},{name:"seo_description",label:"SEO description",type:"textarea"}]},
+  packages:{title:"Packages",titleField:"title",fields:[
+    {name:"title",label:"Title",required:true},{name:"slug",label:"Slug",required:true},
+    {name:"price_label",label:"Price label"},{name:"description",label:"Description",type:"textarea"},
+    {name:"features",label:"Features (one per line)",type:"lines"},
+    {name:"status",label:"Status",type:"select",options:["draft","published"]},{name:"sort_order",label:"Sort order",type:"number"}]},
+  use_cases:{title:"Use Cases",titleField:"title",fields:[
+    {name:"title",label:"Title",required:true},{name:"slug",label:"Slug",required:true},
+    {name:"meta",label:"Meta (e.g. eCommerce · UK)"},{name:"result",label:"Result headline"},
+    {name:"summary",label:"Summary",type:"textarea"},{name:"client_type",label:"Client type"},{name:"country",label:"Country"},
+    {name:"service",label:"Service"},{name:"challenge",label:"Challenge",type:"textarea"},{name:"solution",label:"Solution",type:"textarea"},
+    {name:"image_url",label:"Image URL",type:"url"},
+    {name:"status",label:"Status",type:"select",options:["draft","published"]},{name:"sort_order",label:"Sort order",type:"number"}]},
+  testimonials:{title:"Testimonials",titleField:"client_name",fields:[
+    {name:"client_name",label:"Client name",required:true},{name:"client_role",label:"Role"},{name:"company",label:"Company"},
+    {name:"country",label:"Country"},{name:"service",label:"Service"},{name:"quote",label:"Quote",type:"textarea",required:true},
+    {name:"rating",label:"Rating 1-5",type:"number"},{name:"image_url",label:"Image URL",type:"url"},
+    {name:"status",label:"Status",type:"select",options:["draft","published"]},{name:"sort_order",label:"Sort order",type:"number"}]},
+  blog_posts:{title:"Blog Posts",titleField:"title",fields:[
+    {name:"title",label:"Title",required:true},{name:"slug",label:"Slug",required:true},{name:"category",label:"Category"},
+    {name:"excerpt",label:"Excerpt",type:"textarea"},{name:"body",label:"Body",type:"textarea"},
+    {name:"cover_image_url",label:"Cover image URL",type:"url"},
+    {name:"status",label:"Status",type:"select",options:["draft","published"]},
+    {name:"seo_title",label:"SEO title"},{name:"seo_description",label:"SEO description",type:"textarea"}]},
+  team_members:{title:"Team Members",titleField:"name",fields:[
+    {name:"name",label:"Name",required:true},{name:"role",label:"Role"},{name:"bio",label:"Bio",type:"textarea"},
+    {name:"email",label:"Email"},{name:"linkedin_url",label:"LinkedIn URL",type:"url"},{name:"image_url",label:"Photo URL",type:"url"},
+    {name:"status",label:"Status",type:"select",options:["draft","published"]},{name:"sort_order",label:"Sort order",type:"number"}]},
+  faqs:{title:"FAQs",titleField:"question",fields:[
+    {name:"question",label:"Question",required:true},{name:"answer",label:"Answer",type:"textarea",required:true},
+    {name:"status",label:"Status",type:"select",options:["draft","published"]},{name:"sort_order",label:"Sort order",type:"number"}]},
+};
+const slugify=(s:string)=>s.toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+export default function Manager({table}:{table:string}){
+  const cfg=CONFIGS[table];
+  const [rows,setRows]=useState<any[]>([]); const [editing,setEditing]=useState<any|null>(null);
+  const [msg,setMsg]=useState("Loading…"); const [busy,setBusy]=useState(false);
+  async function load(){ const r=await fetch(`/api/admin/${table}`); const d=await r.json().catch(()=>({}));
+    if(r.ok){setRows(d.rows||[]);setMsg("");} else setMsg(d.error||"Could not load. Is the Supabase schema run and are you an admin?"); }
+  useEffect(()=>{load();},[table]);
+  function blank(){ const o:any={status:"draft",sort_order:rows.length+1}; return o; }
+  async function save(e:React.FormEvent<HTMLFormElement>){
+    e.preventDefault(); setBusy(true);
+    const fd=new FormData(e.currentTarget); const body:any={};
+    for(const f of cfg.fields){ let v:any=fd.get(f.name);
+      if(f.type==="lines") v=String(v||"").split("\n").map(s=>s.trim()).filter(Boolean);
+      else if(f.type==="number") v=v===""?null:Number(v);
+      body[f.name]=v; }
+    if(body.slug!==undefined&&!body.slug&&body[cfg.titleField]) body.slug=slugify(body[cfg.titleField]);
+    if(table==="blog_posts"&&body.status==="published"&&!editing?.published_at) body.published_at=new Date().toISOString();
+    const url=editing?.id?`/api/admin/${table}/${editing.id}`:`/api/admin/${table}`;
+    const r=await fetch(url,{method:editing?.id?"PATCH":"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+    const d=await r.json().catch(()=>({})); setBusy(false);
+    if(r.ok){setEditing(null);setMsg("Saved. Published changes appear on the site within about a minute.");load();}
+    else setMsg(d.error||"Save failed.");
+  }
+  async function del(row:any){ if(!confirm(`Delete “${row[cfg.titleField]}”?`))return;
+    const r=await fetch(`/api/admin/${table}/${row.id}`,{method:"DELETE"});
+    if(r.ok){setMsg("Deleted.");load();} else setMsg("Delete failed."); }
+  async function upload(file:File,field:string){
+    setMsg("Uploading to Cloudinary…");
+    const s=await fetch("/api/cloudinary/sign",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({folder:`matig/${table}`})});
+    const sig=await s.json().catch(()=>({}));
+    if(!s.ok){setMsg(sig.error||"Upload signing failed.");return;}
+    const fd=new FormData(); fd.append("file",file); fd.append("api_key",sig.apiKey); fd.append("timestamp",String(sig.timestamp));
+    fd.append("folder",sig.folder); fd.append("signature",sig.signature);
+    const up=await fetch(sig.uploadUrl,{method:"POST",body:fd}); const d=await up.json().catch(()=>({}));
+    if(!up.ok){setMsg("Cloudinary upload failed.");return;}
+    await fetch("/api/admin/media_assets",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({cloudinary_public_id:d.public_id,secure_url:d.secure_url,alt_text:file.name,folder:sig.folder,width:d.width,height:d.height})});
+    const input=document.querySelector<HTMLInputElement>(`input[name="${field}"]`); if(input) input.value=d.secure_url;
+    setMsg("Image uploaded to Cloudinary and saved to Media Library.");
+  }
+  return <><div className="admin-head"><h1>{cfg.title}</h1><button className="btn primary" onClick={()=>setEditing(blank())}>+ Add new</button></div>
+  {msg&&<p role="status" className="notice">{msg}</p>}
+  <div className="table-wrap"><table className="table"><thead><tr><th>Title</th><th>Status</th><th>Order</th><th>Actions</th></tr></thead>
+  <tbody>{rows.map(r=><tr key={r.id}><td><strong>{r[cfg.titleField]}</strong>{r.slug&&<><br/><small>/{r.slug}</small></>}</td>
+    <td><span className="pill">{r.status||"—"}</span></td><td>{r.sort_order??"—"}</td>
+    <td className="row-actions"><button className="btn small-btn" onClick={()=>setEditing(r)}>Edit</button>
+    <button className="btn small-btn danger" onClick={()=>del(r)}>Delete</button></td></tr>)}
+    {!rows.length&&<tr><td colSpan={4}>No records yet. Add the first one.</td></tr>}</tbody></table></div>
+  {editing&&<div className="card editor"><h2>{editing.id?"Edit":"Add"} {cfg.title.replace(/s$/,"")}</h2>
+    <form className="form" onSubmit={save} key={editing.id||"new"}>
+    {cfg.fields.map(f=><label key={f.name} className={f.type==="textarea"||f.type==="lines"?"full":""}>{f.label}
+      {f.type==="textarea"||f.type==="lines"
+        ?<textarea name={f.name} rows={f.name==="body"?10:4} required={f.required} defaultValue={Array.isArray(editing[f.name])?editing[f.name].join("\n"):(editing[f.name]||"")}/>
+        :f.type==="select"
+        ?<select name={f.name} defaultValue={editing[f.name]||f.options?.[0]}>{f.options?.map(o=><option key={o} value={o}>{o}</option>)}</select>
+        :<input name={f.name} type={f.type==="number"?"number":f.type==="url"?"url":"text"} required={f.required} defaultValue={editing[f.name]??""}/>}
+      {(f.name.includes("image")||f.name.includes("cover"))&&<span className="upload-row"><input type="file" accept="image/*" onChange={e=>{const file=e.target.files?.[0]; if(file) upload(file,f.name);}}/><small>Upload to Cloudinary or paste URL above</small></span>}
+    </label>)}
+    <div className="full actions"><button className="btn primary" disabled={busy}>{busy?"Saving…":"Save"}</button>
+    <button className="btn" type="button" onClick={()=>setEditing(null)}>Cancel</button></div>
+    </form></div>}
+  </>;
+}

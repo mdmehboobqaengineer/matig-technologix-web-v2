@@ -180,27 +180,143 @@ returns boolean language sql stable security definer set search_path = public as
 $$;
 
 -- Public read published content
+drop policy if exists "public read settings" on public.site_settings;
 create policy "public read settings" on public.site_settings for select using (true);
+drop policy if exists "public read published services" on public.services;
 create policy "public read published services" on public.services for select using (status = 'published');
+drop policy if exists "public read published packages" on public.packages;
 create policy "public read published packages" on public.packages for select using (status = 'published');
+drop policy if exists "public read published use cases" on public.use_cases;
 create policy "public read published use cases" on public.use_cases for select using (status = 'published');
+drop policy if exists "public read published testimonials" on public.testimonials;
 create policy "public read published testimonials" on public.testimonials for select using (status = 'published');
+drop policy if exists "public read published blogs" on public.blog_posts;
 create policy "public read published blogs" on public.blog_posts for select using (status = 'published');
+drop policy if exists "public read published team" on public.team_members;
 create policy "public read published team" on public.team_members for select using (status = 'published');
 
 -- Public insert forms only
+drop policy if exists "public insert contact" on public.contact_messages;
 create policy "public insert contact" on public.contact_messages for insert with check (true);
+drop policy if exists "public insert newsletter" on public.newsletter_subscribers;
 create policy "public insert newsletter" on public.newsletter_subscribers for insert with check (true);
 
 -- Admin full access
+drop policy if exists "admin all settings" on public.site_settings;
 create policy "admin all settings" on public.site_settings for all using (public.is_admin()) with check (public.is_admin());
+drop policy if exists "admin all media" on public.media_assets;
 create policy "admin all media" on public.media_assets for all using (public.is_admin()) with check (public.is_admin());
+drop policy if exists "admin all services" on public.services;
 create policy "admin all services" on public.services for all using (public.is_admin()) with check (public.is_admin());
+drop policy if exists "admin all packages" on public.packages;
 create policy "admin all packages" on public.packages for all using (public.is_admin()) with check (public.is_admin());
+drop policy if exists "admin all use cases" on public.use_cases;
 create policy "admin all use cases" on public.use_cases for all using (public.is_admin()) with check (public.is_admin());
+drop policy if exists "admin all testimonials" on public.testimonials;
 create policy "admin all testimonials" on public.testimonials for all using (public.is_admin()) with check (public.is_admin());
+drop policy if exists "admin all blogs" on public.blog_posts;
 create policy "admin all blogs" on public.blog_posts for all using (public.is_admin()) with check (public.is_admin());
+drop policy if exists "admin all team" on public.team_members;
 create policy "admin all team" on public.team_members for all using (public.is_admin()) with check (public.is_admin());
+drop policy if exists "admin all contact" on public.contact_messages;
 create policy "admin all contact" on public.contact_messages for all using (public.is_admin()) with check (public.is_admin());
+drop policy if exists "admin all newsletter" on public.newsletter_subscribers;
 create policy "admin all newsletter" on public.newsletter_subscribers for all using (public.is_admin()) with check (public.is_admin());
+drop policy if exists "admin read admin users" on public.admin_users;
 create policy "admin read admin users" on public.admin_users for select using (public.is_admin());
+
+-- ===== Web v2 admin CMS additions (additive; safe to re-run) =====
+alter table public.services add column if not exists bullets jsonb not null default '[]'::jsonb;
+alter table public.use_cases add column if not exists meta text;
+alter table public.use_cases add column if not exists result text;
+alter table public.use_cases add column if not exists summary text;
+alter table public.site_settings add column if not exists team_image_url text;
+alter table public.site_settings add column if not exists hero_eyebrow text;
+alter table public.site_settings add column if not exists hero_title text;
+alter table public.site_settings add column if not exists hero_text text;
+alter table public.site_settings add column if not exists proof jsonb not null default '[]'::jsonb;
+alter table public.site_settings add column if not exists seo_title text;
+alter table public.site_settings add column if not exists seo_description text;
+
+create table if not exists public.faqs (
+  id uuid primary key default gen_random_uuid(),
+  question text not null,
+  answer text not null,
+  status text not null default 'draft' check (status in ('draft','published')),
+  sort_order int not null default 0,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+alter table public.faqs enable row level security;
+drop policy if exists "public read published faqs" on public.faqs;
+create policy "public read published faqs" on public.faqs for select using (status = 'published');
+drop policy if exists "admin all faqs" on public.faqs;
+create policy "admin all faqs" on public.faqs for all using (public.is_admin()) with check (public.is_admin());
+-- An authenticated admin must be able to read their own admin_users row to verify access.
+drop policy if exists "self read admin user" on public.admin_users;
+create policy "self read admin user" on public.admin_users for select using (user_id = auth.uid());
+
+-- Seed: site settings
+insert into public.site_settings (id,site_name,tagline,logo_url,team_image_url,contact_email,booking_url,linkedin_url,upwork_url,facebook_url,hero_eyebrow,hero_title,hero_text,proof,seo_title,seo_description)
+values (1,'MATIG Technologix','eCommerce Customer Operations & Technology Team','/images/matig-logo.svg','/images/matig-team.svg','hello@matigtechnologix.online','/contact?type=book_call','https://www.linkedin.com/company/matigtechnologix','https://www.upwork.com/agencies/1326827692116914176/','https://www.facebook.com/matigtechnologix/','Support · Grow · Build','Your eCommerce customer operations & technology team.','We help international Shopify and DTC brands support customers on Zendesk, handle returns and refunds, reduce tracking tickets with 17TRACK, generate B2B leads, and automate operations with Node.js, Python and Google Apps Script.','[{"value":"202+","label":"Completed jobs"},{"value":"7,172","label":"Working hours"},{"value":"$60K+","label":"Earned on Upwork"},{"value":"100%","label":"Job Success"},{"value":"500+","label":"Support tickets in 3 months"}]'::jsonb,'MATIG Technologix | eCommerce Customer Operations & Technology Team','MATIG helps Shopify brands support customers, grow sales and automate operations. 202+ jobs, 100% Job Success.')
+on conflict (id) do nothing;
+
+-- Seed: services
+insert into public.services (slug,title,pillar,short_description,body,bullets,status,sort_order,seo_title,seo_description) values
+('zendesk-customer-support','Zendesk Customer Support','support','Dedicated Zendesk agents for Shopify and DTC brands.','We handle customer tickets with clear macros, SLAs, escalation rules and weekly reporting so your customers get fast, consistent answers.','["Tier 1 & Tier 2 ticket handling","Macros and help-center workflows","CSAT and first-response reporting"]'::jsonb,'published',1,'Zendesk Customer Support for Shopify Brands','Dedicated Zendesk customer support team for Shopify and DTC brands.'),
+('returns-refunds-management','Returns & Refunds Management','support','Returns helper, exchanges and refund processing support.','A simple returns process customers trust, with policy checks, carrier updates and refund status communication.','["Return eligibility checks","Exchange and refund updates","Chargeback-prevention communication"]'::jsonb,'published',2,'Returns & Refunds Management','Returns, exchanges and refund processing support for eCommerce brands.'),
+('order-tracking-17track','Order Tracking with 17TRACK','support','Reduce “Where is my order?” tickets proactively.','We monitor tracking, message customers before they ask, and resolve delayed, lost or exception shipments.','["17TRACK monitoring","Proactive delay messages","WISMO ticket reduction"]'::jsonb,'published',3,'Order Tracking with 17TRACK','Proactive 17TRACK order tracking that reduces WISMO support tickets.'),
+('shopify-support','Shopify Support','support','Store operations, product updates and customer journey fixes.','Shopify support connected to your customer service, so repeat ticket causes get fixed at the source.','["Product and order updates","Checkout and policy checks","App and workflow support"]'::jsonb,'published',4,'Shopify Support Services','Shopify store operations and customer journey support.'),
+('b2b-lead-generation','B2B Lead Generation','grow','Verified prospect lists and LinkedIn outreach.','Targeted B2B prospect research with verified emails, LinkedIn URLs, company details and outreach support.','["ICP prospect lists","Email verification","LinkedIn outreach support"]'::jsonb,'published',5,'B2B Lead Generation','Verified B2B prospect lists and LinkedIn outreach support.'),
+('development-automation','Development & Automation','build','Node.js, JavaScript, Python and Google Apps Script automation.','Websites, integrations, dashboards and automations that remove manual work from support and sales operations.','["Node.js / JavaScript / HTML / CSS","Python and databases","Google Apps Script workflows"]'::jsonb,'published',6,'Development & Automation','Node.js, Python and Google Apps Script development and automation.')
+on conflict (slug) do nothing;
+
+insert into public.packages (slug,title,price_label,description,features,status,sort_order) values
+('cx-starter','CX Starter','Monthly retainer','Customer operations essentials for growing Shopify brands.','["Zendesk tickets","Returns & refunds","17TRACK order tracking","Weekly report"]'::jsonb,'published',1),
+('support-growth','Support + Growth','Most popular','Customer support plus outbound growth.','["Everything in CX Starter","Lead generation","LinkedIn outreach","CRM enrichment"]'::jsonb,'published',2),
+('dedicated-team','Dedicated Team','Custom','A dedicated remote team across support, Shopify and automation.','["Support specialists","Shopify support","Development & automation","Priority coverage"]'::jsonb,'published',3)
+on conflict (slug) do nothing;
+
+insert into public.use_cases (slug,title,meta,result,summary,status,sort_order) values
+('shopify-zendesk-support','Shopify Zendesk Support','eCommerce · International','500+ tickets handled in 3 months','Returns, refunds and tracking handled with macros, SLAs and proactive updates.','published',1),
+('verified-prospect-lists','Verified B2B Prospect Lists','B2B SaaS · Lead generation','202+ jobs delivered','ICP research, verified contacts and outreach-ready lists for sales teams.','published',2),
+('automation-operations','Automation for Operations','Shopify · Google Apps Script','Manual hours reduced','Reporting and workflow automation connecting support, sales and store data.','published',3)
+on conflict (slug) do nothing;
+
+insert into public.testimonials (client_name,client_role,quote,status,sort_order)
+select v.client_name,v.client_role,v.quote,'published',v.sort_order from (values
+('Upwork Client','Lead Generation','Reliable communication, fast turnaround and work delivered exactly as briefed.',1),
+('eCommerce Client','Customer Support','A support partner that understands Shopify customers, returns and refunds.',2),
+('International Client','Ongoing Partnership','Professional team, clear reporting and consistent quality across projects.',3)
+) as v(client_name,client_role,quote,sort_order)
+where not exists (select 1 from public.testimonials t where t.quote=v.quote);
+
+insert into public.blog_posts (slug,title,category,excerpt,body,status,published_at,seo_title,seo_description) values
+('reduce-where-is-my-order-tickets','How Shopify Brands Reduce “Where Is My Order?” Tickets','Customer Support','Use 17TRACK proactively, set delivery expectations and message customers before they open a ticket.','Most WISMO tickets are preventable. Confirm dispatch clearly, share tracking early, monitor exceptions daily, and send a proactive delay message with a new delivery estimate. Connect tracking status to Zendesk macros so agents answer in one click.','published',now(),'How Shopify Brands Reduce WISMO Tickets','Use 17TRACK proactively to reduce Where Is My Order support tickets.'),
+('returns-process-customers-trust','A Simple Returns Process Customers Trust','Returns & Refunds','Clear policy, fast eligibility checks and refund status updates protect reviews and repeat sales.','Publish the return window, condition rules and refund timeline where customers can find them. Acknowledge every return request quickly, confirm receipt, and message the refund date. Small updates prevent chargebacks.','published',now(),'A Simple Returns Process Customers Trust','Build a returns and refunds process customers trust.'),
+('verified-b2b-prospect-list','How to Build a Verified B2B Prospect List','Lead Generation','Start with a tight ICP, verify every email and deliver outreach-ready data.','Define industry, company size, geography and decision-maker titles first. Verify emails, deduplicate against your CRM, and include LinkedIn URLs and company context so outreach can be personal.','published',now(),'How to Build a Verified B2B Prospect List','Build verified, outreach-ready B2B prospect lists.')
+on conflict (slug) do nothing;
+
+insert into public.team_members (name,role,image_url,status,sort_order)
+select v.name,v.role,v.image_url,'published',v.sort_order from (values
+('Komal Bilal','CEO & Founder','/images/komal-bilal.svg',1),
+('Hafiz Tajwer Kamran','Co-Founder','/images/hafiz-tajwer-kamran.svg',2),
+('Muhammad Saqib Sajjad','Managing Partner','/images/muhammad-saqib-sajjad.svg',3),
+('Rao Shahzaib','Assistant Manager','/images/rao-shahzaib.svg',4),
+('Muhammad Mehboob','Project Manager · Business Automation Expert','/images/muhammad-mehboob.svg',5)
+) as v(name,role,image_url,sort_order)
+where not exists (select 1 from public.team_members t where t.name=v.name);
+
+insert into public.faqs (question,answer,status,sort_order)
+select v.question,v.answer,'published',v.sort_order from (values
+('What is MATIG Technologix''s main service?','Customer service for Shopify and DTC brands via Zendesk, including returns, refunds and 17TRACK order tracking, plus lead generation and development/automation.',1),
+('Which countries do you support?','We work with international clients, especially in the USA, UK, Australia, Canada, Europe and UAE, with remote coverage aligned to client business hours.',2),
+('Can we start with a trial?','Yes. We recommend a small paid trial or pilot so you can see real work, response quality and reporting before a monthly retainer.',3),
+('How do contact messages get handled?','Website form messages are saved to Supabase and handled from the MATIG admin panel inbox with status, priority and assignment.',4)
+) as v(question,answer,sort_order)
+where not exists (select 1 from public.faqs f where f.question=v.question);
+
+-- Owner admin: run AFTER inviting/creating the Auth user (Supabase Dashboard > Authentication > Users > Invite).
+-- insert into public.admin_users (user_id,email,role)
+-- select id,email,'owner' from auth.users where email='muhammadmehboobceo@gmail.com'
+-- on conflict (user_id) do update set role='owner', email=excluded.email;

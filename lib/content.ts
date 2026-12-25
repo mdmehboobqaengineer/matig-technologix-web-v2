@@ -1,0 +1,56 @@
+import { supabaseSelect } from "@/lib/supabase";
+import { services as seedServices, packages as seedPackages, useCases as seedUseCases, testimonials as seedTestimonials, posts as seedPosts, team as seedTeam, faqs as seedFaqs, proof as seedProof, site as seedSite } from "@/lib/site";
+const cap=(s:string)=>s?s[0].toUpperCase()+s.slice(1):s;
+export async function getServices():Promise<any[]>{
+  const rows=await supabaseSelect<any>("services","select=*&status=eq.published&order=sort_order.asc");
+  if(!rows) return seedServices;
+  return rows.map(r=>({slug:r.slug,title:r.title,pillar:cap(r.pillar||"support"),short:r.short_description||"",body:r.body||r.short_description||"",bullets:Array.isArray(r.bullets)?r.bullets:[],image:r.image_url||"",seoTitle:r.seo_title||"",seoDescription:r.seo_description||""}));
+}
+export async function getPackages():Promise<{slug?:string;title:string;price:string;description?:string;features:string[]}[]>{
+  const rows=await supabaseSelect<any>("packages","select=*&status=eq.published&order=sort_order.asc");
+  if(!rows) return seedPackages;
+  return rows.map(r=>({slug:r.slug,title:r.title,price:r.price_label||"Monthly retainer",description:r.description||"",features:Array.isArray(r.features)?r.features:[]}));
+}
+export async function getUseCases():Promise<any[]>{
+  const rows=await supabaseSelect<any>("use_cases","select=*&status=eq.published&order=sort_order.asc");
+  if(!rows) return seedUseCases;
+  return rows.map(r=>({slug:r.slug,title:r.title,meta:r.meta||[r.client_type,r.country].filter(Boolean).join(" · "),result:r.result||(Array.isArray(r.results)?r.results[0]:"")||"",text:r.summary||r.solution||r.challenge||"",image:r.image_url||""}));
+}
+export async function getTestimonials():Promise<any[]>{
+  const rows=await supabaseSelect<any>("testimonials","select=*&status=eq.published&order=sort_order.asc");
+  if(!rows) return seedTestimonials;
+  return rows.map(r=>({quote:r.quote,name:r.client_name,role:r.client_role||r.service||"",company:r.company||"",country:r.country||"",image:r.image_url||""}));
+}
+export async function getPosts():Promise<any[]>{
+  const rows=await supabaseSelect<any>("blog_posts","select=*&status=eq.published&order=published_at.desc.nullslast,created_at.desc");
+  if(!rows) return seedPosts;
+  return rows.map(r=>({slug:r.slug,title:r.title,category:r.category||"Insights",excerpt:r.excerpt||"",body:r.body||"",image:r.cover_image_url||"",seoTitle:r.seo_title||"",seoDescription:r.seo_description||""}));
+}
+export async function getTeam():Promise<any[]>{
+  const rows=await supabaseSelect<any>("team_members","select=*&status=eq.published&order=sort_order.asc");
+  if(!rows) return seedTeam;
+  return rows.map(r=>({name:r.name,role:r.role||"",image:r.image_url||"",bio:r.bio||"",email:r.email||"",linkedin:r.linkedin_url||""}));
+}
+export async function getFaqs(){
+  const rows=await supabaseSelect<any>("faqs","select=*&status=eq.published&order=sort_order.asc");
+  if(!rows) return seedFaqs;
+  return rows.map(r=>({q:r.question,a:r.answer}));
+}
+export async function getSettings(){
+  const rows=await supabaseSelect<any>("site_settings","select=*&id=eq.1");
+  const r=rows?.[0];
+  if(!r) return {...seedSite,heroEyebrow:"Support · Grow · Build",heroTitle:"Your eCommerce customer operations & technology team.",heroText:"We help international Shopify and DTC brands support customers on Zendesk, handle returns and refunds, reduce tracking tickets with 17TRACK, generate B2B leads, and automate operations with Node.js, Python and Google Apps Script.",logo:"/images/matig-logo.svg",teamImage:"/images/matig-team.svg",proof:seedProof,seoTitle:"",seoDescription:""};
+  return {
+    ...seedSite,
+    name:r.site_name||seedSite.name, tagline:r.tagline||seedSite.tagline,
+    email:r.contact_email||seedSite.email, whatsapp:r.whatsapp_number||seedSite.whatsapp,
+    bookingUrl:r.booking_url||seedSite.bookingUrl, linkedin:r.linkedin_url||seedSite.linkedin,
+    upwork:r.upwork_url||seedSite.upwork, facebook:r.facebook_url||seedSite.facebook,
+    logo:r.logo_url||"/images/matig-logo.svg", teamImage:r.team_image_url||"/images/matig-team.svg",
+    heroEyebrow:r.hero_eyebrow||"Support · Grow · Build",
+    heroTitle:r.hero_title||"Your eCommerce customer operations & technology team.",
+    heroText:r.hero_text||seedSite.description,
+    proof:Array.isArray(r.proof)&&r.proof.length?r.proof:seedProof,
+    seoTitle:r.seo_title||"", seoDescription:r.seo_description||"",
+  };
+}
