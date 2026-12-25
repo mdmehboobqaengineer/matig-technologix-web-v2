@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import CustomDropdown from "@/components/custom-dropdown";
 import {
   budgetOptions,
   normalizeBudget,
@@ -7,6 +8,45 @@ import {
   packageLabel,
   packageOptions,
 } from "@/lib/contact-options";
+
+const serviceOptions = [
+  { value: "", label: "Select a service", description: "Choose the help you need most", icon: "◆" },
+  { value: "zendesk-customer-support", label: "Zendesk Customer Support", description: "Tickets, replies and customer care", icon: "🎧" },
+  { value: "returns-refunds-management", label: "Returns & Refunds Management", description: "Returns, exchanges and refund updates", icon: "↩" },
+  { value: "order-tracking-17track", label: "Order Tracking with 17TRACK", description: "Proactive tracking and WISMO support", icon: "◎" },
+  { value: "shopify-support", label: "Shopify Support", description: "Store, orders and customer operations", icon: "▦" },
+  { value: "b2b-lead-generation", label: "B2B Lead Generation", description: "Verified prospects and LinkedIn outreach", icon: "⌖" },
+  { value: "development-automation", label: "Development & Automation", description: "Node.js, Python, Apps Script and integrations", icon: "</>" },
+];
+
+const packageDropdownOptions = [
+  { value: "", label: "Not sure / help me choose", description: "We will recommend the right starting scope", icon: "?" },
+  ...packageOptions.map((option) => ({
+    value: option.value,
+    label: option.label,
+    description: option.summary,
+    icon: option.value === "cx-starter" ? "🎧" : option.value === "support-growth" ? "↗" : "♟",
+  })),
+];
+
+const budgetDescriptions: Record<string, string> = {
+  "Under $500/mo": "Small pilot or focused support",
+  "$500-$1,000/mo": "Starter monthly team scope",
+  "$1,000-$2,500/mo": "Ongoing support and growth capacity",
+  "$2,500-$5,000/mo": "Dedicated specialists and priority coverage",
+  "$5,000+/mo": "Larger team across support, growth and build",
+  "Not sure yet": "Recommend a scope after the audit",
+};
+
+const budgetDropdownOptions = [
+  { value: "", label: "Select a budget range", description: "Monthly budget helps us scope the team", icon: "$" },
+  ...budgetOptions.map((option) => ({
+    value: option,
+    label: option,
+    description: budgetDescriptions[option],
+    icon: "$",
+  })),
+];
 
 export default function ContactForm({
   service,
@@ -68,59 +108,46 @@ export default function ContactForm({
       <label>Work email<input name="email" type="email" required autoComplete="email" placeholder="jane@yourstore.com" /></label>
       <label>Company<input name="company" autoComplete="organization" placeholder="Your brand or company" /></label>
       <label>Website<input name="website" type="url" placeholder="https://yourstore.com" /></label>
-      <label><span className="field-label"><span className="field-icon" aria-hidden="true">◆</span>Service you need</span>
-        <span className={`select-wrap${serviceValue ? " is-selected" : ""}`}>
-          <span className="select-icon" aria-hidden="true">◆</span>
-          <select name="service" value={serviceValue} onChange={(event) => setServiceValue(event.target.value)}>
-            <option value="">Select a service</option>
-            <option value="zendesk-customer-support">Zendesk Customer Support</option>
-            <option value="returns-refunds-management">Returns &amp; Refunds Management</option>
-            <option value="order-tracking-17track">Order Tracking with 17TRACK</option>
-            <option value="shopify-support">Shopify Support</option>
-            <option value="b2b-lead-generation">B2B Lead Generation</option>
-            <option value="development-automation">Development &amp; Automation</option>
-          </select>
-        </span>
-      </label>
+      <CustomDropdown
+        name="service"
+        label="Service you need"
+        icon="◆"
+        value={serviceValue}
+        placeholder="Select a service"
+        options={serviceOptions}
+        onChange={setServiceValue}
+      />
       <label>Country<input name="country" autoComplete="country-name" placeholder="United States" /></label>
 
       <fieldset className="full package-budget">
         <legend>Package &amp; budget</legend>
         <p>Pick a package and monthly budget — we’ll recommend the right scope.</p>
         <div className="package-budget-grid">
-          <label><span className="field-label"><span className="field-icon" aria-hidden="true">▣</span>Selected package</span>
-            <span className={`select-wrap${packageValue ? " is-selected" : ""}`}>
-              <span className="select-icon" aria-hidden="true">▣</span>
-              <select
-                name="package"
-                value={packageValue}
-                onChange={(event) => setPackageValue(normalizePackage(event.target.value))}
-                aria-describedby="package-help"
-              >
-                <option value="">Not sure / help me choose</option>
-                {packageOptions.map((option) => (
-                  <option key={option.value} value={option.value}>{option.label}</option>
-                ))}
-              </select>
-            </span>
+          <div>
+            <CustomDropdown
+              name="package"
+              label="Selected package"
+              icon="▣"
+              value={packageValue}
+              placeholder="Not sure / help me choose"
+              options={packageDropdownOptions}
+              onChange={(value) => setPackageValue(normalizePackage(value))}
+              describedBy="package-help"
+            />
             <small id="package-help">Auto-selected · change anytime.</small>
-          </label>
-          <label><span className="field-label"><span className="field-icon" aria-hidden="true">$</span>Monthly budget</span>
-            <span className={`select-wrap${budgetValue ? " is-selected" : ""}`}>
-              <span className="select-icon" aria-hidden="true">$</span>
-              <select
-                name="budget"
-                value={budgetValue}
-                onChange={(event) => setBudgetValue(normalizeBudget(event.target.value))}
-              >
-                <option value="">Select a budget range</option>
-                {budgetOptions.map((option) => (
-                  <option key={option} value={option}>{option}</option>
-                ))}
-              </select>
-            </span>
+          </div>
+          <div>
+            <CustomDropdown
+              name="budget"
+              label="Monthly budget"
+              icon="$"
+              value={budgetValue}
+              placeholder="Select a budget range"
+              options={budgetDropdownOptions}
+              onChange={(value) => setBudgetValue(normalizeBudget(value))}
+            />
             <small>Optional · “Not sure yet” is fine.</small>
-          </label>
+          </div>
           <label className="full">Custom budget note <span className="optional-label">(optional)</span>
             <input
               name="budget_note"
