@@ -17,7 +17,7 @@ export async function getUseCases():Promise<any[]>{
   if(!rows) return seedUseCases.map(u=>({...u,image:u.image||useCaseGraphicFor(u.category,u.service,u.slug)}));
   return rows.map(r=>{const category=(r.category||"").toLowerCase()||(/lead|grow|prospect/i.test(`${r.service||""} ${r.meta||""} ${r.slug||""} ${r.title||""}`)?"grow":/automation|development|build|apps script/i.test(`${r.service||""} ${r.meta||""} ${r.slug||""} ${r.title||""}`)?"build":"support");const results=Array.isArray(r.results)?r.results.filter(Boolean):[];return {slug:r.slug,title:r.title,category,meta:r.meta||[r.client_type,r.country].filter(Boolean).join(" · "),clientType:r.client_type||"",country:r.country||"",service:r.service||"",result:r.result||results[0]||"",text:r.summary||r.solution||r.challenge||"",challenge:r.challenge||"",solution:r.solution||"",results,image:resolveAssetUrl(r.image_url,useCaseGraphicFor(category,r.service,r.slug)),seoTitle:r.seo_title||"",seoDescription:r.seo_description||""};});
 }
-const placeholderTestimonialNames=new Set(["upwork client","ecommerce client","international client","sarah mitchell"]);
+const placeholderTestimonialNames=new Set(["upwork client","ecommerce client","international client","sarah mitchell","james carter","emily chen"]);
 const placeholderTestimonialQuotes=new Set([
   "reliable communication, fast turnaround and work delivered exactly as briefed.",
   "a support partner that understands shopify customers, returns and refunds.",
