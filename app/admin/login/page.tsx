@@ -1,1 +1,4 @@
-export default function Page(){return <><h1>Admin Login</h1><p>Supabase Auth login will be enabled when Supabase env variables are added in Vercel and the admin user is created.</p><div className="card" style={{maxWidth:480}}><form className="form"><label className="full">Email<input type="email" required/></label><label className="full">Password<input type="password" required/></label><div className="full"><button className="btn primary" type="button">Sign in with Supabase</button></div></form></div></>}
+import {redirect} from "next/navigation";import {getAdmin} from "@/lib/admin-auth";
+import LoginForm from "@/components/admin/login-form";
+export const dynamic="force-dynamic";
+export default async function Page(){ if(await getAdmin()) redirect("/admin"); return <><h1>Admin Login</h1><p>Sign in with your Supabase admin account, or email yourself a magic link.</p><LoginForm/></>; }

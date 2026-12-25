@@ -1,1 +1,4 @@
-export default function Page(){const rows=[["Shopify Store Owner · UK","Customer Support","new","high"],["SaaS Founder · USA","Free Sample","new","medium"],["eCommerce Manager · AU","Order Tracking","in_progress","high"]];return <><h1>Messages / Leads</h1><p>Contact form messages from Supabase <code>contact_messages</code> appear here after env + admin auth are connected.</p><table className="table"><thead><tr><th>Lead</th><th>Service</th><th>Status</th><th>Priority</th></tr></thead><tbody>{rows.map(r=><tr key={r[0]}>{r.map((c,i)=><td key={i}>{i===2?<span className="pill">{c}</span>:c}</td>)}</tr>)}</tbody></table></>}
+import {redirect} from "next/navigation";import {getAdmin} from "@/lib/admin-auth";
+import Messages from "@/components/admin/messages";
+export const dynamic="force-dynamic";
+export default async function Page(){ if(!(await getAdmin())) redirect("/admin/login"); return <Messages/>; }

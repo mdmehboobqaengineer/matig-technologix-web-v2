@@ -5,7 +5,8 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { services } from "@/lib/site";
 
-export function ServicesDropdown() {
+export function ServicesDropdown({items}:{items?:{slug:string;title:string;pillar:string}[]}) {
+  const servicesList = items && items.length ? items : services;
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -98,7 +99,7 @@ export function ServicesDropdown() {
           <strong>All Services</strong>
           <small>Support · Grow · Build</small>
         </Link>
-        {services.map((s) => (
+        {servicesList.map((s) => (
           <Link
             key={s.slug}
             href={`/services/${s.slug}`}

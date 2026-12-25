@@ -1,1 +1,4 @@
-export default function Page(){return <><h1>Dashboard</h1><p>Manage website content, contact messages, use cases, blogs and testimonials. Connect Supabase Auth + RLS before production admin use.</p><div className="stats">{[["3","New messages"],["6","Services"],["3","Use cases"],["3","Blog posts"]].map(([v,l])=><div className="card" key={l}><strong style={{fontSize:30}}>{v}</strong><p>{l}</p></div>)}</div></>}
+import {redirect} from "next/navigation";import {getAdmin} from "@/lib/admin-auth";
+import Dashboard from "@/components/admin/dashboard";
+export const dynamic="force-dynamic";
+export default async function Page(){ if(!(await getAdmin())) redirect("/admin/login"); return <Dashboard/>; }
