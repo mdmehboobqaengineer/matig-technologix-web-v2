@@ -1,3 +1,4 @@
+
 import Link from "next/link";
 import Image from "next/image";
 import { proof } from "@/lib/site";
@@ -5,30 +6,43 @@ import { getServices, getSettings } from "@/lib/content";
 import { ServicesDropdown } from "@/components/services-dropdown";
 export async function Header() {
   const [settings, services] = await Promise.all([getSettings(), getServices()]);
-  return <header className="header"><div className="wrap nav">
+  return <header className="header">
+    <div className="topbar"><div className="wrap topbar-row"><span>202+ jobs · 100% Job Success on Upwork</span><Link href="/contact?type=cx_audit">Get a free CX audit →</Link></div></div>
+    <div className="wrap nav">
     <Link href="/" className="logo" aria-label="MATIG Technologix home"><Image src={settings.logo} alt="MATIG Technologix logo" width={86} height={61} priority className="logo-img" /><span className="logo-text">MATIG <span>Technologix</span></span></Link>
     <nav aria-label="Primary">
       <ServicesDropdown items={services} /><Link href="/packages">Packages</Link><Link href="/use-cases">Use Cases</Link>
       <Link href="/testimonials">Testimonials</Link><Link href="/blog">Blog</Link><Link href="/team">Team</Link>
     </nav>
-    <Link className="btn primary" href="/contact">Book a Call</Link>
+    <Link className="btn primary header-cta" href={settings.bookingUrl || "/contact?type=book_call"}>Book a Call</Link>
   </div></header>;
 }
 export async function Footer() {
-  const settings = await getSettings();
-  return <footer className="footer"><div className="wrap footgrid">
-    <div><Image src={settings.logo} alt="MATIG Technologix company logo" width={120} height={85} className="footer-logo" /><strong>{settings.name}</strong><p>{settings.tagline}. Support. Grow. Build.</p><p>Project Manager: Muhammad Mehboob</p><p><a href={`mailto:${settings.email}`}>{settings.email}</a></p></div>
-    <div><strong>Services</strong><Link href="/services/zendesk-customer-support">Zendesk Support</Link><Link href="/services/returns-refunds-management">Returns & Refunds</Link><Link href="/services/b2b-lead-generation">Lead Generation</Link></div>
-    <div><strong>Company</strong><Link href="/use-cases">Use Cases</Link><Link href="/blog">Blog</Link><Link href="/contact">Contact</Link><Link href="/admin">Admin</Link></div>
-    <div><strong>Profiles</strong><a href={settings.linkedin}>LinkedIn</a><a href={settings.upwork}>Upwork</a><a href={settings.facebook}>Facebook</a></div>
+  const [settings, services] = await Promise.all([getSettings(), getServices()]);
+  const wa = String(settings.whatsapp||"").replace(/[^0-9]/g,"");
+  return <footer className="footer">
+    <div className="wrap footer-cta"><div><p className="eyebrow">Support · Grow · Build</p><h2>Ready to stop drowning in tickets?</h2><p>Start with a free CX audit or a small paid pilot — see real work before any monthly commitment.</p></div><div className="actions"><Link className="btn primary btn-lg" href="/contact?type=cx_audit">Get a Free CX Audit</Link><Link className="btn ghost btn-lg" href={settings.bookingUrl || "/contact?type=book_call"}>Book a Call</Link></div></div>
+    <div className="wrap footgrid">
+    <div><Image src={settings.logo} alt="MATIG Technologix company logo" width={120} height={85} className="footer-logo" /><strong>{settings.name}</strong><p>{settings.tagline}. Support. Grow. Build.</p><p>Project Manager: Muhammad Mehboob</p><p><a href={`mailto:${settings.email}`}>{settings.email}</a></p>{wa&&<p><a href={`https://wa.me/${wa}`}>Chat on WhatsApp</a></p>}</div>
+    <div><strong>Services</strong>{services.map(s=><Link key={s.slug} href={`/services/${s.slug}`}>{s.title}</Link>)}</div>
+    <div><strong>Company</strong><Link href="/packages">Packages</Link><Link href="/use-cases">Use Cases</Link><Link href="/testimonials">Testimonials</Link><Link href="/team">Team</Link><Link href="/blog">Blog</Link><Link href="/contact">Contact</Link><Link href="/admin">Admin</Link></div>
+    <div><strong>Profiles</strong><a href={settings.linkedin}>LinkedIn</a><a href={settings.upwork}>Upwork — 100% Job Success</a><a href={settings.facebook}>Facebook</a></div>
   </div><div className="wrap small">© {new Date().getFullYear()} MATIG Technologix. All rights reserved.</div></footer>;
+}
+export async function StickyCTA() {
+  const settings = await getSettings();
+  const wa = String(settings.whatsapp||"").replace(/[^0-9]/g,"");
+  return <div className="sticky-cta" aria-label="Quick contact">
+    <Link className="btn primary" href="/contact?type=cx_audit">Free CX Audit</Link>
+    {wa ? <a className="btn" href={`https://wa.me/${wa}`}>WhatsApp</a> : <Link className="btn" href={settings.bookingUrl || "/contact?type=book_call"}>Book a Call</Link>}
+  </div>;
 }
 export function Proof({items}:{items?:{value:string;label:string}[]}) {
   const list = items && items.length ? items : proof;
   return <section className="wrap proof" aria-label="MATIG proof points">{list.map(p => <div key={p.label}><strong>{p.value}</strong><span>{p.label}</span></div>)}</section>;
 }
 export function CTA() {
-  return <section className="wrap"><div className="cta"><h2>Start with a small paid trial.</h2><p>See real support, lead generation or automation work before any long-term commitment.</p><div className="actions"><Link className="btn primary" href="/contact?type=cx_audit">Get a Free CX Audit</Link><Link className="btn ghost" href="/packages">View Packages</Link></div></div></section>;
+  return <section className="wrap"><div className="cta"><div className="cta-logo"><Image src="/images/matig-logo.svg" alt="MATIG Technologix logo" width={160} height={114} loading="lazy" /></div><p className="eyebrow cta-eyebrow">Small pilot · Clear reporting · Monthly team</p><h2>Start with a small paid trial.</h2><p>See real support, lead generation or automation work before any long-term commitment. We reply within one business day.</p><div className="actions"><Link className="btn primary btn-lg" href="/contact?type=cx_audit">Get a Free CX Audit</Link><Link className="btn ghost btn-lg" href="/packages">View Packages</Link></div></div></section>;
 }
 export function JsonLd({ data }: { data: object }) {
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />;
