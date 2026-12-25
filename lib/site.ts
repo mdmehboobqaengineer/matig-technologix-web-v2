@@ -64,9 +64,9 @@ export const faqs = [
 ];
 
 export const businessEmails = [
-  { label: "General inquiries", name: "MATIG Technologix", role: "Support · Grow · Build", email: "hello@matigtechnologix.online", subject: "New inquiry for MATIG Technologix", note: "Best for new projects, audits and partnerships." },
-  { label: "Project Manager", name: "Muhammad Mehboob", role: "Project Manager", email: "mehboob@matigtechnologix.online", subject: "Project inquiry — Muhammad Mehboob, MATIG Technologix", note: "Project delivery, pilots and ongoing team setup." },
-  { label: "CEO & Founder", name: "Komal Bilal", role: "CEO & Founder", email: "komal@matigtechnologix.online", subject: "Business inquiry — Komal Bilal, MATIG Technologix", note: "Company, partnership and leadership inquiries." },
-  { label: "Managing Partner", name: "Muhammad Saqib Sajjad", role: "Managing Partner", email: "saqib@matigtechnologix.online", subject: "Business inquiry — Muhammad Saqib Sajjad, MATIG Technologix", note: "Business development and client partnerships." },
+  { label: "General inquiries", name: "MATIG Technologix", role: "Support · Grow · Build", email: "hello@matigtechnologix.online", image: cloudinaryAssets.logo, imageAlt: "MATIG Technologix logo", imageKind: "logo", subject: "New inquiry for MATIG Technologix", note: "Best for new projects, audits and partnerships." },
+  { label: "Project Manager", name: "Muhammad Mehboob", role: "Project Manager", email: "mehboob@matigtechnologix.online", image: cloudinaryAssets.muhammadMehboob, imageAlt: "Muhammad Mehboob, Project Manager at MATIG Technologix", imageKind: "photo", subject: "Project inquiry — Muhammad Mehboob, MATIG Technologix", note: "Project delivery, pilots and ongoing team setup." },
+  { label: "CEO & Founder", name: "Komal Bilal", role: "CEO & Founder", email: "komal@matigtechnologix.online", image: cloudinaryAssets.komalBilal, imageAlt: "Komal Bilal, CEO and Founder of MATIG Technologix", imageKind: "photo", subject: "Business inquiry — Komal Bilal, MATIG Technologix", note: "Company, partnership and leadership inquiries." },
+  { label: "Managing Partner", name: "Muhammad Saqib Sajjad", role: "Managing Partner", email: "saqib@matigtechnologix.online", image: cloudinaryAssets.muhammadSaqibSajjad, imageAlt: "Muhammad Saqib Sajjad, Managing Partner at MATIG Technologix", imageKind: "photo", subject: "Business inquiry — Muhammad Saqib Sajjad, MATIG Technologix", note: "Business development and client partnerships." },
 ];
 export const mailto = (email: string, subject = "New inquiry for MATIG Technologix") => `mailto:${email}?subject=${encodeURIComponent(subject)}`;
