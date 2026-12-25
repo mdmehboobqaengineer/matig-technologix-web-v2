@@ -1,18 +1,39 @@
-import Link from "next/link";import Image from "next/image";import type {Metadata} from "next";
+import Link from "next/link";
+import Image from "next/image";
+import type { Metadata } from "next";
 import Logout from "@/components/admin/logout";
-export const metadata:Metadata={title:"Admin",robots:{index:false,follow:false}};
-const links:[string,string][]=[["/admin","Dashboard"],["/admin/messages","Messages / Leads"],
- ["/admin/content/services","Services"],["/admin/content/packages","Packages"],["/admin/content/use_cases","Use Cases"],
- ["/admin/content/testimonials","Testimonials"],["/admin/content/blog_posts","Blog Posts"],["/admin/content/team_members","Team Members"],
- ["/admin/content/faqs","FAQs"],["/admin/media","Media / Cloudinary"],["/admin/settings","Site Settings / SEO"]];
-export default function AdminLayout({children}:{children:React.ReactNode}){
- return <div className="admin admin-shell"><aside className="side">
-  <div className="admin-logo"><Image src="/images/matig-logo.svg" alt="MATIG Technologix logo" width={110} height={78} /></div>
-  <strong>MATIG Technologix Admin</strong>
-  <p style={{color:"#b9c6da"}}>Muhammad Mehboob — Project Manager</p>
-  <p style={{color:"#b9c6da"}}>Supabase CMS · Cloudinary media</p>
-  {links.map(([h,l])=><Link key={h} href={h}>{l}</Link>)}
-  <a href="/" style={{background:"#12A83B",color:"#052117",fontWeight:900,marginTop:16}}>Visit Site ↗</a>
-  <Logout/>
- </aside><div className="main">{children}</div></div>;
+import AdminNav from "@/components/admin/admin-nav";
+
+export const metadata: Metadata = { title: "Admin", robots: { index: false, follow: false } };
+
+export default function AdminLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="admin admin-shell">
+      <aside className="side">
+        <Link href="/admin" className="admin-brand" aria-label="MATIG Technologix admin home">
+          <span className="admin-logo">
+            <Image src="/images/matig-logo.svg" alt="MATIG Technologix logo" width={168} height={119} priority />
+          </span>
+          <span className="admin-brand-text">
+            <strong>MATIG Technologix</strong>
+            <small>Admin Panel</small>
+          </span>
+        </Link>
+        <div className="admin-user">
+          <span className="admin-avatar" aria-hidden="true">MM</span>
+          <span>
+            <strong>Muhammad Mehboob</strong>
+            <small>Project Manager</small>
+          </span>
+        </div>
+        <AdminNav />
+        <div className="side-foot">
+          <p className="side-stack">Supabase CMS · Cloudinary media</p>
+          <a href="/" className="visit-site">Visit Site <span aria-hidden="true">↗</span></a>
+          <Logout />
+        </div>
+      </aside>
+      <div className="main">{children}</div>
+    </div>
+  );
 }
