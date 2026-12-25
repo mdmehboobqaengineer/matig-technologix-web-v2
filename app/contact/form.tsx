@@ -23,6 +23,7 @@ export default function ContactForm({
   const [state, setState] = useState<"idle" | "sending" | "success" | "error">("idle");
   const [packageValue, setPackageValue] = useState(() => normalizePackage(selectedPackage));
   const [budgetValue, setBudgetValue] = useState(() => normalizeBudget(selectedBudget));
+  const [serviceValue, setServiceValue] = useState(service);
   const selected = packageOptions.find((option) => option.value === packageValue);
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
@@ -67,9 +68,10 @@ export default function ContactForm({
       <label>Work email<input name="email" type="email" required autoComplete="email" placeholder="jane@yourstore.com" /></label>
       <label>Company<input name="company" autoComplete="organization" placeholder="Your brand or company" /></label>
       <label>Website<input name="website" type="url" placeholder="https://yourstore.com" /></label>
-      <label>Service you need
-        <span className="select-wrap">
-          <select name="service" defaultValue={service}>
+      <label><span className="field-label"><span className="field-icon" aria-hidden="true">◆</span>Service you need</span>
+        <span className={`select-wrap${serviceValue ? " is-selected" : ""}`}>
+          <span className="select-icon" aria-hidden="true">◆</span>
+          <select name="service" value={serviceValue} onChange={(event) => setServiceValue(event.target.value)}>
             <option value="">Select a service</option>
             <option value="zendesk-customer-support">Zendesk Customer Support</option>
             <option value="returns-refunds-management">Returns &amp; Refunds Management</option>
@@ -84,10 +86,11 @@ export default function ContactForm({
 
       <fieldset className="full package-budget">
         <legend>Package &amp; budget</legend>
-        <p>Choose the package you need and a monthly budget range. This helps us recommend the right team size and scope.</p>
+        <p>Pick a package and monthly budget — we’ll recommend the right scope.</p>
         <div className="package-budget-grid">
-          <label>Selected package
-            <span className="select-wrap">
+          <label><span className="field-label"><span className="field-icon" aria-hidden="true">▣</span>Selected package</span>
+            <span className={`select-wrap${packageValue ? " is-selected" : ""}`}>
+              <span className="select-icon" aria-hidden="true">▣</span>
               <select
                 name="package"
                 value={packageValue}
@@ -100,10 +103,11 @@ export default function ContactForm({
                 ))}
               </select>
             </span>
-            <small id="package-help">Auto-selected when you click a package. You can change it anytime.</small>
+            <small id="package-help">Auto-selected · change anytime.</small>
           </label>
-          <label>Monthly budget
-            <span className="select-wrap">
+          <label><span className="field-label"><span className="field-icon" aria-hidden="true">$</span>Monthly budget</span>
+            <span className={`select-wrap${budgetValue ? " is-selected" : ""}`}>
+              <span className="select-icon" aria-hidden="true">$</span>
               <select
                 name="budget"
                 value={budgetValue}
@@ -115,7 +119,7 @@ export default function ContactForm({
                 ))}
               </select>
             </span>
-            <small>Optional — choose “Not sure yet” if you want our recommendation.</small>
+            <small>Optional · “Not sure yet” is fine.</small>
           </label>
           <label className="full">Custom budget note <span className="optional-label">(optional)</span>
             <input
@@ -128,12 +132,12 @@ export default function ContactForm({
       </fieldset>
 
       <label className="full">How can we help?
-        <textarea name="message" required rows={5} placeholder="Tell us your ticket volume, tools (Zendesk, Shopify…), and what success looks like." />
+        <textarea name="message" required rows={4} placeholder="Tell us your ticket volume, tools (Zendesk, Shopify…), and what success looks like." />
       </label>
       <input name="honeypot" tabIndex={-1} autoComplete="off" style={{ display: "none" }} aria-hidden="true" />
       <div className="full contact-submit-row">
         <button className="btn primary contact-submit" type="submit" disabled={state === "sending"}>
-          {state === "sending" ? "Sending…" : packageValue ? `Request ${packageLabel(packageValue)} pricing →` : "Send message →"}
+          {state === "sending" ? "Sending…" : packageValue ? `Request ${packageLabel(packageValue)} pricing` : "Send message"}<span className="contact-submit-arrow" aria-hidden="true">→</span>
         </button>
         <p className="contact-privacy">No spam, ever. Your details are only used to reply to this inquiry.</p>
         {msg && <p className={`contact-status is-${state}`} role="status" aria-live="polite">{msg}</p>}
