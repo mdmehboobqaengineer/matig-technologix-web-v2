@@ -47,7 +47,7 @@ export async function getPackages():Promise<any[]>{
       title:r.title||seed.title,
       // Never invent prices: only show an admin price label that is not a
       // legacy badge such as "Most popular"; otherwise custom retainer.
-      price:r.price_label&&!/most popular/i.test(r.price_label)?r.price_label:seed.price,
+      price:r.price_label&&!/most popular|^(monthly retainer|custom)$/i.test(r.price_label.trim())?r.price_label:seed.price,
       description:r.description||seed.description,
       bestFor:r.best_for||seed.bestFor,
       outcome:r.outcome||seed.outcome,
