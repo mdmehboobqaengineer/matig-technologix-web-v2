@@ -12,23 +12,28 @@ async function refresh(refreshToken:string){
   const r=await fetch(`${supabaseUrl}/auth/v1/token?grant_type=refresh_token`,{method:"POST",headers:{apikey:supabaseAnon,"Content-Type":"application/json"},body:JSON.stringify({refresh_token:refreshToken}),cache:"no-store"});
   if(!r.ok) return null; return r.json();
 }
-export async function getAdmin():Promise<{user:AdminUser;accessToken:string}|null>{
-  const jar=await cookies();
-  let access=jar.get(ACCESS_COOKIE)?.value||"";
-  const refreshToken=jar.get(REFRESH_COOKIE)?.value||"";
-  let user:any=access?await fetchUser(access):null;
-  if(!user && refreshToken){
-    const s=await refresh(refreshToken);
-    if(s?.access_token){ access=s.access_token; user=await fetchUser(access); }
-  }
+// Verify an access token belongs to a user listed in admin_users.
+export async function verifyAdminToken(access:string):Promise<{user:AdminUser;accessToken:string}|null>{
+  const user:any=access?await fetchUser(access):null;
   if(!user?.id) return null;
-  // Verify admin_users membership. Service key if available, else user's own token (RLS: admin can read admin_users; also allow self-read policy in schema).
+  // Service key if available, else user's own token (RLS: admin can read admin_users; also allow self-read policy in schema).
   const key=serviceKey()||access;
   const r=await fetch(`${supabaseUrl}/rest/v1/admin_users?select=user_id,email,role&user_id=eq.${user.id}`,{headers:{apikey:serviceKey()?key:supabaseAnon,Authorization:`Bearer ${key}`},cache:"no-store"});
   if(!r.ok) return null;
   const rows=await r.json().catch(()=>[]);
   if(!Array.isArray(rows)||!rows[0]) return null;
   return { user:{id:user.id,email:rows[0].email||user.email,role:rows[0].role||"admin"}, accessToken:access };
+}
+export async function getAdmin():Promise<{user:AdminUser;accessToken:string}|null>{
+  const jar=await cookies();
+  let access=jar.get(ACCESS_COOKIE)?.value||"";
+  const refreshToken=jar.get(REFRESH_COOKIE)?.value||"";
+  let admin=access?await verifyAdminToken(access):null;
+  if(!admin && refreshToken){
+    const s=await refresh(refreshToken);
+    if(s?.access_token) admin=await verifyAdminToken(s.access_token);
+  }
+  return admin;
 }
 export function sessionCookies(session:any){
   const secure=process.env.NODE_ENV==="production";
