@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import Image from "next/image";
 import { getAdmin } from "@/lib/admin-auth";
 import LoginForm from "@/components/admin/login-form";
+import { cloudinaryAssets } from "@/lib/assets";
 
 export const dynamic = "force-dynamic";
 
@@ -17,7 +18,7 @@ export default async function Page() {
     <div className="login-wrap">
       <section className="login-brand" aria-label="About this admin panel">
         <div className="login-logo">
-          <Image src="/images/matig-logo.svg" alt="MATIG Technologix logo" width={220} height={156} priority />
+          <Image src={cloudinaryAssets.logo} alt="MATIG Technologix logo" width={220} height={156} priority />
         </div>
         <p className="login-eyebrow">Support · Grow · Build</p>
         <h1>MATIG Technologix Admin</h1>

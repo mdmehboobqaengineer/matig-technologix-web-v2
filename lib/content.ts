@@ -1,4 +1,5 @@
 import { supabaseSelect } from "@/lib/supabase";
+import { cloudinaryAssets, resolveAssetUrl } from "@/lib/assets";
 import { services as seedServices, packages as seedPackages, useCases as seedUseCases, testimonials as seedTestimonials, posts as seedPosts, team as seedTeam, faqs as seedFaqs, proof as seedProof, site as seedSite } from "@/lib/site";
 const cap=(s:string)=>s?s[0].toUpperCase()+s.slice(1):s;
 export async function getServices():Promise<any[]>{
@@ -29,7 +30,7 @@ export async function getPosts():Promise<any[]>{
 export async function getTeam():Promise<any[]>{
   const rows=await supabaseSelect<any>("team_members","select=*&status=eq.published&order=sort_order.asc");
   if(!rows) return seedTeam;
-  return rows.map(r=>({name:r.name,role:r.role||"",image:r.image_url||"",bio:r.bio||"",email:r.email||"",linkedin:r.linkedin_url||seedTeam.find(m=>m.name===r.name)?.linkedin||""}));
+  return rows.map(r=>({name:r.name,role:r.role||"",image:resolveAssetUrl(r.image_url, seedTeam.find(m=>m.name===r.name)?.image||""),bio:r.bio||"",email:r.email||"",linkedin:r.linkedin_url||seedTeam.find(m=>m.name===r.name)?.linkedin||""}));
 }
 export async function getFaqs(){
   const rows=await supabaseSelect<any>("faqs","select=*&status=eq.published&order=sort_order.asc");
@@ -39,14 +40,14 @@ export async function getFaqs(){
 export async function getSettings(){
   const rows=await supabaseSelect<any>("site_settings","select=*&id=eq.1");
   const r=rows?.[0];
-  if(!r) return {...seedSite,heroEyebrow:"Support · Grow · Build",heroTitle:"Your eCommerce customer operations & technology team.",heroText:"We help international Shopify and DTC brands support customers on Zendesk, handle returns and refunds, reduce tracking tickets with 17TRACK, generate B2B leads, and automate operations with Node.js, Python and Google Apps Script.",logo:"/images/matig-logo.svg",teamImage:"/images/matig-team.svg",proof:seedProof,seoTitle:"",seoDescription:""};
+  if(!r) return {...seedSite,heroEyebrow:"Support · Grow · Build",heroTitle:"Your eCommerce customer operations & technology team.",heroText:"We help international Shopify and DTC brands support customers on Zendesk, handle returns and refunds, reduce tracking tickets with 17TRACK, generate B2B leads, and automate operations with Node.js, Python and Google Apps Script.",logo:cloudinaryAssets.logo,teamImage:cloudinaryAssets.team,proof:seedProof,seoTitle:"",seoDescription:""};
   return {
     ...seedSite,
     name:r.site_name||seedSite.name, tagline:r.tagline||seedSite.tagline,
     email:r.contact_email||seedSite.email, whatsapp:r.whatsapp_number||seedSite.whatsapp,
     bookingUrl:r.booking_url||seedSite.bookingUrl, linkedin:r.linkedin_url||seedSite.linkedin,
     upwork:r.upwork_url||seedSite.upwork, facebook:r.facebook_url||seedSite.facebook,
-    logo:r.logo_url||"/images/matig-logo.svg", teamImage:r.team_image_url||"/images/matig-team.svg",
+    logo:resolveAssetUrl(r.logo_url, cloudinaryAssets.logo), teamImage:resolveAssetUrl(r.team_image_url, cloudinaryAssets.team),
     heroEyebrow:r.hero_eyebrow||"Support · Grow · Build",
     heroTitle:r.hero_title||"Your eCommerce customer operations & technology team.",
     heroText:r.hero_text||seedSite.description,

@@ -1,25 +1,30 @@
-# MATIG designed pics — Cloudinary upload manifest
+# MATIG designed pics — Cloudinary assets
 
-Cloudinary cloud: `llal1jyw` (confirm in dashboard before upload). Keep current local `/images/...` URLs live until uploads are verified and public IDs/secure URLs are confirmed; then update Supabase `site_settings`, `team_members.image_url`, `cloudinary_public_id`, and `media_assets`.
+Cloudinary cloud: `llal1jyw`. All designed/edited MATIG pics below are uploaded
+and verified, and the site now serves them from Cloudinary (seed/fallback URLs in
+`lib/assets.ts`, Supabase seed + backfill in `supabase/schema.sql`).
 
-## Upload these designed/edited assets
+Cloudinary dynamic folders: `Matig/logo` and `Matig/team`. Public IDs are bare —
+the folder is not part of the delivery public ID.
 
-| Local file | Cloudinary folder | Suggested public ID | Used for |
-|---|---|---|---|
-| `public/images/matig-logo.png` | `matig/logo` | `matig/logo/matig-logo` | Header, footer, admin, audit/CTA logo |
-| `public/images/matig-mark.png` | `matig/logo` | `matig/logo/matig-mark` | Favicon/app mark/social avatar |
-| `public/images/matig-team.webp` | `matig/team` | `matig/team/matig-team` | Homepage hero + team group photo |
-| `public/images/matig-team.jpg` | `matig/team` | `matig/team/matig-team-jpg` | JPG fallback/source |
-| `public/images/komal-bilal.webp` | `matig/team` | `matig/team/komal-bilal` | Komal Bilal profile |
-| `public/images/hafiz-tajwer-kamran.webp` | `matig/team` | `matig/team/hafiz-tajwer-kamran` | Hafiz Tajwer Kamran profile |
-| `public/images/muhammad-saqib-sajjad.webp` | `matig/team` | `matig/team/muhammad-saqib-sajjad` | Muhammad Saqib Sajjad profile |
-| `public/images/rao-shahzaib.webp` | `matig/team` | `matig/team/rao-shahzaib` | Rao Shahzaib profile |
-| `public/images/muhammad-mehboob.webp` | `matig/team` | `matig/team/muhammad-mehboob` | Muhammad Mehboob profile |
-| `public/images/matig-og.jpg` | `matig/og` | `matig/og/matig-og` | OpenGraph/Twitter preview |
+| Asset | Folder | Public ID | Delivery URL | Used for |
+|---|---|---|---|---|
+| Logo | `Matig/logo` | `matig-logo` | https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_400/v1798199450/matig-logo.png | Header, footer, admin, audit/CTA logo, Organization JSON-LD |
+| Mark | `Matig/logo` | `matig-mark` | https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_200/v1798199467/matig-mark.png | Social avatar / app mark (local favicon kept) |
+| Social preview | `Matig/logo` | `matig-og` | https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_1200/v1798199477/matig-og.jpg | OpenGraph/Twitter preview |
+| Team group | `Matig/team` | `matig-team` | https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_1400/v1798199495/matig-team.webp | Homepage hero + team group photo |
+| Komal Bilal | `Matig/team` | `komal-bilal` | https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_800/v1798199495/komal-bilal.webp | Komal Bilal profile |
+| Hafiz Tajwer Kamran | `Matig/team` | `hafiz-tajwer-kamran` | https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_800/v1798199496/hafiz-tajwer-kamran.webp | Hafiz Tajwer Kamran profile |
+| Muhammad Saqib Sajjad | `Matig/team` | `muhammad-saqib-sajjad` | https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_800/v1798199496/muhammad-saqib-sajjad.webp | Muhammad Saqib Sajjad profile |
+| Rao Shahzaib | `Matig/team` | `rao-shahzaib` | https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_800/v1798199497/rao-shahzaib.webp | Rao Shahzaib profile |
+| Muhammad Mehboob | `Matig/team` | `muhammad-mehboob` | https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_800/v1798199498/muhammad-mehboob.webp | Muhammad Mehboob profile |
 
-## After upload
+## Notes
 
-1. Record each `public_id`, `secure_url`, width, height and alt text in Supabase `media_assets`.
-2. Update `site_settings.logo_url`, `site_settings.logo_cloudinary_public_id`, and `site_settings.team_image_url`.
-3. Update each `team_members.image_url` and `team_members.cloudinary_public_id`.
-4. Prefer delivery transforms: `f_auto,q_auto` and responsive widths; keep local files as fallback until production images verify HTTP 200.
+- Delivery transforms: `f_auto,q_auto` with responsive widths (`w_200`–`w_1400`).
+- `next.config.ts` allows `res.cloudinary.com` in `images.remotePatterns`.
+- Legacy local `/images/...` values still stored in older Supabase rows are mapped
+  to these Cloudinary URLs at read time (`resolveAssetUrl` in `lib/assets.ts`);
+  re-running `supabase/schema.sql` backfills `site_settings`, `team_members`
+  (`image_url` + `cloudinary_public_id`) and upserts `media_assets` rows.
+- Local files in `public/images/` and the local favicon are kept as source/fallback.

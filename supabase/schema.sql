@@ -257,8 +257,8 @@ drop policy if exists "self read admin user" on public.admin_users;
 create policy "self read admin user" on public.admin_users for select using (user_id = auth.uid());
 
 -- Seed: site settings
-insert into public.site_settings (id,site_name,tagline,logo_url,team_image_url,contact_email,booking_url,linkedin_url,upwork_url,facebook_url,hero_eyebrow,hero_title,hero_text,proof,seo_title,seo_description)
-values (1,'MATIG Technologix','eCommerce Customer Operations & Technology Team','/images/matig-logo.svg','/images/matig-team.svg','hello@matigtechnologix.online','/contact?type=book_call','https://www.linkedin.com/company/matigtechnologix','https://www.upwork.com/agencies/1326827692116914176/','https://www.facebook.com/matigtechnologix/','Support · Grow · Build','Your eCommerce customer operations & technology team.','We help international Shopify and DTC brands support customers on Zendesk, handle returns and refunds, reduce tracking tickets with 17TRACK, generate B2B leads, and automate operations with Node.js, Python and Google Apps Script.','[{"value":"202+","label":"Completed jobs"},{"value":"7,172","label":"Working hours"},{"value":"$60K+","label":"Earned on Upwork"},{"value":"100%","label":"Job Success"},{"value":"500+","label":"Support tickets in 3 months"}]'::jsonb,'MATIG Technologix | eCommerce Customer Operations & Technology Team','MATIG helps Shopify brands support customers, grow sales and automate operations. 202+ jobs, 100% Job Success.')
+insert into public.site_settings (id,site_name,tagline,logo_url,logo_cloudinary_public_id,team_image_url,contact_email,booking_url,linkedin_url,upwork_url,facebook_url,hero_eyebrow,hero_title,hero_text,proof,seo_title,seo_description)
+values (1,'MATIG Technologix','eCommerce Customer Operations & Technology Team','https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_400/v1798199450/matig-logo.png','matig-logo','https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_1400/v1798199495/matig-team.webp','hello@matigtechnologix.online','/contact?type=book_call','https://www.linkedin.com/company/matigtechnologix','https://www.upwork.com/agencies/1326827692116914176/','https://www.facebook.com/matigtechnologix/','Support · Grow · Build','Your eCommerce customer operations & technology team.','We help international Shopify and DTC brands support customers on Zendesk, handle returns and refunds, reduce tracking tickets with 17TRACK, generate B2B leads, and automate operations with Node.js, Python and Google Apps Script.','[{"value":"202+","label":"Completed jobs"},{"value":"7,172","label":"Working hours"},{"value":"$60K+","label":"Earned on Upwork"},{"value":"100%","label":"Job Success"},{"value":"500+","label":"Support tickets in 3 months"}]'::jsonb,'MATIG Technologix | eCommerce Customer Operations & Technology Team','MATIG helps Shopify brands support customers, grow sales and automate operations. 202+ jobs, 100% Job Success.')
 on conflict (id) do nothing;
 
 -- Seed: services
@@ -297,14 +297,14 @@ insert into public.blog_posts (slug,title,category,excerpt,body,status,published
 ('verified-b2b-prospect-list','How to Build a Verified B2B Prospect List','Lead Generation','Start with a tight ICP, verify every email and deliver outreach-ready data.','Define industry, company size, geography and decision-maker titles first. Verify emails, deduplicate against your CRM, and include LinkedIn URLs and company context so outreach can be personal.','published',now(),'How to Build a Verified B2B Prospect List','Build verified, outreach-ready B2B prospect lists.')
 on conflict (slug) do nothing;
 
-insert into public.team_members (name,role,image_url,linkedin_url,status,sort_order)
-select v.name,v.role,v.image_url,v.linkedin_url,'published',v.sort_order from (values
-('Komal Bilal','CEO & Founder','/images/komal-bilal.svg','https://www.linkedin.com/in/komal-bilal-2368211bb/',1),
-('Hafiz Tajwer Kamran','Co-Founder','/images/hafiz-tajwer-kamran.svg','https://www.linkedin.com/in/hafiz-tajwer-kamran-3ba1a1411/',2),
-('Muhammad Saqib Sajjad','Managing Partner','/images/muhammad-saqib-sajjad.svg','https://www.linkedin.com/in/chmsaqibsajjad/',3),
-('Rao Shahzaib','Assistant Manager','/images/rao-shahzaib.svg',null,4),
-('Muhammad Mehboob','Project Manager · Business Automation Expert','/images/muhammad-mehboob.svg','https://www.linkedin.com/in/muhammadmehboob-matig-technologix-projectmanager/',5)
-) as v(name,role,image_url,linkedin_url,sort_order)
+insert into public.team_members (name,role,image_url,cloudinary_public_id,linkedin_url,status,sort_order)
+select v.name,v.role,v.image_url,v.cloudinary_public_id,v.linkedin_url,'published',v.sort_order from (values
+('Komal Bilal','CEO & Founder','https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_800/v1798199495/komal-bilal.webp','komal-bilal','https://www.linkedin.com/in/komal-bilal-2368211bb/',1),
+('Hafiz Tajwer Kamran','Co-Founder','https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_800/v1798199496/hafiz-tajwer-kamran.webp','hafiz-tajwer-kamran','https://www.linkedin.com/in/hafiz-tajwer-kamran-3ba1a1411/',2),
+('Muhammad Saqib Sajjad','Managing Partner','https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_800/v1798199496/muhammad-saqib-sajjad.webp','muhammad-saqib-sajjad','https://www.linkedin.com/in/chmsaqibsajjad/',3),
+('Rao Shahzaib','Assistant Manager','https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_800/v1798199497/rao-shahzaib.webp','rao-shahzaib',null,4),
+('Muhammad Mehboob','Project Manager · Business Automation Expert','https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_800/v1798199498/muhammad-mehboob.webp','muhammad-mehboob','https://www.linkedin.com/in/muhammadmehboob-matig-technologix-projectmanager/',5)
+) as v(name,role,image_url,cloudinary_public_id,linkedin_url,sort_order)
 where not exists (select 1 from public.team_members t where t.name=v.name);
 
 -- Backfill verified LinkedIn profiles on existing rows (Rao Shahzaib intentionally left null: unavailable on old site).
@@ -321,6 +321,33 @@ select v.question,v.answer,'published',v.sort_order from (values
 ('How do contact messages get handled?','Website form messages are saved to Supabase and handled from the MATIG admin panel inbox with status, priority and assignment.',4)
 ) as v(question,answer,sort_order)
 where not exists (select 1 from public.faqs f where f.question=v.question);
+
+
+-- Backfill designed pics to Cloudinary (cloud llal1jyw; dynamic folders Matig/logo + Matig/team, bare public IDs).
+-- Only replaces legacy local /images/... paths or empty values, so admin-chosen custom images are preserved.
+update public.site_settings
+set logo_url='https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_400/v1798199450/matig-logo.png', logo_cloudinary_public_id='matig-logo'
+where id=1 and (coalesce(logo_url,'')='' or logo_url like '/images/%');
+update public.site_settings
+set team_image_url='https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_1400/v1798199495/matig-team.webp'
+where id=1 and (coalesce(team_image_url,'')='' or team_image_url like '/images/%');
+update public.team_members set image_url='https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_800/v1798199495/komal-bilal.webp', cloudinary_public_id='komal-bilal' where name='Komal Bilal' and (coalesce(image_url,'')='' or image_url like '/images/%');
+update public.team_members set image_url='https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_800/v1798199496/hafiz-tajwer-kamran.webp', cloudinary_public_id='hafiz-tajwer-kamran' where name='Hafiz Tajwer Kamran' and (coalesce(image_url,'')='' or image_url like '/images/%');
+update public.team_members set image_url='https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_800/v1798199496/muhammad-saqib-sajjad.webp', cloudinary_public_id='muhammad-saqib-sajjad' where name='Muhammad Saqib Sajjad' and (coalesce(image_url,'')='' or image_url like '/images/%');
+update public.team_members set image_url='https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_800/v1798199497/rao-shahzaib.webp', cloudinary_public_id='rao-shahzaib' where name='Rao Shahzaib' and (coalesce(image_url,'')='' or image_url like '/images/%');
+update public.team_members set image_url='https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_800/v1798199498/muhammad-mehboob.webp', cloudinary_public_id='muhammad-mehboob' where name='Muhammad Mehboob' and (coalesce(image_url,'')='' or image_url like '/images/%');
+
+insert into public.media_assets (cloudinary_public_id,secure_url,alt_text,folder) values
+('matig-logo','https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_400/v1798199450/matig-logo.png','MATIG Technologix logo','Matig/logo'),
+('matig-mark','https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_200/v1798199467/matig-mark.png','MATIG Technologix mark','Matig/logo'),
+('matig-og','https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_1200/v1798199477/matig-og.jpg','MATIG Technologix social preview','Matig/logo'),
+('matig-team','https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_1400/v1798199495/matig-team.webp','MATIG Technologix team group photo','Matig/team'),
+('komal-bilal','https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_800/v1798199495/komal-bilal.webp','Komal Bilal at MATIG Technologix','Matig/team'),
+('hafiz-tajwer-kamran','https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_800/v1798199496/hafiz-tajwer-kamran.webp','Hafiz Tajwer Kamran at MATIG Technologix','Matig/team'),
+('muhammad-saqib-sajjad','https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_800/v1798199496/muhammad-saqib-sajjad.webp','Muhammad Saqib Sajjad at MATIG Technologix','Matig/team'),
+('rao-shahzaib','https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_800/v1798199497/rao-shahzaib.webp','Rao Shahzaib at MATIG Technologix','Matig/team'),
+('muhammad-mehboob','https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_800/v1798199498/muhammad-mehboob.webp','Muhammad Mehboob at MATIG Technologix','Matig/team')
+on conflict (cloudinary_public_id) do update set secure_url=excluded.secure_url, alt_text=excluded.alt_text, folder=excluded.folder;
 
 -- Owner admin: run AFTER inviting/creating the Auth user (Supabase Dashboard > Authentication > Users > Invite).
 -- insert into public.admin_users (user_id,email,role)

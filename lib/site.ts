@@ -1,3 +1,5 @@
+import { cloudinaryAssets } from "./assets";
+
 export const site = {
   name: "MATIG Technologix",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://matigtechnologix.online",
@@ -47,11 +49,11 @@ export const posts = [
   { slug: "verified-b2b-prospect-list", title: "How to Build a Verified B2B Prospect List", category: "Lead Generation", excerpt: "Start with a tight ICP, verify every email and deliver outreach-ready data.", body: "Define industry, company size, geography and decision-maker titles first. Verify emails, deduplicate against your CRM, and include LinkedIn URLs and company context so outreach can be personal." },
 ];
 export const team = [
-  { name: "Komal Bilal", role: "CEO & Founder", image: "/images/komal-bilal.svg", linkedin: "https://www.linkedin.com/in/komal-bilal-2368211bb/" },
-  { name: "Hafiz Tajwer Kamran", role: "Co-Founder", image: "/images/hafiz-tajwer-kamran.svg", linkedin: "https://www.linkedin.com/in/hafiz-tajwer-kamran-3ba1a1411/" },
-  { name: "Muhammad Saqib Sajjad", role: "Managing Partner", image: "/images/muhammad-saqib-sajjad.svg", linkedin: "https://www.linkedin.com/in/chmsaqibsajjad/" },
-  { name: "Rao Shahzaib", role: "Assistant Manager", image: "/images/rao-shahzaib.svg", linkedin: "" },
-  { name: "Muhammad Mehboob", role: "Project Manager · Business Automation Expert", image: "/images/muhammad-mehboob.svg", linkedin: "https://www.linkedin.com/in/muhammadmehboob-matig-technologix-projectmanager/" },
+  { name: "Komal Bilal", role: "CEO & Founder", image: cloudinaryAssets.komalBilal, linkedin: "https://www.linkedin.com/in/komal-bilal-2368211bb/" },
+  { name: "Hafiz Tajwer Kamran", role: "Co-Founder", image: cloudinaryAssets.hafizTajwerKamran, linkedin: "https://www.linkedin.com/in/hafiz-tajwer-kamran-3ba1a1411/" },
+  { name: "Muhammad Saqib Sajjad", role: "Managing Partner", image: cloudinaryAssets.muhammadSaqibSajjad, linkedin: "https://www.linkedin.com/in/chmsaqibsajjad/" },
+  { name: "Rao Shahzaib", role: "Assistant Manager", image: cloudinaryAssets.raoShahzaib, linkedin: "" },
+  { name: "Muhammad Mehboob", role: "Project Manager · Business Automation Expert", image: cloudinaryAssets.muhammadMehboob, linkedin: "https://www.linkedin.com/in/muhammadmehboob-matig-technologix-projectmanager/" },
 ];
 export const faqs = [
   { q: "What is MATIG Technologix's main service?", a: "Customer service for Shopify and DTC brands via Zendesk, including returns, refunds and 17TRACK order tracking, plus lead generation and development/automation." },
