@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import { site } from "./site";
 import { cloudinaryAssets } from "./assets";
-export function pageMeta(title: string, description: string, path = "/"): Metadata {
+export function pageMeta(title: string, description: string, path = "/", image?: string): Metadata {
   const url = `${site.url}${path}`;
   return {
     title, description,
     alternates: { canonical: url },
-    openGraph: { title, description, url, siteName: site.name, type: "website", locale: "en_US", images: [{ url: cloudinaryAssets.og, width: 1200, height: 630, alt: "MATIG Technologix logo" }] },
-    twitter: { card: "summary_large_image", title, description, images: [cloudinaryAssets.og] },
+    openGraph: { title, description, url, siteName: site.name, type: "website", locale: "en_US", images: [{ url: image || cloudinaryAssets.og, width: 1200, height: 630, alt: `${title} — MATIG Technologix` }] },
+    twitter: { card: "summary_large_image", title, description, images: [image || cloudinaryAssets.og] },
     robots: { index: true, follow: true },
   };
 }

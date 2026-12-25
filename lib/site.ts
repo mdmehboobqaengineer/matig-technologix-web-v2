@@ -169,10 +169,183 @@ export const testimonials = [
   { quote: "I hired Komal for many Lead Generation jobs. I'm working with already for a long time. She is punctual, accurate and honest (always warned when a delay could happen). I totally recommend her, a true expert on Lead Generation.", name: "Marcin U.", role: "Sales Development Team Lead", service: "Lead Generation", date: "Feb 2021", verified: true, rating: 5, image: "" },
   { quote: "I really appreciated working with Komal. I was not the easiest person to work with this time around because I came to the table a little disorganized but Komal's professionalism and patience were stellar and led to a resolution that I was very pleased with. I would be delighted to work with Komal and her team again on future projects related to lead generation via Facebook ads.", name: "Steve R.", role: "Owner", service: "Facebook Ads Lead Generation", date: "May 2021", verified: true, rating: 5, image: "" },
 ];
-export const posts = [
-  { slug: "reduce-where-is-my-order-tickets", title: "How Shopify Brands Reduce “Where Is My Order?” Tickets", category: "Customer Support", excerpt: "Use 17TRACK proactively, set delivery expectations and message customers before they open a ticket.", body: "Most WISMO tickets are preventable. Confirm dispatch clearly, share tracking early, monitor exceptions daily, and send a proactive delay message with a new delivery estimate. Connect tracking status to Zendesk macros so agents answer in one click." },
-  { slug: "returns-process-customers-trust", title: "A Simple Returns Process Customers Trust", category: "Returns & Refunds", excerpt: "Clear policy, fast eligibility checks and refund status updates protect reviews and repeat sales.", body: "Publish the return window, condition rules and refund timeline where customers can find them. Acknowledge every return request quickly, confirm receipt, and message the refund date. Small updates prevent chargebacks." },
-  { slug: "verified-b2b-prospect-list", title: "How to Build a Verified B2B Prospect List", category: "Lead Generation", excerpt: "Start with a tight ICP, verify every email and deliver outreach-ready data.", body: "Define industry, company size, geography and decision-maker titles first. Verify emails, deduplicate against your CRM, and include LinkedIn URLs and company context so outreach can be personal." },
+export type BlogPost = {
+  slug: string; title: string; category: string; pillar: "support" | "grow" | "build";
+  excerpt: string; body: string; image: string; author: string; authorRole: string;
+  date: string; readTime: string; tags: string[]; seoTitle?: string; seoDescription?: string;
+  faqs?: { q: string; a: string }[];
+};
+// Quality SEO articles only. New article every 15 days (or sooner on request):
+// add in Admin → Blog Posts with pillar category, author, read time, cover
+// graphic (Cloudinary Matig/blog), SEO fields and substantive body copy.
+export const posts: BlogPost[] = [
+  {
+    slug: "reduce-where-is-my-order-tickets",
+    title: "How Shopify Brands Reduce “Where Is My Order?” Tickets",
+    category: "Customer Support", pillar: "support",
+    excerpt: "Use 17TRACK proactively, set delivery expectations early and message customers before they open a Zendesk ticket.",
+    image: "/images/blog-wismo-tracking.svg",
+    author: "Muhammad Mehboob", authorRole: "Project Manager · Business Automation Expert",
+    date: "2026-12-25", readTime: "6 min read",
+    tags: ["Shopify support", "17TRACK", "Zendesk", "WISMO"],
+    seoTitle: "How Shopify Brands Reduce WISMO Tickets with 17TRACK",
+    seoDescription: "Reduce Where Is My Order tickets with proactive 17TRACK monitoring, clear delivery expectations and Zendesk macros for Shopify brands.",
+    faqs: [
+      { q: "What causes most Where Is My Order tickets?", a: "Unclear delivery expectations, tracking that has not moved, and silence after a delay. Customers usually ask because they feel uninformed, not because the parcel is truly lost." },
+      { q: "How does 17TRACK help reduce support tickets?", a: "17TRACK brings carrier events into one view so your team can spot delays and exceptions early and message customers proactively with a new estimate." },
+      { q: "Can MATIG handle WISMO tickets in Zendesk?", a: "Yes. MATIG monitors tracking, sends proactive updates and answers tracking tickets in Zendesk with agreed macros and escalation rules." },
+    ],
+    body: `Most “Where is my order?” tickets are not really about a lost parcel. They are about uncertainty. A customer paid, received a tracking number, watched it sit still for two days, and heard nothing. Opening a ticket is the only way to get a human answer. Fix the uncertainty and a large share of these tickets never get created.
+
+This guide shows the workflow MATIG uses for [order tracking with 17TRACK](/services/order-tracking-17track) alongside [Zendesk customer support](/services/zendesk-customer-support) for Shopify and DTC brands.
+
+## Set the delivery expectation before checkout ends
+
+The cheapest WISMO ticket is the one prevented on the product page. Show a realistic delivery window, name the carrier or shipping method where you can, and repeat the estimate in the order confirmation email. If international orders take longer, say so plainly by region instead of hiding behind one optimistic range.
+
+- Put the delivery estimate on the product page, cart and checkout.
+- Send an order confirmation that restates the estimate and what happens next.
+- Send a separate dispatch email the moment the parcel actually moves, with the tracking link.
+
+Customers forgive a slow parcel far more easily than a silent one. A clear promise, kept or updated early, is the foundation of calm support.
+
+## Monitor exceptions daily with 17TRACK
+
+Tracking pages only help customers who go looking. Your team should look first. With [17TRACK](https://www.17track.net/en) connected to your order flow, check exceptions every day: parcels with no movement, customs holds, failed delivery attempts, returned-to-sender shipments and delivered-but-not-received cases.
+
+Agree simple thresholds with your support team. For example, no scan movement beyond your normal carrier window triggers a proactive message, and a returned-to-sender event triggers a reship-or-refund conversation the same day. The exact thresholds depend on your carriers and regions, so write them down instead of leaving them to whoever is on shift.
+
+## Message the customer before they ask
+
+A proactive delay message needs four things: acknowledgement, reason in plain language, a new estimate, and a clear next step. Keep it short and human. “Your parcel is delayed at the regional hub. We now expect delivery by Thursday. If it has not arrived by then, reply to this email and we will reship or refund.” That single message prevents the ticket, the follow-up ticket and the angry review.
+
+Connect these updates to Zendesk macros so agents send consistent answers in one click, personalised with the order number, carrier status and new date. Macros should cover dispatch confirmation, delay, customs hold, failed delivery, delivered-not-received and lost-parcel resolution.
+
+## Connect tracking to returns and refunds
+
+Tracking problems often become [returns and refunds](/services/returns-refunds-management) problems. A parcel returned to sender, refused at the door or lost in transit needs a fast, clear choice: reship, exchange or refund, with the timeline stated up front. Silence at this stage is what turns a delivery issue into a chargeback.
+
+Your weekly support report should separate WISMO volume by cause: no movement, customs, wrong address, carrier delay, delivered-not-received. That breakdown tells you whether the fix is a carrier change, clearer checkout copy, better address validation or simply earlier customer messages.
+
+## A simple weekly WISMO checklist
+
+- Review 17TRACK exceptions and message affected customers proactively.
+- Check Zendesk macros still match current carriers, regions and policies.
+- Count WISMO tickets by cause and compare with last week.
+- Fix one root cause: a policy page, an email template, a carrier setting.
+- Report ticket drivers and actions taken, not just tickets closed.
+
+## Start small, then scale the team
+
+You do not need a large support department to run this workflow. Start with a [free CX audit](/contact?type=cx_audit) of your ticket types and tracking messages, then a small paid pilot on live tickets. MATIG handles Zendesk queues, returns, refunds and 17TRACK monitoring as one accountable team — see our [packages](/packages) and [use cases](/use-cases) for how the model works.`,
+  },
+  {
+    slug: "returns-process-customers-trust",
+    title: "A Simple Returns Process Customers Trust",
+    category: "Returns & Refunds", pillar: "support",
+    excerpt: "Clear policy, fast eligibility checks and refund status updates protect reviews, repeat sales and your chargeback rate.",
+    image: "/images/blog-returns-trust.svg",
+    author: "Muhammad Mehboob", authorRole: "Project Manager · Business Automation Expert",
+    date: "2026-12-25", readTime: "6 min read",
+    tags: ["Returns", "Refunds", "Shopify", "Zendesk"],
+    seoTitle: "A Simple Returns and Refunds Process Customers Trust",
+    seoDescription: "Build a Shopify returns and refunds process customers trust: clear policy, fast eligibility checks, status updates and chargeback prevention.",
+    faqs: [
+      { q: "What should a returns policy page include?", a: "The return window, condition rules, who pays return shipping, how exchanges work, and exactly when and how refunds are paid." },
+      { q: "How fast should return requests be answered?", a: "Acknowledge every request quickly, ideally the same business day, with eligibility, next steps and the refund timeline stated clearly." },
+      { q: "Can MATIG manage returns and refunds for our store?", a: "Yes. MATIG supports eligibility checks, exchange and refund updates, carrier follow-up and customer communication in Zendesk and Shopify." },
+    ],
+    body: `Returns are where trust is won or lost. A customer who had a smooth return will buy again and tell friends. A customer who waited a week for a reply, then chased a refund with no date attached, leaves a review and possibly a chargeback. The process does not need to be complicated — it needs to be clear, fast and communicated at every step.
+
+This is the approach behind MATIG [returns and refunds management](/services/returns-refunds-management) for Shopify and DTC brands.
+
+## Publish a policy customers can actually find
+
+Put the return window, condition rules, return shipping responsibility, exchange options and refund timeline on one plain-language page, linked from the footer, product pages and order emails. If final-sale items, hygiene products or international orders have different rules, state them before purchase, not after a dispute starts.
+
+Vague policies create tickets. Every unanswered question on the policy page becomes a Zendesk conversation, so treat the page as part of your support team.
+
+## Acknowledge fast, decide eligibility faster
+
+Every return request deserves a quick acknowledgement with three facts: whether the item is eligible, exactly how to send it back, and what happens after it arrives. Eligibility checks should follow written rules — order date, condition, category — so customers get consistent answers whoever replies.
+
+Use [Zendesk macros](/services/zendesk-customer-support) for the common paths: eligible return, exchange, damaged item, wrong item, outside window, and refund already processed. Macros keep tone consistent while agents personalise the order details.
+
+## Communicate at every status change
+
+Customers chase refunds when they cannot see progress. Send a short update at each step:
+
+- Return approved, with label or drop-off instructions.
+- Parcel received and checked.
+- Refund approved, with amount and payment method.
+- Refund sent, with the bank timeline you honestly expect.
+
+That last point matters. “Refund processed” without a date invites a follow-up ticket two days later. “Refund sent today; your bank may take several business days to show it” closes the loop.
+
+## Prevent chargebacks with speed and clarity
+
+Chargebacks usually follow silence, not refusal. A customer who cannot get an answer asks their bank instead. Fast acknowledgement, a visible timeline and proactive delay messages remove the reason to dispute. When a refund genuinely cannot be issued, explain why, cite the policy the customer saw, and offer the best available alternative such as exchange or store credit where appropriate.
+
+Track return reasons weekly. A spike in “wrong size” or “damaged” is product and packaging feedback, not just support volume. Share it with whoever owns the store so the cause gets fixed — our [Shopify support](/services/shopify-support) work connects ticket drivers to store fixes.
+
+## Measure the process, not just the queue
+
+Report returns requested, approved, received and refunded, plus average time from request to refund and the top return reasons. Those numbers show whether the process is healthy and where customers wait longest. Review them beside ticket volume in your weekly support report.
+
+## Start with an audit of your current flow
+
+If returns create reviews, disputes or repeat tickets, start with a [free CX audit](/contact?type=cx_audit). MATIG reviews your policy page, macros and refund timeline, then runs a small paid pilot on live requests before any monthly commitment. See [packages](/packages) and [client proof](/testimonials) for how engagements start.`,
+  },
+  {
+    slug: "verified-b2b-prospect-list",
+    title: "How to Build a Verified B2B Prospect List",
+    category: "Lead Generation", pillar: "grow",
+    excerpt: "Start with a tight ICP, verify every email and deliver outreach-ready data your sales team can trust.",
+    image: "/images/blog-verified-prospect-list.svg",
+    author: "Muhammad Mehboob", authorRole: "Project Manager · Business Automation Expert",
+    date: "2026-12-25", readTime: "6 min read",
+    tags: ["Lead generation", "B2B", "LinkedIn outreach", "CRM"],
+    seoTitle: "How to Build a Verified B2B Prospect List That Converts",
+    seoDescription: "Build a verified B2B prospect list: define your ICP, research decision-makers, verify emails, deduplicate against your CRM and deliver outreach-ready data.",
+    faqs: [
+      { q: "What fields should a B2B prospect list include?", a: "Name, job title, company, website, LinkedIn URL, verified business email, location and relevant company context for personalised outreach." },
+      { q: "Why does email verification matter?", a: "Unverified emails bounce, damage sender reputation and waste outreach. Verification keeps campaigns deliverable and data trustworthy." },
+      { q: "Can we start with a sample list?", a: "Yes. MATIG recommends a small sample or paid pilot so you can check ICP fit, fields and verification quality before a larger list." },
+    ],
+    body: `A prospect list is only as good as its worst data. Bounced emails damage sender reputation, wrong titles waste outreach, and duplicates make your CRM look careless. A verified list costs a little more effort up front and saves weeks of cleanup later. Here is the process MATIG uses for [B2B lead generation](/services/b2b-lead-generation).
+
+## Start with a tight ICP, not a big number
+
+Define industry, company size, geography, technology or business model, and the exact decision-maker titles you sell to. “Marketing managers in SaaS” is a starting point; “Heads of Growth at B2B SaaS companies with 20–200 staff in the UK and USA” is a list you can actually build and judge.
+
+Write down exclusions too: competitors, existing customers, companies too small to buy, regions you cannot serve. Exclusions protect outreach quality as much as inclusions do.
+
+## Research decision-makers, then enrich
+
+Find the people who own the problem you solve, not just anyone with a senior title. For each prospect capture name, title, company, website, LinkedIn URL, location and one line of company context — a recent hire, a product launch, a market they serve. That context is what makes first outreach feel researched instead of sprayed.
+
+LinkedIn is the natural source for role and company verification, and a [LinkedIn outreach](/services/b2b-lead-generation) motion works best when the list and the message are built together.
+
+## Verify every email before delivery
+
+Run every address through verification and remove hard bounces, role accounts you do not want, and catch-all addresses your sending setup cannot handle safely. A smaller list that delivers beats a larger list that burns your domain. Keep verification status in the file so your team can see exactly what was checked.
+
+## Deduplicate against your CRM
+
+Check the list against existing customers, open opportunities, unsubscribes and previous campaigns before delivery. Duplicates are not a small annoyance — emailing a current customer a cold pitch damages the relationship. Deliver the file CRM-ready: consistent columns, clean company names, no merged cells, one prospect per row.
+
+## Judge quality with a sample first
+
+Before ordering a large list, approve a small sample. Check ICP fit, title accuracy, field completeness and verification results. If the sample is right, scale with confidence; if it is off, fix the brief while it is still cheap. MATIG starts most engagements this way, alongside a small paid pilot — see [packages](/packages) and [use cases](/use-cases).
+
+## Keep the list alive
+
+Prospect data decays as people change jobs. Refresh priority accounts regularly, remove bounces after every campaign, and feed replies and meetings back into your ICP definition. Over time the list becomes a pipeline asset instead of a one-off spreadsheet. Automation can help here too — our [development and automation](/services/development-automation) team connects CRM, spreadsheet and outreach data so updates stop depending on copy-paste.
+
+## Get a sample list for your ICP
+
+Tell us your ideal customer and we will recommend a starting scope. Start with a [free audit](/contact?type=cx_audit) or read [verified client testimonials](/testimonials) from lead generation engagements, then begin with a sample you can judge before committing.`,
+  },
 ];
 export const team = [
   { name: "Komal Bilal", role: "CEO & Founder", image: cloudinaryAssets.komalBilal, linkedin: "https://www.linkedin.com/in/komal-bilal-2368211bb/", email: "komal@matigtechnologix.online" },

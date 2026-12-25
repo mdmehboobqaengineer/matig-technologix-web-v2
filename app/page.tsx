@@ -11,6 +11,7 @@ import { SkillsStrip } from "@/components/skills-strip";
 import { ServicesSection } from "@/components/services";
 import { PackagesSection } from "@/components/packages";
 import { UseCaseGrid } from "@/components/use-cases";
+import { BlogCard } from "@/components/blog";
 import { pageMeta } from "@/lib/seo";
 export const metadata = pageMeta("Zendesk Customer Support, Lead Generation & Automation", "MATIG helps Shopify brands support customers, grow sales and automate operations. 202+ jobs, 100% Job Success.", "/");
 export const revalidate=60;
@@ -101,8 +102,9 @@ export default async function Home() {
     </div></section>
 
     <section className="section alt"><div className="wrap">
-      <div className="section-head"><p className="eyebrow">Blog</p><h2>Practical insights for growing brands.</h2></div>
-      <div className="grid">{posts.map(p => <article className="card blog-card" key={p.slug}>{p.image&&<Image src={p.image} alt={`${p.title} — MATIG Technologix blog`} width={720} height={420} className="card-img" loading="lazy" sizes="(max-width:640px) 100vw, (max-width:1024px) 50vw, 420px"/>}<span className="tag">{p.category}</span><h3>{p.title}</h3><p>{p.excerpt}</p><Link className="card-link" href={`/blog/${p.slug}`}>Read article <span aria-hidden="true">→</span></Link></article>)}</div>
+      <div className="section-head"><p className="eyebrow">Blog · New article every 15 days</p><h2>Practical insights for growing brands.</h2><p className="section-sub">Zendesk support, Shopify returns and refunds, 17TRACK tracking, verified lead generation and automation.</p></div>
+      <div className="blog-grid">{posts.slice(0,3).map((p:any) => <BlogCard key={p.slug} post={p} />)}</div>
+      <div className="actions center-actions"><Link className="btn primary" href="/blog">Read all articles</Link></div>
     </div></section>
 
     <section className="section"><div className="wrap faq-wrap">
