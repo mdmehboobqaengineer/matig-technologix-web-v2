@@ -1,0 +1,29 @@
+import Link from "next/link";
+import { site, proof } from "@/lib/site";
+export function Header() {
+  return <header className="header"><div className="wrap nav">
+    <Link href="/" className="logo" aria-label="MATIG Technologix home"><span className="mark">M</span> MATIG <span>Technologix</span></Link>
+    <nav aria-label="Primary">
+      <Link href="/services">Services</Link><Link href="/packages">Packages</Link><Link href="/use-cases">Use Cases</Link>
+      <Link href="/testimonials">Testimonials</Link><Link href="/blog">Blog</Link><Link href="/team">Team</Link>
+    </nav>
+    <Link className="btn primary" href="/contact">Book a Call</Link>
+  </div></header>;
+}
+export function Footer() {
+  return <footer className="footer"><div className="wrap footgrid">
+    <div><strong>MATIG Technologix</strong><p>{site.tagline}. Support. Grow. Build.</p></div>
+    <div><strong>Services</strong><Link href="/services/zendesk-customer-support">Zendesk Support</Link><Link href="/services/returns-refunds-management">Returns & Refunds</Link><Link href="/services/b2b-lead-generation">Lead Generation</Link></div>
+    <div><strong>Company</strong><Link href="/use-cases">Use Cases</Link><Link href="/blog">Blog</Link><Link href="/contact">Contact</Link><Link href="/admin">Admin</Link></div>
+    <div><strong>Profiles</strong><a href={site.linkedin}>LinkedIn</a><a href={site.upwork}>Upwork</a><a href={site.facebook}>Facebook</a></div>
+  </div><div className="wrap small">© {new Date().getFullYear()} MATIG Technologix. All rights reserved.</div></footer>;
+}
+export function Proof() {
+  return <section className="wrap proof" aria-label="MATIG proof points">{proof.map(p => <div key={p.label}><strong>{p.value}</strong><span>{p.label}</span></div>)}</section>;
+}
+export function CTA() {
+  return <section className="wrap"><div className="cta"><h2>Start with a small paid trial.</h2><p>See real support, lead generation or automation work before any long-term commitment.</p><div className="actions"><Link className="btn primary" href="/contact?type=cx_audit">Get a Free CX Audit</Link><Link className="btn ghost" href="/packages">View Packages</Link></div></div></section>;
+}
+export function JsonLd({ data }: { data: object }) {
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />;
+}

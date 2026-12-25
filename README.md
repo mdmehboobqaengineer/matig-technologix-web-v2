@@ -27,3 +27,12 @@ Private repository for the MATIG Technologix website, admin panel, Supabase CMS,
 - Cloudinary API secret and Supabase service role key are server-only.
 - Public users can read published content and submit forms only.
 - Only Supabase-authenticated admins can read leads or add/edit/delete content.
+
+## Run locally
+
+```bash
+npm install
+npm run dev
+```
+
+Build: `npm run build`. Copy `.env.example` to `.env.local` locally; in production add env variables in Vercel only. Run `supabase/schema.sql` in Supabase SQL Editor.

@@ -1,0 +1,3 @@
+import {team} from "@/lib/site";import {pageMeta} from "@/lib/seo";import {CTA} from "@/components/ui";
+export const metadata=pageMeta("Team","Meet the MATIG Technologix leadership and specialist team.","/team");
+export default function Page(){return <><section className="hero"><div className="wrap"><p className="eyebrow">Team</p><h1>Meet the people behind MATIG.</h1></div></section><section className="section"><div className="wrap"><div className="grid">{team.map(m=><article className="card" key={m.name}><h2 style={{fontSize:23}}>{m.name}</h2><p>{m.role}</p></article>)}</div></div></section><CTA/></>}

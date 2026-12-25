@@ -1,0 +1,3 @@
+import {testimonials,site} from "@/lib/site";import {pageMeta} from "@/lib/seo";import {CTA,Proof} from "@/components/ui";
+export const metadata=pageMeta("Testimonials","Client testimonials and Upwork proof for MATIG Technologix.","/testimonials");
+export default function Page(){return <><section className="hero"><div className="wrap"><p className="eyebrow">Testimonials</p><h1>100% Job Success on Upwork.</h1><p className="lead"><a href={site.upwork}><strong>View our Upwork agency profile →</strong></a></p></div></section><Proof/><section className="section"><div className="wrap"><div className="grid">{testimonials.map(t=><blockquote className="card" key={t.quote}><p>“{t.quote}”</p><strong>{t.name}</strong><p>{t.role}</p></blockquote>)}</div></div></section><CTA/></>}
