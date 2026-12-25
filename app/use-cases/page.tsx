@@ -84,7 +84,7 @@ export default async function Page() {
           <div className="section-head">
             <p className="eyebrow">Client use cases</p>
             <h2>Challenge, solution and outcome — without inflated claims.</h2>
-            <p className="section-sub">Filter by Support, Grow or Build. Each story is managed from the MATIG admin panel and published from Supabase; verified proof is shown where available, with qualitative outcomes elsewhere.</p>
+            <p className="section-sub">Filter by Support, Grow or Build, then tap Explore on any card for the full challenge, solution and results. Each story is managed from the MATIG admin panel and published from Supabase.</p>
           </div>
           <UseCaseExplorer items={useCases} />
         </div>
