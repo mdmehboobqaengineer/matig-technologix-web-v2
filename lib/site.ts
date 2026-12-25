@@ -124,9 +124,9 @@ export const services: Service[] = [
   },
 ];
 export const packages = [
-  { title: "CX Starter", price: "Monthly retainer", features: ["Zendesk tickets","Returns & refunds","17TRACK order tracking","Weekly report"] },
-  { title: "Support + Growth", price: "Most popular", features: ["Everything in CX Starter","Lead generation","LinkedIn outreach","CRM enrichment"] },
-  { title: "Dedicated Team", price: "Custom", features: ["Support specialists","Shopify support","Development & automation","Priority coverage"] },
+  { slug: "cx-starter", title: "CX Starter", price: "Monthly retainer", features: ["Zendesk tickets","Returns & refunds","17TRACK order tracking","Weekly report"] },
+  { slug: "support-growth", title: "Support + Growth", price: "Most popular", features: ["Everything in CX Starter","Lead generation","LinkedIn outreach","CRM enrichment"] },
+  { slug: "dedicated-team", title: "Dedicated Team", price: "Custom", features: ["Support specialists","Shopify support","Development & automation","Priority coverage"] },
 ];
 export const useCases = [
   { slug: "shopify-zendesk-support", title: "Shopify Zendesk Support", category: "support", meta: "eCommerce · International", clientType: "Shopify / DTC brand", country: "International", service: "Zendesk Customer Support", result: "500+ tickets handled in 3 months", text: "Returns, refunds and tracking handled with macros, SLAs and proactive updates.", challenge: "Ticket volume across orders, returns and tracking questions needs fast, consistent answers without losing the brand voice.", solution: "A dedicated Zendesk workflow with macros, escalation rules, returns/refund checks and proactive 17TRACK updates.", results: ["500+ support tickets handled in 3 months", "Clear macros for returns, refunds and tracking", "Weekly reporting on ticket drivers"], image: "" },

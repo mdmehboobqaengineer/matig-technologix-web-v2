@@ -22,14 +22,22 @@ export async function getServices():Promise<any[]>{
       seoDescription:r.seo_description||"",
     });
   });
-  // Keep the six core MATIG services complete even if an older DB row is missing.
+  // Keep the six core MATIG services complete and first; hide legacy generic rows.
+  const legacy=new Set(["customer-support","digital-marketing","web-development"]);
+  const core=db.filter(s=>seedBySlug.has(s.slug));
+  const extra=db.filter(s=>!seedBySlug.has(s.slug)&&!legacy.has(s.slug));
   const dbSlugs=new Set(db.map(s=>s.slug));
-  return [...db,...seedServices.filter(s=>!dbSlugs.has(s.slug)).map(withGraphic)];
+  const orderedCore=seedServices.map(seed=>core.find(s=>s.slug===seed.slug)||withGraphic(seed));
+  return [...orderedCore,...extra];
 }
 export async function getPackages():Promise<{slug?:string;title:string;price:string;description?:string;features:string[]}[]>{
   const rows=await supabaseSelect<any>("packages","select=*&status=eq.published&order=sort_order.asc");
-  if(!rows) return seedPackages;
-  return rows.map(r=>({slug:r.slug,title:r.title,price:r.price_label||"Monthly retainer",description:r.description||"",features:Array.isArray(r.features)?r.features:[]}));
+  if(!rows||!rows.length) return seedPackages;
+  const legacyPkg=new Set(["starter","growth","scale"]);
+  const filtered=rows.filter(r=>!legacyPkg.has(r.slug));
+  const seedSlugs=new Set(seedPackages.map((p:any)=>p.slug));
+  const ordered=[...seedPackages.map((seed:any)=>{const r=filtered.find((x:any)=>x.slug===seed.slug);return r?{slug:r.slug,title:r.title||seed.title,price:r.price_label||seed.price,description:r.description||seed.description||"",features:Array.isArray(r.features)&&r.features.length?r.features:seed.features}:seed;}),...filtered.filter((r:any)=>!seedSlugs.has(r.slug)).map((r:any)=>({slug:r.slug,title:r.title,price:r.price_label||"Monthly retainer",description:r.description||"",features:Array.isArray(r.features)?r.features:[]}))];
+  return ordered;
 }
 export async function getUseCases():Promise<any[]>{
   const rows=await supabaseSelect<any>("use_cases","select=*&status=eq.published&order=sort_order.asc");
