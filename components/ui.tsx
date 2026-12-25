@@ -1,8 +1,9 @@
 import Link from "next/link";
+import Image from "next/image";
 import { site, proof } from "@/lib/site";
 export function Header() {
   return <header className="header"><div className="wrap nav">
-    <Link href="/" className="logo" aria-label="MATIG Technologix home"><span className="mark">M</span> MATIG <span>Technologix</span></Link>
+    <Link href="/" className="logo" aria-label="MATIG Technologix home"><Image src="/images/matig-logo.svg" alt="MATIG Technologix logo" width={86} height={61} priority className="logo-img" /><span className="logo-text">MATIG <span>Technologix</span></span></Link>
     <nav aria-label="Primary">
       <Link href="/services">Services</Link><Link href="/packages">Packages</Link><Link href="/use-cases">Use Cases</Link>
       <Link href="/testimonials">Testimonials</Link><Link href="/blog">Blog</Link><Link href="/team">Team</Link>
@@ -12,7 +13,7 @@ export function Header() {
 }
 export function Footer() {
   return <footer className="footer"><div className="wrap footgrid">
-    <div><strong>MATIG Technologix</strong><p>{site.tagline}. Support. Grow. Build.</p><p>Project Manager: Muhammad Mehboob</p></div>
+    <div><Image src="/images/matig-logo.svg" alt="MATIG Technologix company logo" width={120} height={85} className="footer-logo" /><strong>MATIG Technologix</strong><p>{site.tagline}. Support. Grow. Build.</p><p>Project Manager: Muhammad Mehboob</p></div>
     <div><strong>Services</strong><Link href="/services/zendesk-customer-support">Zendesk Support</Link><Link href="/services/returns-refunds-management">Returns & Refunds</Link><Link href="/services/b2b-lead-generation">Lead Generation</Link></div>
     <div><strong>Company</strong><Link href="/use-cases">Use Cases</Link><Link href="/blog">Blog</Link><Link href="/contact">Contact</Link><Link href="/admin">Admin</Link></div>
     <div><strong>Profiles</strong><a href={site.linkedin}>LinkedIn</a><a href={site.upwork}>Upwork</a><a href={site.facebook}>Facebook</a></div>
