@@ -1,18 +1,19 @@
 "use client";
 
 import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { DropdownIcon, type DropdownIconName } from "@/components/dropdown-icons";
 
 export type CustomDropdownOption = {
   value: string;
   label: string;
   description: string;
-  icon: string;
+  icon: DropdownIconName;
 };
 
 type CustomDropdownProps = {
   name: string;
   label: string;
-  icon: string;
+  icon: DropdownIconName;
   value: string;
   placeholder: string;
   options: CustomDropdownOption[];
@@ -127,7 +128,7 @@ export default function CustomDropdown({
   return (
     <div className="custom-dropdown-field">
       <span className="field-label" id={labelId}>
-        <span className="field-icon" aria-hidden="true">{icon}</span>
+        <span className="field-icon" aria-hidden="true"><DropdownIcon name={icon} /></span>
         {label}
       </span>
       <div
@@ -150,7 +151,7 @@ export default function CustomDropdown({
           onKeyDown={onButtonKeyDown}
         >
           <span className="custom-dropdown-icon" aria-hidden="true">
-            {selected?.icon || icon}
+            <DropdownIcon name={selected?.icon || icon} />
           </span>
           <span className="custom-dropdown-copy">
             <strong>{selected?.label || placeholder}</strong>
@@ -187,7 +188,7 @@ export default function CustomDropdown({
                   onMouseDown={(event) => event.preventDefault()}
                   onClick={() => choose(index)}
                 >
-                  <span className="custom-dropdown-option-icon" aria-hidden="true">{option.icon}</span>
+                  <span className="custom-dropdown-option-icon" aria-hidden="true"><DropdownIcon name={option.icon} /></span>
                   <span className="custom-dropdown-option-copy">
                     <strong>{option.label}</strong>
                     <small>{option.description}</small>

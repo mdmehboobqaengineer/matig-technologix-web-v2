@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
-import CustomDropdown from "@/components/custom-dropdown";
+import CustomDropdown, { type CustomDropdownOption } from "@/components/custom-dropdown";
+import type { DropdownIconName } from "@/components/dropdown-icons";
 import {
   budgetOptions,
   normalizeBudget,
@@ -9,19 +10,19 @@ import {
   packageOptions,
 } from "@/lib/contact-options";
 
-const serviceOptions = [
-  { value: "", label: "Select a service", description: "Choose what you need most", icon: "◆" },
-  { value: "zendesk-customer-support", label: "Zendesk Customer Support", description: "Tickets, replies and customer care", icon: "🎧" },
-  { value: "returns-refunds-management", label: "Returns & Refunds Management", description: "Returns, exchanges & refunds", icon: "↩" },
-  { value: "order-tracking-17track", label: "Order Tracking with 17TRACK", description: "Proactive tracking, fewer WISMO tickets", icon: "◎" },
-  { value: "shopify-support", label: "Shopify Support", description: "Store, orders & customer operations", icon: "▦" },
-  { value: "b2b-lead-generation", label: "B2B Lead Generation", description: "Verified prospects & LinkedIn outreach", icon: "⌖" },
-  { value: "development-automation", label: "Development & Automation", description: "Node.js, Python & Apps Script", icon: "</>" },
+const serviceOptions: CustomDropdownOption[] = [
+  { value: "", label: "Select a service", description: "Choose what you need most", icon: "headset" },
+  { value: "zendesk-customer-support", label: "Zendesk Customer Support", description: "Tickets, replies and customer care", icon: "headset" },
+  { value: "returns-refunds-management", label: "Returns & Refunds Management", description: "Returns, exchanges & refunds", icon: "returns" },
+  { value: "order-tracking-17track", label: "Order Tracking with 17TRACK", description: "Proactive tracking, fewer WISMO tickets", icon: "tracking" },
+  { value: "shopify-support", label: "Shopify Support", description: "Store, orders & customer operations", icon: "storefront" },
+  { value: "b2b-lead-generation", label: "B2B Lead Generation", description: "Verified prospects & LinkedIn outreach", icon: "target" },
+  { value: "development-automation", label: "Development & Automation", description: "Node.js, Python & Apps Script", icon: "code" },
 ];
 
-const packageDropdownOptions = [
-  { value: "", label: "Not sure / help me choose", description: "We’ll recommend the right scope", icon: "?" },
-  ...packageOptions.map((option) => ({
+const packageDropdownOptions: CustomDropdownOption[] = [
+  { value: "", label: "Not sure / help me choose", description: "We’ll recommend the right scope", icon: "compass" },
+  ...packageOptions.map((option): CustomDropdownOption => ({
     value: option.value,
     label: option.label,
     description:
@@ -30,7 +31,7 @@ const packageDropdownOptions = [
         : option.value === "support-growth"
           ? "Support, leads & LinkedIn outreach"
           : "Support, Shopify & automation",
-    icon: option.value === "cx-starter" ? "🎧" : option.value === "support-growth" ? "↗" : "♟",
+    icon: (option.value === "cx-starter" ? "rocket" : option.value === "support-growth" ? "growth" : "team") satisfies DropdownIconName,
   })),
 ];
 
@@ -43,13 +44,24 @@ const budgetDescriptions: Record<string, string> = {
   "Not sure yet": "Scope recommended after audit",
 };
 
-const budgetDropdownOptions = [
-  { value: "", label: "Select a budget range", description: "Helps us scope your team", icon: "$" },
-  ...budgetOptions.map((option) => ({
+const budgetDropdownOptions: CustomDropdownOption[] = [
+  { value: "", label: "Select a budget range", description: "Helps us scope your team", icon: "wallet" },
+  ...budgetOptions.map((option): CustomDropdownOption => ({
     value: option,
     label: option,
     description: budgetDescriptions[option],
-    icon: "$",
+    icon:
+      option === "Under $500/mo"
+        ? "coin"
+        : option === "$500-$1,000/mo"
+          ? "wallet"
+          : option === "$1,000-$2,500/mo"
+            ? "chart"
+            : option === "$2,500-$5,000/mo"
+              ? "growth"
+              : option === "$5,000+/mo"
+                ? "team"
+                : ("compass" satisfies DropdownIconName),
   })),
 ];
 
@@ -116,7 +128,7 @@ export default function ContactForm({
       <CustomDropdown
         name="service"
         label="Service you need"
-        icon="◆"
+        icon="headset"
         value={serviceValue}
         placeholder="Select a service"
         options={serviceOptions}
@@ -132,7 +144,7 @@ export default function ContactForm({
             <CustomDropdown
               name="package"
               label="Selected package"
-              icon="▣"
+              icon="layers"
               value={packageValue}
               placeholder="Not sure / help me choose"
               options={packageDropdownOptions}
@@ -145,7 +157,7 @@ export default function ContactForm({
             <CustomDropdown
               name="budget"
               label="Monthly budget"
-              icon="$"
+              icon="wallet"
               value={budgetValue}
               placeholder="Select a budget range"
               options={budgetDropdownOptions}
