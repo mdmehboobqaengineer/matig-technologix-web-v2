@@ -9,6 +9,7 @@ import { ServiceIcon } from "@/components/service-icon";
 import { TestimonialGrid } from "@/components/testimonials";
 import { SkillsStrip } from "@/components/skills-strip";
 import { ServicesSection } from "@/components/services";
+import { PackagesSection } from "@/components/packages";
 import { UseCaseGrid } from "@/components/use-cases";
 import { pageMeta } from "@/lib/seo";
 export const metadata = pageMeta("Zendesk Customer Support, Lead Generation & Automation", "MATIG helps Shopify brands support customers, grow sales and automate operations. 202+ jobs, 100% Job Success.", "/");
@@ -80,10 +81,7 @@ export default async function Home() {
       </tbody></table></div>
     </div></section>
 
-    <section className="section alt"><div className="wrap">
-      <div className="section-head"><p className="eyebrow">Packages</p><h2>Recurring teams, clear scope.</h2><p className="section-sub">Start with a pilot, then move to the monthly package that matches your ticket and growth volume.</p></div>
-      <div className="grid packages-grid">{packages.map((p,i)=><article className={`card package-card${i===1?" is-featured":""}`} key={p.title}>{i===1&&<span className="featured-badge">Most popular</span>}<span className="tag">{p.price}</span><h3>{p.title}</h3>{p.description&&<p>{p.description}</p>}<ul className="check-list">{p.features.map(f=><li key={f}>{f}</li>)}</ul><Link className={`btn ${i===1?"primary":""}`} href={`/contact?type=package&service=${encodeURIComponent(p.title)}`}>Request pricing</Link></article>)}</div>
-    </div></section>
+    <PackagesSection packages={packages} />
 
     <section className="section"><div className="wrap">
       <div className="section-head"><p className="eyebrow">Use Cases</p><h2>Results clients can see.</h2><p className="section-sub">Outcome-first support, growth and automation stories managed from the MATIG admin panel. Explore any card for the full challenge and solution.</p></div>

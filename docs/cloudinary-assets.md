@@ -70,3 +70,21 @@ admin-uploaded service images always take priority.
 | Shopify Support | `public/images/service-shopify-support.svg` | `Matig/services` | `service-shopify-support` | `https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_1200/service-shopify-support.png` | Shopify Support card/detail |
 | B2B Lead Generation | `public/images/service-lead-generation.svg` | `Matig/services` | `service-lead-generation` | `https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_1200/service-lead-generation.png` | B2B Lead Generation card/detail |
 | Development & Automation | `public/images/service-development-automation.svg` | `Matig/services` | `service-development-automation` | `https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_1200/service-development-automation.png` | Development & Automation card/detail |
+
+
+## Package graphic design assets (pending parent upload)
+
+Designed package graphics are local source/fallback until the parent uploads
+them to Cloudinary folder `Matig/packages`. The site serves them through the
+central asset map in `lib/assets.ts`; admin-uploaded package images
+(`image_url` + `cloudinary_public_id` in Admin → Packages) always take priority.
+After upload, swap the three `package*` values in `lib/assets.ts` and the
+schema backfill `image_url`s to Cloudinary PNG delivery URLs (SVG delivery is
+restricted/404 on this cloud), e.g.
+`https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_1200/package-cx-starter.png`.
+
+| Asset | Local source | Intended folder | Intended public ID | Current delivery | Used for |
+|---|---|---|---|---|---|
+| CX Starter | `public/images/package-cx-starter.svg` | `Matig/packages` | `package-cx-starter` | `/images/package-cx-starter.svg` | CX Starter card (homepage + /packages) |
+| Support + Growth | `public/images/package-support-growth.svg` | `Matig/packages` | `package-support-growth` | `/images/package-support-growth.svg` | Support + Growth featured card |
+| Dedicated Team | `public/images/package-dedicated-team.svg` | `Matig/packages` | `package-dedicated-team` | `/images/package-dedicated-team.svg` | Dedicated Team card |

@@ -61,7 +61,14 @@ create table if not exists public.packages (
   title text not null,
   price_label text,
   description text,
+  best_for text,
+  outcome text,
   features jsonb not null default '[]'::jsonb,
+  tools jsonb not null default '[]'::jsonb,
+  image_url text,
+  cloudinary_public_id text,
+  seo_title text,
+  seo_description text,
   status text not null default 'draft' check (status in ('draft','published')),
   sort_order int not null default 0,
   created_at timestamptz not null default now(),
@@ -229,6 +236,13 @@ create policy "admin read admin users" on public.admin_users for select using (p
 
 -- ===== Web v2 admin CMS additions (additive; safe to re-run) =====
 alter table public.services add column if not exists bullets jsonb not null default '[]'::jsonb;
+alter table public.packages add column if not exists best_for text;
+alter table public.packages add column if not exists outcome text;
+alter table public.packages add column if not exists tools jsonb not null default '[]'::jsonb;
+alter table public.packages add column if not exists image_url text;
+alter table public.packages add column if not exists cloudinary_public_id text;
+alter table public.packages add column if not exists seo_title text;
+alter table public.packages add column if not exists seo_description text;
 alter table public.use_cases add column if not exists meta text;
 alter table public.use_cases add column if not exists result text;
 alter table public.use_cases add column if not exists summary text;
@@ -276,11 +290,19 @@ insert into public.services (slug,title,pillar,short_description,body,bullets,st
 ('development-automation','Development & Automation','build','Node.js, JavaScript, Python and Google Apps Script automation.','Websites, integrations, dashboards and automations that remove manual work from support and sales operations.','["Node.js / JavaScript / HTML / CSS","Python and databases","Google Apps Script workflows"]'::jsonb,'published',6,'Development & Automation','Node.js, Python and Google Apps Script development and automation.')
 on conflict (slug) do nothing;
 
-insert into public.packages (slug,title,price_label,description,features,status,sort_order) values
-('cx-starter','CX Starter','Monthly retainer','Customer operations essentials for growing Shopify brands.','["Zendesk tickets","Returns & refunds","17TRACK order tracking","Weekly report"]'::jsonb,'published',1),
-('support-growth','Support + Growth','Most popular','Customer support plus outbound growth.','["Everything in CX Starter","Lead generation","LinkedIn outreach","CRM enrichment"]'::jsonb,'published',2),
-('dedicated-team','Dedicated Team','Custom','A dedicated remote team across support, Shopify and automation.','["Support specialists","Shopify support","Development & automation","Priority coverage"]'::jsonb,'published',3)
+insert into public.packages (slug,title,price_label,description,best_for,outcome,features,tools,image_url,cloudinary_public_id,status,sort_order,seo_title,seo_description) values
+('cx-starter','CX Starter','Custom monthly retainer','Customer operations essentials for growing Shopify and DTC brands that need calm, consistent support without hiring in-house.','Growing Shopify / DTC brands with rising Zendesk, returns and tracking volume','Customers get fast, clear answers while your team stops living in the ticket queue.','["Zendesk Tier 1 & Tier 2 tickets","Returns, exchanges & refund updates","17TRACK order tracking + WISMO prevention","Macros, escalation rules & QA checks","Weekly ticket-driver report"]'::jsonb,'["Zendesk","Shopify","17TRACK","Weekly reporting"]'::jsonb,'/images/package-cx-starter.svg','package-cx-starter','published',1,'CX Starter Package — Zendesk Support, Returns & Tracking','Zendesk tickets, returns, refunds and 17TRACK tracking for Shopify brands. Start with a small paid pilot.'),
+('support-growth','Support + Growth','Custom monthly retainer','Our most popular combination: reliable customer support plus a verified B2B pipeline engine, managed as one accountable team.','Brands that need support covered and new pipeline built at the same time','Happy customers today, verified prospects for tomorrow — no separate vendors to manage.','["Everything in CX Starter","B2B lead generation & ICP research","Verified emails + LinkedIn URLs","LinkedIn outreach support","CRM enrichment & clean handover lists"]'::jsonb,'["Zendesk","Shopify","LinkedIn","CRM enrichment"]'::jsonb,'/images/package-support-growth.svg','package-support-growth','published',2,'Support + Growth Package — CX Support + B2B Lead Generation','Zendesk customer support plus verified B2B lead generation, LinkedIn outreach and CRM enrichment.'),
+('dedicated-team','Dedicated Team','Custom monthly retainer','A dedicated remote team across support, Shopify operations, development and automation — with priority coverage and one project manager.','International teams that need ongoing capacity across Support, Grow and Build','One accountable team fixes repeat ticket causes, ships improvements and reports clearly every week.','["Dedicated support specialists","Shopify support & store operations","Development & automation capacity","Priority coverage & escalation ownership","Project manager + weekly roadmap reporting"]'::jsonb,'["Zendesk","Shopify","Node.js","Python","Google Apps Script"]'::jsonb,'/images/package-dedicated-team.svg','package-dedicated-team','published',3,'Dedicated Team Package — Support, Shopify & Automation','Dedicated support specialists, Shopify support, development and automation with priority coverage.')
 on conflict (slug) do nothing;
+
+-- Backfill premium package fields on existing core rows only where empty/legacy.
+-- Package graphics are local until parent uploads them to Cloudinary
+-- Matig/packages; admin-uploaded image_url values are preserved.
+update public.packages set price_label='Custom monthly retainer' where slug in ('cx-starter','support-growth','dedicated-team') and (coalesce(price_label,'')='' or price_label ilike '%most popular%' or price_label in ('Monthly retainer','Custom'));
+update public.packages set best_for=coalesce(nullif(best_for,''),'Growing Shopify / DTC brands with rising Zendesk, returns and tracking volume'), outcome=coalesce(nullif(outcome,''),'Customers get fast, clear answers while your team stops living in the ticket queue.'), tools=case when tools='[]'::jsonb then '["Zendesk","Shopify","17TRACK","Weekly reporting"]'::jsonb else tools end, image_url=coalesce(nullif(image_url,''),'/images/package-cx-starter.svg'), cloudinary_public_id=coalesce(nullif(cloudinary_public_id,''),'package-cx-starter'), seo_title=coalesce(nullif(seo_title,''),'CX Starter Package — Zendesk Support, Returns & Tracking'), seo_description=coalesce(nullif(seo_description,''),'Zendesk tickets, returns, refunds and 17TRACK tracking for Shopify brands. Start with a small paid pilot.') where slug='cx-starter';
+update public.packages set best_for=coalesce(nullif(best_for,''),'Brands that need support covered and new pipeline built at the same time'), outcome=coalesce(nullif(outcome,''),'Happy customers today, verified prospects for tomorrow — no separate vendors to manage.'), tools=case when tools='[]'::jsonb then '["Zendesk","Shopify","LinkedIn","CRM enrichment"]'::jsonb else tools end, image_url=coalesce(nullif(image_url,''),'/images/package-support-growth.svg'), cloudinary_public_id=coalesce(nullif(cloudinary_public_id,''),'package-support-growth'), seo_title=coalesce(nullif(seo_title,''),'Support + Growth Package — CX Support + B2B Lead Generation'), seo_description=coalesce(nullif(seo_description,''),'Zendesk customer support plus verified B2B lead generation, LinkedIn outreach and CRM enrichment.') where slug='support-growth';
+update public.packages set best_for=coalesce(nullif(best_for,''),'International teams that need ongoing capacity across Support, Grow and Build'), outcome=coalesce(nullif(outcome,''),'One accountable team fixes repeat ticket causes, ships improvements and reports clearly every week.'), tools=case when tools='[]'::jsonb then '["Zendesk","Shopify","Node.js","Python","Google Apps Script"]'::jsonb else tools end, image_url=coalesce(nullif(image_url,''),'/images/package-dedicated-team.svg'), cloudinary_public_id=coalesce(nullif(cloudinary_public_id,''),'package-dedicated-team'), seo_title=coalesce(nullif(seo_title,''),'Dedicated Team Package — Support, Shopify & Automation'), seo_description=coalesce(nullif(seo_description,''),'Dedicated support specialists, Shopify support, development and automation with priority coverage.') where slug='dedicated-team';
 
 insert into public.use_cases (slug,title,category,meta,result,summary,client_type,country,service,challenge,solution,results,image_url,cloudinary_public_id,status,sort_order,seo_title,seo_description) values
 ('shopify-zendesk-support','Shopify Zendesk Support','support','eCommerce · International','500+ tickets handled in 3 months','Returns, refunds and tracking handled with macros, SLAs and proactive updates.','Shopify / DTC brand','International','Zendesk Customer Support','Ticket volume across orders, returns and tracking questions needs fast, consistent answers without losing the brand voice.','A dedicated Zendesk workflow with macros, escalation rules, returns/refund checks and proactive 17TRACK updates.','["500+ support tickets handled in 3 months","Clear macros for returns, refunds and tracking","Weekly reporting on ticket drivers"]'::jsonb,'https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_1200/Matig/use-cases/use-case-support-dashboard.png','Matig/use-cases/use-case-support-dashboard','published',1,'Shopify Zendesk Support Use Case','How MATIG handles Shopify Zendesk tickets, returns, refunds and tracking.'),

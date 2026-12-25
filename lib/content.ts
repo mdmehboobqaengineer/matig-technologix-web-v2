@@ -1,5 +1,5 @@
 import { supabaseSelect } from "@/lib/supabase";
-import { cloudinaryAssets, resolveAssetUrl, serviceGraphicFor, useCaseGraphicFor } from "@/lib/assets";
+import { cloudinaryAssets, resolveAssetUrl, packageGraphicFor, serviceGraphicFor, useCaseGraphicFor } from "@/lib/assets";
 import { services as seedServices, packages as seedPackages, useCases as seedUseCases, testimonials as seedTestimonials, posts as seedPosts, team as seedTeam, faqs as seedFaqs, proof as seedProof, site as seedSite } from "@/lib/site";
 const cap=(s:string)=>s?s[0].toUpperCase()+s.slice(1):s;
 export async function getServices():Promise<any[]>{
@@ -30,14 +30,34 @@ export async function getServices():Promise<any[]>{
   const orderedCore=seedServices.map(seed=>core.find(s=>s.slug===seed.slug)||withGraphic(seed));
   return [...orderedCore,...extra];
 }
-export async function getPackages():Promise<{slug?:string;title:string;price:string;description?:string;features:string[]}[]>{
+export async function getPackages():Promise<any[]>{
   const rows=await supabaseSelect<any>("packages","select=*&status=eq.published&order=sort_order.asc");
-  if(!rows||!rows.length) return seedPackages;
-  const legacyPkg=new Set(["starter","growth","scale"]);
-  const filtered=rows.filter(r=>!legacyPkg.has(r.slug));
-  const seedSlugs=new Set(seedPackages.map((p:any)=>p.slug));
-  const ordered=[...seedPackages.map((seed:any)=>{const r=filtered.find((x:any)=>x.slug===seed.slug);return r?{slug:r.slug,title:r.title||seed.title,price:r.price_label||seed.price,description:r.description||seed.description||"",features:Array.isArray(r.features)&&r.features.length?r.features:seed.features}:seed;}),...filtered.filter((r:any)=>!seedSlugs.has(r.slug)).map((r:any)=>({slug:r.slug,title:r.title,price:r.price_label||"Monthly retainer",description:r.description||"",features:Array.isArray(r.features)?r.features:[]}))];
-  return ordered;
+  const withGraphic=(pkg:any)=>({...pkg,image:resolveAssetUrl(pkg.image,packageGraphicFor(pkg.slug,pkg.title))});
+  if(!rows||!rows.length) return seedPackages.map(withGraphic);
+  // Public packages are exactly the three core MATIG plans, in seed order.
+  // Legacy generic rows (starter/growth/scale) and any non-core row never
+  // render; a matching DB row still wins so admin edits/photos apply.
+  return seedPackages.map((seed:any)=>{
+    const r=rows.find((x:any)=>x.slug===seed.slug);
+    if(!r) return withGraphic(seed);
+    const tools=Array.isArray(r.tools)&&r.tools.length?r.tools:seed.tools;
+    return withGraphic({
+      ...seed,
+      slug:r.slug,
+      title:r.title||seed.title,
+      // Never invent prices: only show an admin price label that is not a
+      // legacy badge such as "Most popular"; otherwise custom retainer.
+      price:r.price_label&&!/most popular/i.test(r.price_label)?r.price_label:seed.price,
+      description:r.description||seed.description,
+      bestFor:r.best_for||seed.bestFor,
+      outcome:r.outcome||seed.outcome,
+      features:Array.isArray(r.features)&&r.features.length?r.features:seed.features,
+      tools,
+      image:r.image_url||seed.image,
+      seoTitle:r.seo_title||"",
+      seoDescription:r.seo_description||"",
+    });
+  });
 }
 export async function getUseCases():Promise<any[]>{
   const rows=await supabaseSelect<any>("use_cases","select=*&status=eq.published&order=sort_order.asc");
