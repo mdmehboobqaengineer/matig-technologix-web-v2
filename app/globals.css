@@ -826,3 +826,29 @@ nav a,.dropdown-button{min-height:40px;display:inline-flex;align-items:center}
  .premium-icon,.platform-badge,.why-stay-card{transition:none}
  .proof-card:hover .premium-icon,.testimonial-card:hover .testimonial-quote-icon,.why-stay-card:hover .why-stay-icon,.platform-badge:hover,.platform-badge:hover .platform-badge-icon,.why-stay-card:hover{transform:none}
 }
+
+/* Crisp white-outline premium icons (fix filled-blob rendering) */
+.premium-icon{color:#fff}
+.premium-icon svg{width:40px;height:40px;fill:none!important;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.premium-icon svg path,.premium-icon svg rect,.premium-icon svg circle{vector-effect:non-scaling-stroke}
+.proof-premium .proof-icon svg{width:40px;height:40px;fill:none!important}
+.testimonial-quote-icon svg,.why-stay-icon svg{width:40px;height:40px;fill:none!important}
+.testimonial-quote-icon svg path{fill:#fff;stroke:none}
+.testimonial-verified-icon svg{width:19px;height:19px;fill:none!important}
+.platform-badge-icon svg{width:23px;height:23px;fill:none!important}
+.testimonials-proof-note .proof-note-icon svg{width:34px;height:34px;fill:none!important}
+/* Homepage skills & tools */
+.skills-section{padding:54px 0 10px;background:linear-gradient(180deg,#fff,#f3f7ff)}
+.skills-head{display:flex;align-items:end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.skills-head h2{margin-bottom:6px}.skills-head .section-sub{margin:0}
+.skills-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:28px}
+.skill-badge{--skill:#062b8a;display:flex;align-items:center;gap:12px;padding:14px 16px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 26px rgba(6,43,138,.07);transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.skill-badge:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--skill) 45%,#fff);box-shadow:0 18px 38px color-mix(in srgb,var(--skill) 24%,transparent)}
+.skill-mark{flex:0 0 auto;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;color:#fff;background:linear-gradient(145deg,color-mix(in srgb,var(--skill) 72%,#fff),var(--skill) 62%,color-mix(in srgb,var(--skill) 72%,#000));font-weight:950;font-size:15px;letter-spacing:-.03em;box-shadow:0 12px 24px color-mix(in srgb,var(--skill) 32%,transparent),inset 0 1px 0 rgba(255,255,255,.45);transition:transform .22s ease}
+.skill-badge:hover .skill-mark{transform:rotate(-4deg) scale(1.08)}
+.skill-copy{display:grid;gap:2px;min-width:0}.skill-copy strong{font-size:15px;color:var(--ink);white-space:nowrap}.skill-copy small{color:var(--muted);font-size:12px;font-weight:750;white-space:nowrap}
+@media(max-width:1240px){.skills-grid{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:860px){.skills-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:640px){.skills-grid{grid-template-columns:repeat(2,1fr);gap:10px}.skill-badge{padding:12px}.skill-mark{width:42px;height:42px}.premium-icon svg,.proof-premium .proof-icon svg{width:34px;height:34px}}
+@media(max-width:380px){.skills-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.skill-badge,.skill-mark{transition:none}.skill-badge:hover,.skill-badge:hover .skill-mark{transform:none}}
