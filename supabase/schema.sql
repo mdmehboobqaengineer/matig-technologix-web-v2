@@ -502,7 +502,7 @@ update public.blog_posts set pillar='support', category='Customer Support',
   author_role=coalesce(nullif(author_role,''),'Project Manager · Business Automation Expert'),
   read_time=coalesce(nullif(read_time,''),'6 min read'),
   tags=case when tags='[]'::jsonb then '["Shopify support","17TRACK","Zendesk","WISMO"]'::jsonb else tags end,
-  cover_image_url=coalesce(nullif(cover_image_url,''),'/images/blog-wismo-tracking.svg'),
+  cover_image_url=case when coalesce(cover_image_url,'') in ('','/images/blog-wismo-tracking.svg','https://res.cloudinary.com/llal1jyw/image/upload/blog-wismo-tracking.svg') then 'https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_1200/blog-wismo-tracking.png' else cover_image_url end,
   cloudinary_public_id=coalesce(nullif(cloudinary_public_id,''),'blog-wismo-tracking'),
   seo_title=coalesce(nullif(seo_title,''),'How Shopify Brands Reduce WISMO Tickets with 17TRACK'),
   seo_description=coalesce(nullif(seo_description,''),'Reduce Where Is My Order tickets with proactive 17TRACK monitoring, clear delivery expectations and Zendesk macros for Shopify brands.'),
@@ -513,7 +513,7 @@ update public.blog_posts set pillar='support', category='Returns & Refunds',
   author_role=coalesce(nullif(author_role,''),'Project Manager · Business Automation Expert'),
   read_time=coalesce(nullif(read_time,''),'6 min read'),
   tags=case when tags='[]'::jsonb then '["Returns","Refunds","Shopify","Zendesk"]'::jsonb else tags end,
-  cover_image_url=coalesce(nullif(cover_image_url,''),'/images/blog-returns-trust.svg'),
+  cover_image_url=case when coalesce(cover_image_url,'') in ('','/images/blog-returns-trust.svg','https://res.cloudinary.com/llal1jyw/image/upload/blog-returns-trust.svg') then 'https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_1200/blog-returns-trust.png' else cover_image_url end,
   cloudinary_public_id=coalesce(nullif(cloudinary_public_id,''),'blog-returns-trust'),
   seo_title=coalesce(nullif(seo_title,''),'A Simple Returns and Refunds Process Customers Trust'),
   seo_description=coalesce(nullif(seo_description,''),'Build a Shopify returns and refunds process customers trust: clear policy, fast eligibility checks, status updates and chargeback prevention.'),
@@ -524,7 +524,7 @@ update public.blog_posts set pillar='grow', category='Lead Generation',
   author_role=coalesce(nullif(author_role,''),'Project Manager · Business Automation Expert'),
   read_time=coalesce(nullif(read_time,''),'6 min read'),
   tags=case when tags='[]'::jsonb then '["Lead generation","B2B","LinkedIn outreach","CRM"]'::jsonb else tags end,
-  cover_image_url=coalesce(nullif(cover_image_url,''),'/images/blog-verified-prospect-list.svg'),
+  cover_image_url=case when coalesce(cover_image_url,'') in ('','/images/blog-verified-prospect-list.svg','https://res.cloudinary.com/llal1jyw/image/upload/blog-verified-prospect-list.svg') then 'https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_1200/blog-verified-prospect-list.png' else cover_image_url end,
   cloudinary_public_id=coalesce(nullif(cloudinary_public_id,''),'blog-verified-prospect-list'),
   seo_title=coalesce(nullif(seo_title,''),'How to Build a Verified B2B Prospect List That Converts'),
   seo_description=coalesce(nullif(seo_description,''),'Build a verified B2B prospect list: define your ICP, research decision-makers, verify emails, deduplicate against your CRM and deliver outreach-ready data.'),
@@ -532,7 +532,7 @@ update public.blog_posts set pillar='grow', category='Lead Generation',
 where slug='verified-b2b-prospect-list';
 
 insert into public.media_assets (cloudinary_public_id,secure_url,alt_text,folder) values
-('blog-wismo-tracking','/images/blog-wismo-tracking.svg','MATIG blog graphic: reduce Where Is My Order tickets with 17TRACK','Matig/blog'),
-('blog-returns-trust','/images/blog-returns-trust.svg','MATIG blog graphic: a returns process customers trust','Matig/blog'),
-('blog-verified-prospect-list','/images/blog-verified-prospect-list.svg','MATIG blog graphic: build a verified B2B prospect list','Matig/blog')
-on conflict (cloudinary_public_id) do nothing;
+('blog-wismo-tracking','https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_1200/blog-wismo-tracking.png','MATIG blog graphic: reduce Where Is My Order tickets with 17TRACK','Matig/blog'),
+('blog-returns-trust','https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_1200/blog-returns-trust.png','MATIG blog graphic: a returns process customers trust','Matig/blog'),
+('blog-verified-prospect-list','https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_1200/blog-verified-prospect-list.png','MATIG blog graphic: build a verified B2B prospect list','Matig/blog')
+on conflict (cloudinary_public_id) do update set secure_url=excluded.secure_url, alt_text=excluded.alt_text, folder=excluded.folder;
