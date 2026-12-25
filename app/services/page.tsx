@@ -106,7 +106,7 @@ export default async function Page() {
               <span className="tag">{p.price}</span><h3>{p.title}</h3>
               {p.description && <p>{p.description}</p>}
               <ul className="check-list">{p.features.map((f: string) => <li key={f}>{f}</li>)}</ul>
-              <Link className={`btn ${i === 1 ? "primary" : ""}`} href={packageContactHref(p.slug || p.title)}>Request pricing</Link>
+              <Link className={`btn pkg-request-btn${i === 1 ? " is-featured" : ""}`} href={packageContactHref(p.slug || p.title)}><span>Request pricing</span><span className="pkg-btn-arrow" aria-hidden="true">→</span></Link>
             </article>
           ))}
         </div>

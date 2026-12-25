@@ -67,11 +67,11 @@ export function PackageCard({ pkg, index, priority = false }: { pkg: PackageItem
           </div>
         ) : null}
         <div className="pkg-actions">
-          <Link className={`btn btn-lg ${featured ? "primary" : "pkg-btn"}`} href={contactHref}>
-            Request pricing <span aria-hidden="true">→</span>
+          <Link className={`btn btn-lg pkg-request-btn${featured ? " is-featured" : ""}`} href={contactHref}>
+            <span>Request pricing</span><span className="pkg-btn-arrow" aria-hidden="true">→</span>
           </Link>
-          <Link className="pkg-pilot-link" href={packageContactHref(pkg.slug || pkg.title, { type: "cx_audit" })}>
-            Start with a small paid pilot
+          <Link className="btn pkg-pilot-btn" href={packageContactHref(pkg.slug || pkg.title, { type: "cx_audit" })}>
+            <span className="pkg-pilot-icon" aria-hidden="true">✓</span><span>Start with a small paid pilot</span><span className="pkg-btn-arrow" aria-hidden="true">→</span>
           </Link>
         </div>
       </div>
@@ -102,7 +102,7 @@ export function PackagesSection({ packages }: { packages: PackageItem[] }) {
             pricing is scoped to your real workload.
           </p>
           <div className="actions">
-            <Link className="btn primary btn-lg" href="/contact?type=cx_audit">Get a Free CX Audit</Link>
+            <Link className="btn primary btn-lg pkg-audit-btn" href="/contact?type=cx_audit"><span>Get a Free CX Audit</span><span className="pkg-btn-arrow" aria-hidden="true">→</span></Link>
             <Link className="btn btn-lg" href="/packages">Compare packages</Link>
           </div>
         </div>
@@ -162,8 +162,8 @@ export function PackageComparison({ packages }: { packages: PackageItem[] }) {
             <th scope="row">Next step</th>
             {plans.map((pkg, i) => (
               <td key={pkg.slug || pkg.title} className={i === 1 ? "pkg-compare-featured" : undefined}>
-                <Link className={`btn ${i === 1 ? "primary" : "pkg-btn"}`} href={packageContactHref(pkg.slug || pkg.title)}>
-                  Request pricing
+                <Link className={`btn pkg-request-btn pkg-request-btn--compact${i === 1 ? " is-featured" : ""}`} href={packageContactHref(pkg.slug || pkg.title)}>
+                  <span>Request pricing</span><span className="pkg-btn-arrow" aria-hidden="true">→</span>
                 </Link>
               </td>
             ))}

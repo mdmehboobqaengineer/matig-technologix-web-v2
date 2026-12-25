@@ -73,7 +73,7 @@ export default async function Page() {
             pricing is a custom monthly retainer matched to your real volume.
           </p>
           <div className="actions">
-            <Link className="btn primary btn-lg" href="/contact?type=cx_audit">Get a Free CX Audit</Link>
+            <Link className="btn primary btn-lg pkg-audit-btn" href="/contact?type=cx_audit"><span>Get a Free CX Audit</span><span className="pkg-btn-arrow" aria-hidden="true">→</span></Link>
             <Link className="btn btn-lg" href={bookHref}>Book a Call</Link>
             <UpworkButton href={settings.upwork} label="View Upwork agency profile" />
           </div>
@@ -160,7 +160,7 @@ export default async function Page() {
           ))}
         </div>
         <div className="actions center-actions">
-          <Link className="btn primary btn-lg" href="/contact?type=cx_audit">Claim my free audit</Link>
+          <Link className="btn primary btn-lg pkg-audit-btn" href="/contact?type=cx_audit"><span>Claim my free audit</span><span className="pkg-btn-arrow" aria-hidden="true">→</span></Link>
           <Link className="btn btn-lg" href={bookHref}>Book a Call</Link>
         </div>
       </div>
