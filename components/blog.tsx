@@ -26,9 +26,8 @@ export function BlogCard({ post, featured = false }: { post: any; featured?: boo
     <article className={`blog-post-card${featured ? " is-featured" : ""}`}>
       <Link className="blog-post-media" href={`/blog/${post.slug}`} aria-label={`Read article: ${post.title}`}>
         <Image src={post.image} alt={`${post.title} — MATIG Technologix blog graphic`} width={1200} height={760}
-          sizes={featured ? "(max-width:900px) 100vw, 640px" : "(max-width:640px) 100vw, (max-width:1024px) 50vw, 430px"} loading={featured ? "eager" : "lazy"} />
+          sizes="(max-width:640px) 100vw, (max-width:1100px) 50vw, 380px" loading={featured ? "eager" : "lazy"} />
         <span className="blog-post-shade" aria-hidden="true" />
-        <span className="blog-post-logo"><Image src={cloudinaryAssets.logo} alt="MATIG Technologix logo" width={120} height={86} sizes="64px" /></span>
         <span className="blog-post-category">{post.category}</span>
         {featured && <span className="blog-post-featured-badge">Featured article</span>}
       </Link>
@@ -41,8 +40,8 @@ export function BlogCard({ post, featured = false }: { post: any; featured?: boo
         <h3><Link href={`/blog/${post.slug}`}>{post.title}</Link></h3>
         <p className="blog-post-excerpt">{post.excerpt}</p>
         <div className="blog-post-author">
-          <Image src={cloudinaryAssets.muhammadMehboob} alt="Muhammad Mehboob, Project Manager at MATIG Technologix" width={96} height={96} sizes="42px" />
-          <span><strong>{post.author || "Muhammad Mehboob"}</strong><small>{post.authorRole || "Project Manager · MATIG Technologix"}</small></span>
+          <span className="blog-company-avatar"><Image src={cloudinaryAssets.logo} alt="MATIG Technologix logo" width={120} height={86} sizes="58px" /></span>
+          <span><strong>MATIG Technologix</strong><small>Support · Grow · Build</small></span>
         </div>
         <div className="blog-card-actions">
           <Link className="btn primary blog-read-btn" href={`/blog/${post.slug}`}>

@@ -34,7 +34,7 @@ export default async function Page() {
       description: p.excerpt,
       url: `${site.url}/blog/${p.slug}`,
       datePublished: p.date || undefined,
-      author: { "@type": "Person", name: p.author || "Muhammad Mehboob" },
+      author: { "@type": "Organization", name: "MATIG Technologix", url: site.url },
     })),
   };
   const breadcrumbLd = {
@@ -78,7 +78,7 @@ export default async function Page() {
           <figure className="pkg-hero-team">
             <Image src={settings.teamImage} alt="MATIG Technologix team members together at the company office"
               width={1280} height={625} priority sizes="(max-width:640px) 100vw, (max-width:1024px) 90vw, 620px" />
-            <figcaption>Written by the team that does the work — project managed by Muhammad Mehboob.</figcaption>
+            <figcaption>Written by MATIG Technologix — the team that does the work.</figcaption>
           </figure>
           <div className="pkg-hero-chip pkg-hero-chip-a">
             <PremiumIcon name="success" tone="green" />
@@ -119,7 +119,7 @@ export default async function Page() {
           </div>
           <div className="blog-newsletter-card">
             <h3>Join the MATIG insight list</h3>
-            <p>Free every 15 days. Written by Muhammad Mehboob, Project Manager.</p>
+            <p>Free every 15 days. Written by MATIG Technologix.</p>
             <NewsletterForm />
             <div className="blog-newsletter-actions">
               <Link className="btn primary blog-read-btn" href="/contact?type=cx_audit"><span>Get a Free CX Audit</span><span className="blog-btn-arrow" aria-hidden="true">→</span></Link>
@@ -174,10 +174,10 @@ export default async function Page() {
           <article className="blog-explore-card">
             <PremiumIcon name="team" tone="violet" className="blog-explore-icon" />
             <h3>Meet the team</h3>
-            <p>Real specialists, one project manager. Muhammad Mehboob owns delivery, reporting and communication.</p>
+            <p>Real specialists with one accountable MATIG Technologix team for delivery, reporting and communication.</p>
             <ul>
               <li><Link href="/team">Komal Bilal · CEO &amp; Founder</Link></li>
-              <li><Link href="/team">Muhammad Mehboob · Project Manager</Link></li>
+              <li><Link href="/team">MATIG Technologix team</Link></li>
               <li><Link href="/contact">hello@matigtechnologix.online</Link></li>
             </ul>
             <div className="blog-explore-actions">

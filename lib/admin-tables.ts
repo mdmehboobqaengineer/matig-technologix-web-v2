@@ -18,6 +18,8 @@ export function cleanRow(table:string,body:any){
     if(typeof row.tags==="string") row.tags=row.tags.split(/[\n,]/).map((x:string)=>x.trim()).filter(Boolean);
     if(typeof row.faqs==="string") row.faqs=row.faqs.split("\n").map((line:string)=>{const [q,...rest]=line.split("|");return q&&rest.length?{q:q.trim(),a:rest.join("|").trim()}:null;}).filter(Boolean);
     if(Array.isArray(row.faqs)) row.faqs=row.faqs.filter((f:any)=>f&&f.q&&f.a);
+    row.author="MATIG Technologix";
+    row.author_role="Support · Grow · Build";
   }
   if(table!=="media_assets"&&table!=="newsletter_subscribers") row.updated_at=new Date().toISOString();
   return row;
