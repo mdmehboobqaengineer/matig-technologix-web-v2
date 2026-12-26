@@ -1678,3 +1678,71 @@ html{scroll-padding-top:24px}
  .blog-related-actions .btn{width:100%;justify-content:center}
 }
 @media(prefers-reduced-motion:reduce){.blog-toc-list a,.blog-share-btn{transition:none}.blog-toc-list a:hover,.blog-share-btn:hover{transform:none}}
+
+/* Blog compact cards v4: smaller balanced cards, company author */
+.blog-section .section-head,.blog-newsletter-section .section-head{margin-bottom:22px}
+.blog-filters{gap:8px;margin:20px 0 18px}
+.blog-filters button{min-height:40px;padding:8px 14px;font-size:14px}
+.blog-grid,.blog-grid-equal{width:min(1180px,100%);margin-inline:auto;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.blog-post-card{border-radius:20px;box-shadow:0 12px 30px rgba(6,43,138,.09)}
+.blog-post-card:hover,.blog-post-card:focus-within{transform:translateY(-4px);box-shadow:0 20px 44px rgba(6,43,138,.15)}
+.blog-post-media,.blog-grid-equal .blog-post-media,.blog-grid-equal .blog-post-card.is-featured .blog-post-media{aspect-ratio:16/8.6;min-height:0}
+.blog-post-logo{top:10px;left:10px;width:58px;height:42px;padding:5px;border-radius:11px}
+.blog-post-category{left:10px;bottom:10px;padding:6px 9px;font-size:10.5px}
+.blog-post-featured-badge{top:10px;right:10px;padding:6px 9px;font-size:10px}
+.blog-post-body,.blog-grid-equal .blog-post-body,.blog-grid-equal .blog-post-card.is-featured .blog-post-body{padding:16px;justify-content:flex-start}
+.blog-post-meta{gap:5px;font-size:11.5px}
+.blog-post-body h3,.blog-grid-equal .blog-post-body h3,.blog-grid-equal .blog-post-card.is-featured h3{margin-top:8px;font-size:19px;line-height:1.28}
+.blog-post-excerpt{margin-top:8px;font-size:14px;line-height:1.55;-webkit-line-clamp:2}
+.blog-post-author{gap:10px;margin-top:13px;padding-top:12px}
+.blog-company-avatar{display:grid;place-items:center;flex:0 0 auto;width:58px;height:42px;padding:5px;border:1px solid #d9f2e1;border-radius:12px;background:#fff;box-shadow:0 8px 20px rgba(6,43,138,.1)}
+.blog-company-avatar img{width:100%;height:100%;object-fit:contain;border:0;border-radius:0}
+.blog-company-avatar.is-byline{width:72px;height:52px}
+.blog-post-author strong{font-size:13.5px}
+.blog-post-author small{font-size:11.5px}
+.blog-card-actions{gap:8px;margin-top:14px}
+.blog-card-actions .blog-read-btn{min-height:42px;padding:9px 14px;font-size:14px}
+.blog-btn-arrow{width:21px;height:21px;font-size:13px}
+.blog-service-btn,.blog-package-btn{min-height:40px;padding:8px 12px;font-size:13.5px}
+.blog-newsletter-panel{width:min(1180px,100%);margin-inline:auto;gap:32px;padding:32px;border-radius:26px}
+.blog-newsletter-logo{width:112px;padding:8px 11px;border-radius:14px;margin-bottom:16px}
+.blog-newsletter-copy h2{font-size:clamp(28px,3vw,38px)}
+.blog-newsletter-copy p{font-size:15.5px;line-height:1.62}
+.blog-newsletter-points{gap:8px;margin-top:18px}
+.blog-newsletter-points li{padding:7px 11px;font-size:12.5px}
+.blog-newsletter-panel .blog-newsletter-card,.blog-newsletter-card{padding:22px;border-radius:20px}
+.blog-newsletter-card h3{font-size:20px}
+.blog-newsletter-card>p{margin-bottom:14px;font-size:14.5px}
+.blog-newsletter-form input{min-height:46px;padding:10px 14px}
+.blog-newsletter-form .btn{min-height:46px;padding-inline:18px}
+.blog-newsletter-actions{gap:8px;margin-top:14px}
+.blog-explore-grid,.blog-explore-grid-4{width:min(1180px,100%);margin:22px auto 0;gap:16px}
+.blog-explore-card{padding:20px;border-radius:20px}
+.blog-explore-icon{width:46px;height:46px;border-radius:14px;margin-bottom:13px}
+.blog-explore-icon svg{width:24px;height:24px}
+.blog-explore-card h3{font-size:19px;margin-bottom:7px}
+.blog-explore-card p{font-size:14px;line-height:1.58}
+.blog-explore-card ul{gap:7px;margin-bottom:16px;font-size:14px}
+.blog-explore-actions{gap:8px}
+.blog-explore-actions .blog-read-btn,.blog-explore-actions .blog-service-btn{min-height:42px;padding:9px 13px;font-size:14px}
+.blog-testimonials-section .testimonials-grid{width:min(1180px,100%);margin:24px auto 0;gap:18px}
+.blog-testimonials-section .review-card{padding:22px;border-radius:22px}
+.blog-testimonials-section .review-avatar{width:52px;height:52px;font-size:16px}
+.blog-testimonials-section .review-identity strong{font-size:16.5px}
+.blog-testimonials-section .review-quote,.blog-testimonials-section .is-featured-review .review-quote{font-size:16px;line-height:1.62}
+.blog-author-card{grid-template-columns:118px minmax(0,1fr);gap:20px;padding:24px;border-radius:22px}
+.blog-author-logo{display:grid;place-items:center;width:118px;height:92px;padding:12px;border-radius:20px;background:#fff;border:1px solid #d9f2e1;box-shadow:0 14px 32px rgba(6,43,138,.14)}
+.blog-author-logo img{width:100%;height:100%;object-fit:contain}
+.blog-author-card h2{font-size:25px}
+.blog-author-card p{font-size:15.5px}
+@media(max-width:1100px){.blog-grid,.blog-grid-equal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.blog-newsletter-panel{grid-template-columns:1fr;padding:26px}}
+@media(max-width:640px){
+ .blog-grid,.blog-grid-equal,.blog-explore-grid,.blog-explore-grid-4{grid-template-columns:1fr;width:min(520px,100%)}
+ .blog-post-body,.blog-grid-equal .blog-post-body{padding:16px}
+ .blog-card-actions .blog-service-btn,.blog-card-actions .blog-package-btn{flex:1}
+ .blog-newsletter-panel{padding:22px}
+ .blog-author-card{grid-template-columns:1fr}
+ .blog-testimonials-section .review-card{padding:20px}
+}
+@media(prefers-reduced-motion:reduce){.blog-post-card:hover{transform:none}}

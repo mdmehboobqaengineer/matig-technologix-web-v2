@@ -498,8 +498,8 @@ alter table public.blog_posts add column if not exists faqs jsonb not null defau
 -- substantive admin bodies are preserved; short legacy bodies fall back to
 -- the expanded seed article in lib/site.ts at read time.
 update public.blog_posts set pillar='support', category='Customer Support',
-  author=coalesce(nullif(author,''),'Muhammad Mehboob'),
-  author_role=coalesce(nullif(author_role,''),'Project Manager · Business Automation Expert'),
+  author='MATIG Technologix',
+  author_role='Support · Grow · Build',
   read_time=coalesce(nullif(read_time,''),'6 min read'),
   tags=case when tags='[]'::jsonb then '["Shopify support","17TRACK","Zendesk","WISMO"]'::jsonb else tags end,
   cover_image_url=case when coalesce(cover_image_url,'') in ('','/images/blog-wismo-tracking.svg','https://res.cloudinary.com/llal1jyw/image/upload/blog-wismo-tracking.svg') then 'https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_1200/blog-wismo-tracking.png' else cover_image_url end,
@@ -509,8 +509,8 @@ update public.blog_posts set pillar='support', category='Customer Support',
   status='published'
 where slug='reduce-where-is-my-order-tickets';
 update public.blog_posts set pillar='support', category='Returns & Refunds',
-  author=coalesce(nullif(author,''),'Muhammad Mehboob'),
-  author_role=coalesce(nullif(author_role,''),'Project Manager · Business Automation Expert'),
+  author='MATIG Technologix',
+  author_role='Support · Grow · Build',
   read_time=coalesce(nullif(read_time,''),'6 min read'),
   tags=case when tags='[]'::jsonb then '["Returns","Refunds","Shopify","Zendesk"]'::jsonb else tags end,
   cover_image_url=case when coalesce(cover_image_url,'') in ('','/images/blog-returns-trust.svg','https://res.cloudinary.com/llal1jyw/image/upload/blog-returns-trust.svg') then 'https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_1200/blog-returns-trust.png' else cover_image_url end,
@@ -520,8 +520,8 @@ update public.blog_posts set pillar='support', category='Returns & Refunds',
   status='published'
 where slug='returns-process-customers-trust';
 update public.blog_posts set pillar='grow', category='Lead Generation',
-  author=coalesce(nullif(author,''),'Muhammad Mehboob'),
-  author_role=coalesce(nullif(author_role,''),'Project Manager · Business Automation Expert'),
+  author='MATIG Technologix',
+  author_role='Support · Grow · Build',
   read_time=coalesce(nullif(read_time,''),'6 min read'),
   tags=case when tags='[]'::jsonb then '["Lead generation","B2B","LinkedIn outreach","CRM"]'::jsonb else tags end,
   cover_image_url=case when coalesce(cover_image_url,'') in ('','/images/blog-verified-prospect-list.svg','https://res.cloudinary.com/llal1jyw/image/upload/blog-verified-prospect-list.svg') then 'https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_1200/blog-verified-prospect-list.png' else cover_image_url end,
@@ -536,3 +536,7 @@ insert into public.media_assets (cloudinary_public_id,secure_url,alt_text,folder
 ('blog-returns-trust','https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_1200/blog-returns-trust.png','MATIG blog graphic: a returns process customers trust','Matig/blog'),
 ('blog-verified-prospect-list','https://res.cloudinary.com/llal1jyw/image/upload/f_auto,q_auto,w_1200/blog-verified-prospect-list.png','MATIG blog graphic: build a verified B2B prospect list','Matig/blog')
 on conflict (cloudinary_public_id) do update set secure_url=excluded.secure_url, alt_text=excluded.alt_text, folder=excluded.folder;
+
+
+-- Blog author is the company, not an individual.
+update public.blog_posts set author='MATIG Technologix', author_role='Support · Grow · Build';

@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       ...(meta.openGraph as object),
       type: "article",
       publishedTime: p.date || undefined,
-      authors: [p.author || "Muhammad Mehboob"],
+      authors: ["MATIG Technologix"],
       tags: p.tags || [],
     },
   };
@@ -105,11 +105,11 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     datePublished: p.date || undefined,
     dateModified: p.date || undefined,
     author: {
-      "@type": "Person",
-      name: p.author || "Muhammad Mehboob",
-      jobTitle: "Project Manager",
-      worksFor: { "@type": "Organization", name: site.name, url: site.url },
-      sameAs: ["https://www.linkedin.com/in/muhammadmehboob-matig-technologix-projectmanager/"],
+      "@type": "Organization",
+      name: "MATIG Technologix",
+      url: site.url,
+      logo: { "@type": "ImageObject", url: cloudinaryAssets.logo },
+      sameAs: [settings.linkedin],
     },
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: cloudinaryAssets.logo } },
     mainEntityOfPage: url,
@@ -151,10 +151,10 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
           <h1>{p.title}</h1>
           <p className="lead">{p.excerpt}</p>
           <div className="blog-article-byline">
-            <Image src={cloudinaryAssets.muhammadMehboob} alt="Muhammad Mehboob, Project Manager at MATIG Technologix" width={112} height={112} sizes="54px" />
+            <span className="blog-company-avatar is-byline"><Image src={settings.logo} alt="MATIG Technologix logo" width={140} height={100} sizes="72px" /></span>
             <span>
-              <strong>{p.author || "Muhammad Mehboob"}</strong>
-              <small>{p.authorRole || "Project Manager · MATIG Technologix"}</small>
+              <strong>MATIG Technologix</strong>
+              <small>Support · Grow · Build</small>
             </span>
             <span className="blog-article-meta">
               <time dateTime={p.date}>{formatBlogDate(p.date)}</time>
@@ -165,7 +165,6 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         <figure className="blog-article-cover">
           <Image src={p.image} alt={`${p.title} — MATIG Technologix blog graphic`} width={1200} height={760}
             priority sizes="(max-width:900px) 100vw, 1180px" />
-          <span className="blog-cover-logo"><Image src={settings.logo} alt="MATIG Technologix logo" width={150} height={107} sizes="88px" /></span>
         </figure>
       </div>
     </section>
@@ -224,14 +223,14 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
           </p>}
 
           <div className="blog-author-card">
-            <Image src={cloudinaryAssets.muhammadMehboob} alt="Muhammad Mehboob, Project Manager at MATIG Technologix" width={160} height={160} sizes="84px" />
+            <span className="blog-author-logo"><Image src={settings.logo} alt="MATIG Technologix logo" width={220} height={158} sizes="118px" /></span>
             <div>
               <p className="eyebrow">Written by</p>
-              <h2>{p.author || "Muhammad Mehboob"}</h2>
-              <p>Project Manager at MATIG Technologix. Muhammad manages delivery across Zendesk customer support, returns and refunds, 17TRACK order tracking, B2B lead generation and automation for international Shopify and DTC brands.</p>
+              <h2>MATIG Technologix</h2>
+              <p>MATIG Technologix helps international Shopify, DTC and B2B brands with Zendesk customer support, returns and refunds, 17TRACK order tracking, lead generation and automation.</p>
               <div className="actions">
-                <a className="btn primary" href="https://www.linkedin.com/in/muhammadmehboob-matig-technologix-projectmanager/" target="_blank" rel="noreferrer">Connect on LinkedIn</a>
-                <a className="btn" href={mailto("mehboob@matigtechnologix.online", `Blog inquiry — ${p.title}`)}>mehboob@matigtechnologix.online</a>
+                <a className="btn primary" href={settings.linkedin} target="_blank" rel="noreferrer">MATIG on LinkedIn</a>
+                <a className="btn" href={mailto("hello@matigtechnologix.online", `Blog inquiry — ${p.title}`)}>hello@matigtechnologix.online</a>
               </div>
             </div>
           </div>
