@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { supabaseInsert } from "@/lib/supabase";
 import { normalizeBudget, normalizePackage, packageLabel } from "@/lib/contact-options";
+import { sendContactNotification } from "@/lib/contact-notification";
 
 const validTypes = ["contact", "free_sample", "cx_audit", "book_call", "package"];
 const validServices = new Set([
@@ -90,11 +91,24 @@ export async function POST(req: Request) {
   if (!result.ok && result.reason !== "supabase_not_configured") {
     return NextResponse.json({ error: "Could not save message" }, { status: 502 });
   }
+
+  // Best-effort email alert to the MATIG inboxes after the lead is saved.
+  // A missing RESEND_API_KEY or a Resend failure never fails the submission:
+  // the lead stays in /admin/messages either way.
+  let origin = "";
+  try {
+    origin = new URL(req.url).origin;
+  } catch {
+    origin = "";
+  }
+  const notification = await sendContactNotification(row, { origin, stored: result.ok });
+
   return NextResponse.json({
     ok: true,
     stored: result.ok,
     fallback: !result.ok,
     package: selectedPackage || null,
     budget: budget || null,
+    notification: notification.status,
   });
 }

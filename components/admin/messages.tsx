@@ -53,10 +53,35 @@ export default function Messages() {
   const replySubject = sel?.package
     ? `Re: ${packageLabel(sel.package)} package pricing — MATIG Technologix`
     : "Re: Your message to MATIG Technologix";
+  const replyBody = sel
+    ? [
+        `Hi ${String(sel.name || "").trim().split(/\s+/)[0] || "there"},`,
+        "",
+        sel.package
+          ? `Thanks for your interest in our ${packageLabel(sel.package)} package${sel.budget ? ` (budget: ${sel.budget})` : ""}. We have your message and will reply with pricing and next steps within one business day.`
+          : "Thanks for contacting MATIG Technologix. We have your message and will reply with next steps within one business day.",
+        "",
+        "To help us scope the right team, could you share your current ticket volume / goals and the tools you use (Zendesk, Shopify, 17TRACK)?",
+        "",
+        "Best regards,",
+        "MATIG Technologix",
+        "Support · Grow · Build",
+        "hello@matigtechnologix.online",
+      ].join("\n")
+    : "";
+  const replyHref = sel
+    ? `mailto:${sel.email}?subject=${encodeURIComponent(replySubject)}&body=${encodeURIComponent(replyBody)}`
+    : "#";
+
+  function replyAndMark() {
+    if (sel && (sel.status === "new" || sel.status === "in_progress")) {
+      patch(sel.id, { status: "replied" });
+    }
+  }
 
   return <>
     <h1>Messages / Leads</h1>
-    <p>Website contact, free audit, package and booking inquiries from Supabase. Package and budget selections show on every lead.</p>
+    <p>Website contact, free audit, package and booking inquiries from Supabase. Package and budget selections show on every lead. New leads are also emailed to hello@matigtechnologix.online and mehboob@matigtechnologix.online once RESEND_API_KEY is set in Vercel; replying from that email goes straight to the client.</p>
     {msg && <p className="notice" role="status">{msg}</p>}
     <div className="actions">
       {["all", "new", "in_progress", "replied", "won", "lost", "spam"].map((s) => (
@@ -147,7 +172,10 @@ export default function Messages() {
             <label className="full">Internal notes<textarea name="internal_notes" rows={4} defaultValue={sel.internal_notes || ""} /></label>
             <div className="full actions">
               <button className="btn primary">Save</button>
-              <a className="btn" href={`mailto:${sel.email}?subject=${encodeURIComponent(replySubject)}`}>Reply by email</a>
+              <a className="btn" href={replyHref} onClick={replyAndMark}>Reply by email</a>
+              {sel.status !== "replied" && (
+                <button className="btn" type="button" onClick={() => patch(sel.id, { status: "replied" })}>Mark replied</button>
+              )}
               <button className="btn danger" type="button" onClick={() => del(sel.id)}>Delete</button>
             </div>
           </form>
