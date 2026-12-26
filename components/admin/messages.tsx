@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { budgetOptions, normalizePackage, packageLabel, packageOptions } from "@/lib/contact-options";
+import { budgetLabel, budgetOptions, normalizeBudget, normalizePackage, packageLabel, packageOptions } from "@/lib/contact-options";
 
 export default function Messages() {
   const [rows, setRows] = useState<any[]>([]);
@@ -47,7 +47,7 @@ export default function Messages() {
   const shown = rows.filter((r) =>
     (filter === "all" || r.status === filter) &&
     (packageFilter === "all" || normalizePackage(r.package) === packageFilter) &&
-    (budgetFilter === "all" || r.budget === budgetFilter),
+    (budgetFilter === "all" || normalizeBudget(r.budget) === budgetFilter),
   );
 
   const replySubject = sel?.package
@@ -58,7 +58,7 @@ export default function Messages() {
         `Hi ${String(sel.name || "").trim().split(/\s+/)[0] || "there"},`,
         "",
         sel.package
-          ? `Thanks for your interest in our ${packageLabel(sel.package)} package${sel.budget ? ` (budget: ${sel.budget})` : ""}. We have your message and will reply with pricing and next steps within one business day.`
+          ? `Thanks for your interest in our ${packageLabel(sel.package)} package${sel.budget ? ` (budget: ${budgetLabel(sel.budget)})` : ""}. We have your message and will reply with pricing and next steps within one business day.`
           : "Thanks for contacting MATIG Technologix. We have your message and will reply with next steps within one business day.",
         "",
         "To help us scope the right team, could you share your current ticket volume / goals and the tools you use (Zendesk, Shopify, 17TRACK)?",
@@ -100,7 +100,7 @@ export default function Messages() {
       <label>Monthly budget
         <select value={budgetFilter} onChange={(e) => setBudgetFilter(e.target.value)}>
           <option value="all">All budgets</option>
-          {budgetOptions.map((option) => <option key={option} value={option}>{option}</option>)}
+          {budgetOptions.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
         </select>
       </label>
       <span className="pill">{shown.length} lead{shown.length === 1 ? "" : "s"}</span>
@@ -116,7 +116,7 @@ export default function Messages() {
                 <td>
                   {r.package ? <span className="pill lead-package-pill">{packageLabel(r.package)}</span> : <small>No package</small>}
                   <br />
-                  {r.budget ? <span className="pill lead-budget-pill">{r.budget}</span> : <small>No budget</small>}
+                  {r.budget ? <span className="pill lead-budget-pill">{budgetLabel(r.budget)}</span> : <small>No budget</small>}
                 </td>
                 <td>{r.type}<br /><small>{r.service || ""}</small></td>
                 <td><span className="pill">{r.status}</span></td>
@@ -133,7 +133,7 @@ export default function Messages() {
           <h2>{sel.name}</h2>
           <div className="lead-detail-badges">
             {sel.package && <span className="pill lead-package-pill">Package: {packageLabel(sel.package)}</span>}
-            {sel.budget && <span className="pill lead-budget-pill">Budget: {sel.budget}</span>}
+            {sel.budget && <span className="pill lead-budget-pill">Budget: {budgetLabel(sel.budget)}</span>}
             {sel.service && <span className="pill">Service: {sel.service}</span>}
             <span className="pill">{sel.type}</span>
           </div>

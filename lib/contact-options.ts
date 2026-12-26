@@ -19,13 +19,31 @@ export const packageOptions = [
 export type PackageValue = (typeof packageOptions)[number]["value"];
 
 export const budgetOptions = [
-  "Under $500/mo",
-  "$500-$1,000/mo",
-  "$1,000-$2,500/mo",
-  "$2,500-$5,000/mo",
-  "$5,000+/mo",
-  "Not sure yet",
+  { value: "under-500", label: "Under $500/mo" },
+  { value: "500-1000", label: "$500-$1,000/mo" },
+  { value: "1000-2500", label: "$1,000-$2,500/mo" },
+  { value: "2500-5000", label: "$2,500-$5,000/mo" },
+  { value: "5000-plus", label: "$5,000+/mo" },
+  { value: "not-sure", label: "Not sure yet" },
 ] as const;
+
+export type BudgetValue = (typeof budgetOptions)[number]["value"];
+
+const budgetAliases: Record<string, BudgetValue> = {
+  "under-500": "under-500",
+  "under $500/mo": "under-500",
+  "under-1000": "under-500",
+  "500-1000": "500-1000",
+  "$500-$1,000/mo": "500-1000",
+  "1000-2500": "1000-2500",
+  "$1,000-$2,500/mo": "1000-2500",
+  "2500-5000": "2500-5000",
+  "$2,500-$5,000/mo": "2500-5000",
+  "5000-plus": "5000-plus",
+  "$5,000+/mo": "5000-plus",
+  "not-sure": "not-sure",
+  "not sure yet": "not-sure",
+};
 
 const packageAliases: Record<string, PackageValue> = {
   "cx-starter": "cx-starter",
@@ -50,9 +68,14 @@ export function packageLabel(value: unknown): string {
   return packageOptions.find((option) => option.value === normalized)?.label || String(value || "").trim();
 }
 
-export function normalizeBudget(value: unknown): string {
-  const budget = String(value || "").trim();
-  return (budgetOptions as readonly string[]).includes(budget) ? budget : "";
+export function normalizeBudget(value: unknown): BudgetValue | "" {
+  const key = String(value || "").trim().toLowerCase();
+  return budgetAliases[key] || "";
+}
+
+export function budgetLabel(value: unknown): string {
+  const normalized = normalizeBudget(value);
+  return budgetOptions.find((option) => option.value === normalized)?.label || String(value || "").trim();
 }
 
 export function packageContactHref(

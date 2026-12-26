@@ -154,7 +154,7 @@ create table if not exists public.contact_messages (
   country text,
   service text,
   package text check (package in ('cx-starter','support-growth','dedicated-team')),
-  budget text check (budget in ('Under $500/mo','$500-$1,000/mo','$1,000-$2,500/mo','$2,500-$5,000/mo','$5,000+/mo','Not sure yet')),
+  budget text check (budget in ('under-500','500-1000','1000-2500','2500-5000','5000-plus','not-sure','Under $500/mo','$500-$1,000/mo','$1,000-$2,500/mo','$2,500-$5,000/mo','$5,000+/mo','Not sure yet')),
   budget_note text,
   message text not null,
   source_page text,
@@ -271,11 +271,10 @@ begin
       add constraint contact_messages_package_check
       check (package is null or package in ('cx-starter','support-growth','dedicated-team'));
   end if;
-  if not exists (select 1 from pg_constraint where conname = 'contact_messages_budget_check') then
-    alter table public.contact_messages
-      add constraint contact_messages_budget_check
-      check (budget is null or budget in ('Under $500/mo','$500-$1,000/mo','$1,000-$2,500/mo','$2,500-$5,000/mo','$5,000+/mo','Not sure yet'));
-  end if;
+  alter table public.contact_messages drop constraint if exists contact_messages_budget_check;
+  alter table public.contact_messages
+    add constraint contact_messages_budget_check
+    check (budget is null or budget in ('under-500','500-1000','1000-2500','2500-5000','5000-plus','not-sure','under-1000','Under $500/mo','$500-$1,000/mo','$1,000-$2,500/mo','$2,500-$5,000/mo','$5,000+/mo','Not sure yet'));
 end $$;
 create index if not exists contact_messages_package_idx on public.contact_messages(package);
 create index if not exists contact_messages_budget_idx on public.contact_messages(budget);

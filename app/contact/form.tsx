@@ -3,6 +3,7 @@ import { useState } from "react";
 import CustomDropdown, { type CustomDropdownOption } from "@/components/custom-dropdown";
 import type { DropdownIconName } from "@/components/dropdown-icons";
 import {
+  budgetLabel,
   budgetOptions,
   normalizeBudget,
   normalizePackage,
@@ -36,30 +37,30 @@ const packageDropdownOptions: CustomDropdownOption[] = [
 ];
 
 const budgetDescriptions: Record<string, string> = {
-  "Under $500/mo": "Small pilot or focused support",
-  "$500-$1,000/mo": "Starter monthly team scope",
-  "$1,000-$2,500/mo": "Ongoing support & growth",
-  "$2,500-$5,000/mo": "Dedicated specialists, priority coverage",
-  "$5,000+/mo": "Larger support, growth & build team",
-  "Not sure yet": "Scope recommended after audit",
+  "under-500": "Small pilot or focused support",
+  "500-1000": "Starter monthly team scope",
+  "1000-2500": "Ongoing support & growth",
+  "2500-5000": "Dedicated specialists, priority coverage",
+  "5000-plus": "Larger support, growth & build team",
+  "not-sure": "Scope recommended after audit",
 };
 
 const budgetDropdownOptions: CustomDropdownOption[] = [
   { value: "", label: "Select a budget range", description: "Helps us scope your team", icon: "wallet" },
   ...budgetOptions.map((option): CustomDropdownOption => ({
-    value: option,
-    label: option,
-    description: budgetDescriptions[option],
+    value: option.value,
+    label: option.label,
+    description: budgetDescriptions[option.value],
     icon:
-      option === "Under $500/mo"
+      option.value === "under-500"
         ? "coin"
-        : option === "$500-$1,000/mo"
+        : option.value === "500-1000"
           ? "wallet"
-          : option === "$1,000-$2,500/mo"
+          : option.value === "1000-2500"
             ? "chart"
-            : option === "$2,500-$5,000/mo"
+            : option.value === "2500-5000"
               ? "growth"
-              : option === "$5,000+/mo"
+              : option.value === "5000-plus"
                 ? "team"
                 : ("compass" satisfies DropdownIconName),
   })),
@@ -77,6 +78,7 @@ export default function ContactForm({
   selectedBudget?: string;
 }) {
   const [msg, setMsg] = useState("");
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [state, setState] = useState<"idle" | "sending" | "success" | "error">("idle");
   const [packageValue, setPackageValue] = useState(() => normalizePackage(selectedPackage));
   const [budgetValue, setBudgetValue] = useState(() => normalizeBudget(selectedBudget));
@@ -87,6 +89,16 @@ export default function ContactForm({
     e.preventDefault();
     const form = e.currentTarget;
     const body = Object.fromEntries(new FormData(form).entries());
+    const errors: Record<string, string> = {};
+    if (!String(body.name || "").trim()) errors.name = "Please enter your name.";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(body.email || "").trim())) errors.email = "Please enter a valid work email.";
+    if (!String(body.message || "").trim()) errors.message = "Please write a short message.";
+    setFieldErrors(errors);
+    if (Object.keys(errors).length) {
+      setState("error");
+      setMsg("Please check the highlighted fields and try again.");
+      return;
+    }
     setState("sending");
     setMsg("Sending your message…");
     try {
@@ -95,22 +107,27 @@ export default function ContactForm({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(body),
       });
-      if (!r.ok) throw new Error("failed");
+      const data = await r.json().catch(() => ({}));
+      if (!r.ok) {
+        if (data.fieldErrors && typeof data.fieldErrors === "object") setFieldErrors(data.fieldErrors);
+        throw new Error(data.error || "We could not send your message. Please try again or email hello@matigtechnologix.online.");
+      }
       setState("success");
       setMsg(
         packageValue
-          ? `Thanks — your ${packageLabel(packageValue)} inquiry${budgetValue ? ` (${budgetValue})` : ""} is in our admin inbox. We will reply within one business day.`
+          ? `Thanks — your ${packageLabel(packageValue)} inquiry${budgetValue ? ` (${budgetLabel(budgetValue)})` : ""} is in our admin inbox. We will reply within one business day.`
           : "Thanks — your message is in our admin inbox. We will reply within one business day.",
       );
       form.reset();
-    } catch {
+      setFieldErrors({});
+    } catch (error) {
       setState("error");
-      setMsg("Something went wrong. Please email hello@matigtechnologix.online directly.");
+      setMsg(error instanceof Error ? error.message : "We could not send your message. Please try again or email hello@matigtechnologix.online.");
     }
   }
 
   return (
-    <form className="form contact-form" onSubmit={submit}>
+    <form className="form contact-form" onSubmit={submit} noValidate>
       <input type="hidden" name="type" value={packageValue && type === "contact" ? "package" : type} />
       {selected && (
         <div className="full selected-package" role="status">
@@ -121,10 +138,10 @@ export default function ContactForm({
           </span>
         </div>
       )}
-      <label>Your name<input name="name" required autoComplete="name" placeholder="Jane Smith" /></label>
-      <label>Work email<input name="email" type="email" required autoComplete="email" placeholder="jane@yourstore.com" /></label>
+      <label>Your name<input name="name" required autoComplete="name" placeholder="Jane Smith" aria-invalid={Boolean(fieldErrors.name)} />{fieldErrors.name && <small className="field-error">{fieldErrors.name}</small>}</label>
+      <label>Work email<input name="email" type="email" required autoComplete="email" placeholder="jane@yourstore.com" aria-invalid={Boolean(fieldErrors.email)} />{fieldErrors.email && <small className="field-error">{fieldErrors.email}</small>}</label>
       <label>Company<input name="company" autoComplete="organization" placeholder="Your brand or company" /></label>
-      <label>Website<input name="website" type="url" placeholder="https://yourstore.com" /></label>
+      <label>Website<input name="website" type="text" inputMode="url" autoComplete="url" placeholder="yourstore.com" /></label>
       <CustomDropdown
         name="service"
         label="Service you need"
@@ -176,7 +193,8 @@ export default function ContactForm({
       </fieldset>
 
       <label className="full">How can we help?
-        <textarea name="message" required rows={4} placeholder="Tell us your ticket volume, tools (Zendesk, Shopify…), and what success looks like." />
+        <textarea name="message" required rows={4} placeholder="Tell us your ticket volume, tools (Zendesk, Shopify…), and what success looks like." aria-invalid={Boolean(fieldErrors.message)} />
+        {fieldErrors.message && <small className="field-error">{fieldErrors.message}</small>}
       </label>
       <input name="honeypot" tabIndex={-1} autoComplete="off" style={{ display: "none" }} aria-hidden="true" />
       <div className="full contact-submit-row">

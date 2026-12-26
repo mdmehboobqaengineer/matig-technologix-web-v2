@@ -3,7 +3,7 @@
 // RESEND_API_KEY is read from the server environment (Vercel env vars).
 // A missing key or a Resend failure must never lose a lead — the contact
 // route saves to Supabase first and treats this email as best-effort.
-import { packageLabel } from "@/lib/contact-options";
+import { budgetLabel, packageLabel } from "@/lib/contact-options";
 
 export type ContactLead = {
   type?: string | null;
@@ -88,7 +88,7 @@ export async function sendContactNotification(
     ["Inquiry type", lead.type || ""],
     ["Service", service],
     ["Package", pkg],
-    ["Monthly budget", lead.budget || ""],
+    ["Monthly budget", lead.budget ? budgetLabel(lead.budget) : ""],
     ["Budget note", lead.budget_note || ""],
     ["Priority", lead.priority || ""],
     ["Source page", lead.source_page || ""],
