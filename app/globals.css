@@ -1746,3 +1746,61 @@ html{scroll-padding-top:24px}
  .blog-testimonials-section .review-card{padding:20px}
 }
 @media(prefers-reduced-motion:reduce){.blog-post-card:hover{transform:none}}
+
+/* Simple buttons/icons refresh — same navy/green scheme, less heavy decoration */
+.btn{border-radius:10px;min-height:44px;padding:11px 18px;background:#fff;color:var(--navy);border:1px solid #cbd8ea;box-shadow:none;font-weight:800;transition:background .15s ease,border-color .15s ease,color .15s ease}
+.btn:hover{transform:none;background:#f3f7ff;border-color:var(--navy);box-shadow:none}
+.btn.primary,.btn.primary.blog-read-btn,.btn.primary.pkg-audit-btn{background:var(--green);color:#fff;border-color:var(--green);box-shadow:none}
+.btn.primary:hover{background:#0d8f34;border-color:#0d8f34;color:#fff;box-shadow:none}
+.btn.navy{background:var(--navy);color:#fff;border-color:var(--navy);box-shadow:none}
+.btn.navy:hover{background:#0a3aa8;color:#fff}
+.btn.ghost{background:#fff;color:var(--navy);border-color:#cbd8ea}
+.btn-lg{padding:13px 22px;border-radius:10px;font-size:15.5px}
+.header-cta{border-radius:10px!important}
+.btn-upwork{background:#14a800;border-color:#14a800;box-shadow:none;border-radius:10px}
+.btn-upwork:hover,.btn-upwork:focus-visible{transform:none;box-shadow:none;background:#0d8f34}
+.btn-upwork-icon{background:rgba(255,255,255,.16);box-shadow:none;border-radius:8px}
+.btn-proof{background:#fff;border:1px solid #cbd8ea;box-shadow:none;border-radius:10px}
+.btn-proof:hover,.btn-proof:focus-visible{transform:none;background:#f3f7ff;color:var(--navy)!important;box-shadow:none}
+.pkg-pilot-btn,.svc-explore,.blog-service-btn,.blog-package-btn,.business-email-btn{box-shadow:none!important}
+.social-btn{box-shadow:none!important}
+.social-btn:hover,.social-btn:focus-visible{transform:none;box-shadow:none}
+.social-btn:hover .social-icon,.social-btn:focus-visible .social-icon{transform:none}
+.premium-icon,.proof-icon,.service-icon,.pain-icon,.why-stay-icon,.testimonial-quote-icon{box-shadow:none!important}
+.contact-section{background:#f7faff}
+.contact-intro{background:var(--navy);box-shadow:none;border-radius:18px}
+.contact-intro:before{display:none}
+.contact-points li{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.18);border-radius:12px;backdrop-filter:none;padding-left:40px}
+.contact-points li:before{width:18px;height:18px;background:transparent;color:#7ee2a0;font-size:15px}
+.contact-intro-actions .btn{border-radius:10px}
+.contact-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
+.contact-ghost:hover{background:rgba(255,255,255,.1);color:#fff;border-color:#fff}
+.contact-response span{box-shadow:none}
+.contact-card{border-radius:18px;box-shadow:0 10px 30px rgba(6,43,138,.08)}
+.contact-form label{font-weight:750}
+.contact-form input,.contact-form select,.contact-form textarea{background:#fff;border:1px solid #cbd8ea;border-radius:10px;box-shadow:none}
+.contact-form input:focus,.contact-form select:focus,.contact-form textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(18,168,59,.14)}
+.contact-form input[aria-invalid="true"],.contact-form textarea[aria-invalid="true"]{border-color:#dc2626}
+.field-error{display:block;margin-top:5px;color:#b91c1c;font-size:12.5px;font-weight:700}
+.selected-package{background:#eefaf2;border:1px solid #bfe8cb;border-radius:12px;box-shadow:none}
+.selected-package-check{width:22px;height:22px;background:transparent;color:var(--green);box-shadow:none;font-size:17px}
+.package-budget{background:#fff;border:1px solid var(--line);border-radius:14px}
+.contact-form .custom-dropdown-button{min-height:50px;border:1px solid #cbd8ea;border-radius:10px;background:#fff;box-shadow:none}
+.contact-form .custom-dropdown.is-selected .custom-dropdown-button{background:#fff;border-color:#9db8dd}
+.contact-form .custom-dropdown-button:hover{transform:none;box-shadow:none;border-color:var(--navy)}
+.contact-form .custom-dropdown-button:focus-visible,.contact-form .custom-dropdown.is-open .custom-dropdown-button{border-color:var(--green);box-shadow:0 0 0 3px rgba(18,168,59,.14)}
+.contact-form .custom-dropdown-icon,.contact-form .custom-dropdown-option-icon{width:30px;height:30px;border:0;border-radius:8px;background:#eef4ff;color:var(--navy);box-shadow:none}
+.contact-form .custom-dropdown-icon svg,.contact-form .custom-dropdown-option-icon svg{stroke:currentColor}
+.contact-form .field-icon{background:#eef4ff!important;color:var(--navy)!important;box-shadow:none!important}
+.contact-form .custom-dropdown-chevron{width:22px;height:22px;border:0;background:transparent;color:var(--navy);box-shadow:none}
+.contact-form .custom-dropdown-button:hover .custom-dropdown-chevron{box-shadow:none}
+.contact-form .custom-dropdown-menu{border:1px solid var(--line);border-radius:12px;background:#fff;box-shadow:0 16px 40px rgba(6,43,138,.16);backdrop-filter:none}
+.contact-form .custom-dropdown-option{border-radius:9px}
+.contact-form .custom-dropdown-option.is-highlighted{background:#f3f7ff;transform:none;box-shadow:none}
+.contact-form .custom-dropdown-option.is-selected{background:#eefaf2}
+.contact-form .custom-dropdown-check{color:var(--green);background:transparent!important;box-shadow:none!important}
+.contact-submit{border-radius:10px;background:var(--green);box-shadow:none}
+.contact-submit:hover:not(:disabled),.contact-submit:focus-visible{transform:none;background:#0d8f34;box-shadow:none}
+.contact-submit-arrow{width:auto;height:auto;background:transparent}
+.contact-status{border-radius:10px}
+@media(max-width:640px){.contact-intro,.contact-card{border-radius:16px}.btn{min-height:44px}}

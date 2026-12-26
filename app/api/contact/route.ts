@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { supabaseInsert } from "@/lib/supabase";
-import { normalizeBudget, normalizePackage, packageLabel } from "@/lib/contact-options";
+import { budgetLabel, normalizeBudget, normalizePackage, packageLabel } from "@/lib/contact-options";
 import { sendContactNotification } from "@/lib/contact-notification";
 
 const validTypes = ["contact", "free_sample", "cx_audit", "book_call", "package"];
@@ -30,17 +30,21 @@ export async function POST(req: Request) {
   const name = String(b.name || "").trim().slice(0, 120);
   const email = String(b.email || "").trim().slice(0, 200);
   const message = String(b.message || "").trim().slice(0, 5000);
-  if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !message) {
-    return NextResponse.json({ error: "Name, valid email and message are required" }, { status: 400 });
+  const fieldErrors: Record<string, string> = {};
+  if (!name) fieldErrors.name = "Please enter your name.";
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) fieldErrors.email = "Please enter a valid work email.";
+  if (!message) fieldErrors.message = "Please write a short message.";
+  if (Object.keys(fieldErrors).length) {
+    return NextResponse.json({ error: "Please check the highlighted fields and try again.", fieldErrors }, { status: 400 });
   }
 
   const selectedPackage = normalizePackage(b.package) || normalizePackage(b.service);
   const budget = normalizeBudget(b.budget);
   if (b.package && !selectedPackage) {
-    return NextResponse.json({ error: "Please choose a valid package" }, { status: 400 });
+    return NextResponse.json({ error: "Please choose a valid package.", fieldErrors: { package: "Please choose a valid package." } }, { status: 400 });
   }
   if (b.budget && !budget) {
-    return NextResponse.json({ error: "Please choose a valid monthly budget range" }, { status: 400 });
+    return NextResponse.json({ error: "Please choose a valid monthly budget range.", fieldErrors: { budget: "Please choose a valid monthly budget range." } }, { status: 400 });
   }
 
   const service = validServices.has(String(b.service || "")) ? String(b.service) : null;
@@ -58,7 +62,7 @@ export async function POST(req: Request) {
     name,
     email,
     company: clean(b.company),
-    website: clean(b.website, 300),
+    website: (() => { const site = clean(b.website, 300); return site && !/^https?:\/\//i.test(site) ? `https://${site}` : site; })(),
     country: clean(b.country, 100),
     service,
     package: selectedPackage || null,
@@ -76,20 +80,26 @@ export async function POST(req: Request) {
   // migration yet: retry with legacy columns and preserve the selections in
   // the message/source page. Parent should still run supabase/schema.sql.
   if (!result.ok && result.reason !== "supabase_not_configured") {
-    const { package: _package, budget_note: _budgetNote, ...legacyRow } = row;
     const selection = [
       selectedPackage ? `Selected package: ${packageLabel(selectedPackage)} (${selectedPackage})` : "",
-      budget ? `Monthly budget: ${budget}` : "",
+      budget ? `Monthly budget: ${budgetLabel(budget)} (${budget})` : "",
       budgetNote ? `Budget note: ${budgetNote}` : "",
     ].filter(Boolean).join("\n");
-    result = await supabaseInsert("contact_messages", {
-      ...legacyRow,
-      message: selection ? `${selection}\n\n${message}` : message,
-    });
+    const preservedMessage = selection ? `${selection}\n\n${message}` : message;
+    const { package: _package, budget: _budget, budget_note: _budgetNote, ...legacyRow } = row;
+    result = await supabaseInsert("contact_messages", { ...legacyRow, message: preservedMessage });
+    if (!result.ok) {
+      // Last-resort core columns only, so a schema/constraint mismatch never loses a lead.
+      result = await supabaseInsert("contact_messages", {
+        type: "contact", name, email, company: row.company, website: row.website,
+        country: row.country, service: null, message: preservedMessage,
+        source_page: sourcePage, status: "new", priority: row.priority,
+      });
+    }
   }
 
   if (!result.ok && result.reason !== "supabase_not_configured") {
-    return NextResponse.json({ error: "Could not save message" }, { status: 502 });
+    return NextResponse.json({ error: "We could not save your message right now. Please try again or email hello@matigtechnologix.online." }, { status: 502 });
   }
 
   // Best-effort email alert to the MATIG inboxes after the lead is saved.
